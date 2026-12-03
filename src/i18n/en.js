@@ -129,8 +129,14 @@ export default {
       connexionMicrosoft: 'Secure Microsoft sign-in',
       groupe: 'Neptune Holding Co. and its subsidiaries',
     },
-    bienvenue: 'Hello, welcome to the CAP100 Portal',
-    bandeau: 'The dashboards of the Group’s {{nombre}} companies, all in one place.',
+    // Greeting based on Cameroon time (src/hooks/useHeureCameroun.js)
+    salutation: {
+      matin: 'Good morning',
+      apresMidi: 'Good afternoon',
+      soir: 'Good evening',
+    },
+    bienvenue: '{{salutation}}, welcome to the CAP100 Portal',
+    bandeau: 'The dashboards of the Group’s companies, all in one place.',
     piliers: {
       coordonner: { mot: 'Coordinate', texte: 'the Group’s departments and companies' },
       analyser: { mot: 'Analyse', texte: 'with the same definitions everywhere' },

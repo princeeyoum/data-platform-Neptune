@@ -17,6 +17,7 @@ import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
 import { rapportsDe } from 'src/donnees/rapports'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
+import useHeureCameroun, { FUSEAU } from 'src/hooks/useHeureCameroun'
 import useTiroir from 'src/hooks/useTiroir'
 import { locale } from 'src/i18n'
 import './Accueil.css'
@@ -35,14 +36,51 @@ const initiales = (nom = '') =>
     .map((m) => m[0].toUpperCase())
     .join('')
 
-const dateDuJour = () => {
-  const texte = new Date().toLocaleDateString(locale(), {
+/** Date du jour au Cameroun, dans la langue choisie (« Jeudi 3 décembre 2026 »). */
+const dateDuJour = (date) => {
+  const texte = date.toLocaleDateString(locale(), {
+    timeZone: FUSEAU,
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   })
   return texte.charAt(0).toUpperCase() + texte.slice(1)
+}
+
+/**
+ * Bandeau d'accueil : date et salutation selon l'heure du Cameroun (Bonjour, Bon après-midi,
+ * Bonsoir), puis les trois piliers de CAP100. Seul ce bandeau se met à jour chaque minute.
+ */
+const Bienvenue = () => {
+  const { t } = useTranslation()
+  const { maintenant, moment } = useHeureCameroun()
+
+  return (
+    <section className="acc-bandeau" aria-labelledby="acc-bienvenue">
+      <span className="acc-bandeau-filigrane" aria-hidden="true">
+        CAP100
+      </span>
+      <p className="acc-date">{dateDuJour(maintenant)}</p>
+      <h1 id="acc-bienvenue">
+        {t('accueil.bienvenue', { salutation: t(`accueil.salutation.${moment}`) })}
+      </h1>
+      <p className="acc-bandeau-texte">{t('accueil.bandeau')}</p>
+      <ul className="acc-piliers">
+        {PILIERS.map((cle) => {
+          const mot = t(`accueil.piliers.${cle}.mot`)
+          return (
+            <li key={cle}>
+              <b>
+                {mot.charAt(0)}. <span>{mot}</span>
+              </b>
+              <p>{t(`accueil.piliers.${cle}.texte`)}</p>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
 }
 
 /** Bas de la carte d'une entité : accès à son espace et nombre de tableaux de bord. */
@@ -194,27 +232,7 @@ const Accueil = () => {
 
       {/* ---------- Contenu ---------- */}
       <main className="acc-contenu" id="haut">
-        <section className="acc-bandeau" aria-labelledby="acc-bienvenue">
-          <span className="acc-bandeau-filigrane" aria-hidden="true">
-            CAP100
-          </span>
-          <p className="acc-date">{dateDuJour()}</p>
-          <h1 id="acc-bienvenue">{t('accueil.bienvenue')}</h1>
-          <p className="acc-bandeau-texte">{t('accueil.bandeau', { nombre: ENTITES.length })}</p>
-          <ul className="acc-piliers">
-            {PILIERS.map((cle) => {
-              const mot = t(`accueil.piliers.${cle}.mot`)
-              return (
-                <li key={cle}>
-                  <b>
-                    {mot.charAt(0)}. <span>{mot}</span>
-                  </b>
-                  <p>{t(`accueil.piliers.${cle}.texte`)}</p>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
+        <Bienvenue />
 
         <div className="acc-grille">
           <section aria-labelledby="acc-entites-titre">

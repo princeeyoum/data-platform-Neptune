@@ -132,8 +132,14 @@ export default {
       connexionMicrosoft: 'Connexion sécurisée Microsoft',
       groupe: 'Neptune Holding Co. et ses filiales',
     },
-    bienvenue: 'Bonjour, bienvenue sur le Portail CAP100',
-    bandeau: 'Les tableaux de bord des {{nombre}} entités du Groupe, réunis au même endroit.',
+    // Salutation selon l'heure du Cameroun (src/hooks/useHeureCameroun.js)
+    salutation: {
+      matin: 'Bonjour',
+      apresMidi: 'Bon après-midi',
+      soir: 'Bonsoir',
+    },
+    bienvenue: '{{salutation}}, bienvenue sur le Portail CAP100',
+    bandeau: 'Les tableaux de bord des entités du Groupe, réunis au même endroit.',
     // L'initiale de chaque mot est affichée (C. A. P.) : garder l'acronyme CAP
     piliers: {
       coordonner: { mot: 'Coordonner', texte: 'les directions du Groupe et ses entités' },
