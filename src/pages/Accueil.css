@@ -56,11 +56,15 @@
   }
 }
 
+/* Choix de la langue (FR | EN), poussé à droite de l'en-tête, avant la personne connectée */
+.acc-langue {
+  margin-left: auto;
+}
+
 .acc-personne {
   display: flex;
   gap: 0.75rem;
   align-items: center;
-  margin-left: auto;
   padding-left: 1.25rem;
   border-left: 1px solid var(--trait);
 }
@@ -496,6 +500,32 @@
   .acc-portail,
   .acc-personne-texte {
     display: none;
+  }
+
+  .acc-entete {
+    gap: 0.6rem;
+  }
+
+  .acc-personne {
+    gap: 0.5rem;
+    padding-left: 0.6rem;
+  }
+}
+
+/* Téléphone : en-tête resserré (menu, logo, FR | EN, déconnexion) */
+@media (max-width: 480px) {
+  .acc-logo {
+    width: 6.5rem;
+  }
+
+  .acc-langue .langue-icone,
+  .acc-avatar {
+    display: none;
+  }
+
+  .acc-personne {
+    padding-left: 0;
+    border-left: 0;
   }
 
   .acc-piliers {

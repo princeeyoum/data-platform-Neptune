@@ -18,8 +18,10 @@
   "dependencies": {
     "@azure/msal-browser": "^4.30.0",
     "@fontsource-variable/inter": "^5.2.8",
+    "i18next": "^26.4.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-i18next": "^17.0.15",
     "react-router-dom": "^7.18.2"
   },
   "overrides": {

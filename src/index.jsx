@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/inter'
 
 import './styles.css'
+import './i18n'
 import App from './App'
 import { AuthProvider } from './auth/AuthContext'
 import { demarrerMicrosoft } from './auth/microsoft'

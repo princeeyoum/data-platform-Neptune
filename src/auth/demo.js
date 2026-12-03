@@ -4,12 +4,16 @@
  *   VITE_DEMO_IDENTIFIANT / VITE_DEMO_MOT_DE_PASSE (fichier .env)
  *
  * Laissés vides, ils retirent l'accès de démonstration de la page de connexion.
- * Ce n'est PAS une protection : les valeurs sont incluses dans la page. Le compte ne
- * donne accès à aucune donnée ; il doit être retiré avant toute mise en ligne.
+ * Ce n'est PAS une protection : la page de connexion les affiche en clair pour que l'on
+ * puisse entrer. Le compte ne donne accès à aucune donnée ; il doit être retiré avant
+ * toute mise en ligne.
  */
 const env = import.meta.env
 const IDENTIFIANT = env.VITE_DEMO_IDENTIFIANT ?? ''
 const MOT_DE_PASSE = env.VITE_DEMO_MOT_DE_PASSE ?? ''
+
+/** Paramètres de connexion du compte de démonstration, affichés sur la page de connexion. */
+export const PARAMETRES_DEMO = { identifiant: IDENTIFIANT, motDePasse: MOT_DE_PASSE }
 const CLE_SESSION = 'cap100-session-demo'
 
 /** Accès de démonstration proposé sur la page de connexion ? */

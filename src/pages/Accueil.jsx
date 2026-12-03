@@ -1,21 +1,25 @@
 /**
  * PAGE D'ACCUEIL
- * En-tête (logo, portail, personne connectée), menu latéral marine, bandeau d'accueil,
- * les 6 entités du Groupe, puis les espaces personnels (favoris, récemment consultés).
- * Aucun chiffre n'est inventé : les tableaux de bord Power BI viendront remplir ces espaces.
+ * En-tête (logo, portail, choix de la langue, personne connectée), menu latéral marine,
+ * bandeau d'accueil, les 6 entités du Groupe, puis les espaces personnels (favoris,
+ * récemment consultés). Aucun chiffre n'est inventé : les tableaux de bord Power BI
+ * viendront remplir ces espaces.
  */
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
 import Icone from 'src/composants/Icone'
+import SelecteurLangue from 'src/composants/SelecteurLangue'
 import { ENTITES } from 'src/entites'
 import { useAuth } from 'src/auth/AuthContext'
+import { locale } from 'src/i18n'
 import './Accueil.css'
 
 const PILIERS = [
-  { lettre: 'C.', mot: 'Coordonner', texte: 'les directions du Groupe et ses entités' },
-  { lettre: 'A.', mot: 'Analyser', texte: 'avec les mêmes définitions partout' },
-  { lettre: 'P.', mot: 'Piloter', texte: 'à partir de chiffres fiables et partagés' },
+  { lettre: 'C.', cle: 'coordonner' },
+  { lettre: 'A.', cle: 'analyser' },
+  { lettre: 'P.', cle: 'piloter' },
 ]
 
 const initiales = (nom = '') =>
@@ -27,7 +31,7 @@ const initiales = (nom = '') =>
     .join('')
 
 const dateDuJour = () => {
-  const texte = new Date().toLocaleDateString('fr-FR', {
+  const texte = new Date().toLocaleDateString(locale(), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -42,9 +46,11 @@ const allerA = (id) => (e) => {
 }
 
 const Accueil = () => {
+  const { t } = useTranslation()
   const { utilisateur, seDeconnecter } = useAuth()
   const [menuOuvert, setMenuOuvert] = useState(false)
   const enDemo = utilisateur.mode === 'demo'
+  const nom = enDemo ? t('accueil.compteDemo') : utilisateur.nom
 
   return (
     <div className={`acc${menuOuvert ? ' acc-menu-ouvert' : ''}`}>
@@ -53,7 +59,7 @@ const Accueil = () => {
         <button
           type="button"
           className="acc-bouton-menu"
-          aria-label="Ouvrir le menu"
+          aria-label={t('accueil.ouvrirMenu')}
           aria-expanded={menuOuvert}
           onClick={() => setMenuOuvert((o) => !o)}
         >
@@ -61,39 +67,45 @@ const Accueil = () => {
         </button>
         <img src={logoHolding} alt="Neptune Holding Co." className="acc-logo" />
         <div className="acc-portail">
-          <b>Portail CAP100</b>
-          <span>Coordonner, Analyser, Piloter</span>
+          <b>{t('app.portail')}</b>
+          <span>{t('app.devise')}</span>
         </div>
+
+        <SelecteurLangue className="acc-langue" />
 
         <div className="acc-personne">
           <span className="acc-avatar" aria-hidden="true">
-            {enDemo ? <Icone nom="utilisateur" taille={18} /> : initiales(utilisateur.nom)}
+            {enDemo ? <Icone nom="utilisateur" taille={18} /> : initiales(nom)}
           </span>
           <div className="acc-personne-texte">
-            <b>{utilisateur.nom}</b>
-            <span>{enDemo ? 'Mode démonstration' : utilisateur.email}</span>
+            <b>{nom}</b>
+            <span>{enDemo ? t('accueil.modeDemo') : utilisateur.email}</span>
           </div>
           <button
             type="button"
             className="acc-deconnexion"
             onClick={seDeconnecter}
-            title="Se déconnecter"
+            title={t('accueil.seDeconnecter')}
           >
             <Icone nom="sortie" taille={18} />
-            <span className="visuellement-cache">Se déconnecter</span>
+            <span className="visuellement-cache">{t('accueil.seDeconnecter')}</span>
           </button>
         </div>
       </header>
 
       {/* ---------- Menu latéral ---------- */}
-      <nav className="acc-menu" aria-label="Menu principal" onClick={() => setMenuOuvert(false)}>
-        <p className="acc-menu-titre">Navigation</p>
+      <nav
+        className="acc-menu"
+        aria-label={t('accueil.menu.principal')}
+        onClick={() => setMenuOuvert(false)}
+      >
+        <p className="acc-menu-titre">{t('accueil.menu.navigation')}</p>
         <a href="/" className="acc-menu-lien actif" aria-current="page" onClick={allerA('haut')}>
           <Icone nom="accueil" />
-          Accueil
+          {t('accueil.menu.accueil')}
         </a>
 
-        <p className="acc-menu-titre">Entités</p>
+        <p className="acc-menu-titre">{t('accueil.menu.entites')}</p>
         {ENTITES.map((e) => (
           <a
             key={e.cle}
@@ -108,31 +120,31 @@ const Accueil = () => {
           </a>
         ))}
 
-        <p className="acc-menu-titre">Mon espace</p>
+        <p className="acc-menu-titre">{t('accueil.menu.monEspace')}</p>
         <a href="#favoris" className="acc-menu-lien" onClick={allerA('favoris')}>
           <Icone nom="etoile" />
-          Favoris
+          {t('accueil.menu.favoris')}
         </a>
         <a href="#recents" className="acc-menu-lien" onClick={allerA('recents')}>
           <Icone nom="horloge" />
-          Récemment consultés
+          {t('accueil.menu.recents')}
         </a>
 
         <div className="acc-menu-pied">
           {enDemo ? (
             <span>
               <Icone nom="info" taille={16} />
-              Session de démonstration
+              {t('accueil.menu.sessionDemo')}
             </span>
           ) : (
             <span className="acc-securise">
               <Icone nom="bouclier" taille={16} />
-              Connexion sécurisée Microsoft
+              {t('accueil.menu.connexionMicrosoft')}
             </span>
           )}
           <span>
             <Icone nom="cadenas" taille={16} />
-            Neptune Holding Co. et ses filiales
+            {t('accueil.menu.groupe')}
           </span>
         </div>
       </nav>
@@ -145,17 +157,15 @@ const Accueil = () => {
             CAP100
           </span>
           <p className="acc-date">{dateDuJour()}</p>
-          <h1 id="acc-bienvenue">Bonjour, bienvenue sur le Portail CAP100</h1>
-          <p className="acc-bandeau-texte">
-            Les tableaux de bord des 6 entités du Groupe, réunis au même endroit.
-          </p>
+          <h1 id="acc-bienvenue">{t('accueil.bienvenue')}</h1>
+          <p className="acc-bandeau-texte">{t('accueil.bandeau')}</p>
           <ul className="acc-piliers">
             {PILIERS.map((p) => (
-              <li key={p.mot}>
+              <li key={p.cle}>
                 <b>
-                  {p.lettre} <span>{p.mot}</span>
+                  {p.lettre} <span>{t(`accueil.piliers.${p.cle}.mot`)}</span>
                 </b>
-                <p>{p.texte}</p>
+                <p>{t(`accueil.piliers.${p.cle}.texte`)}</p>
               </li>
             ))}
           </ul>
@@ -164,7 +174,7 @@ const Accueil = () => {
         <div className="acc-grille">
           <section aria-labelledby="acc-entites-titre">
             <div className="acc-section-entete">
-              <h2 id="acc-entites-titre">Les entités du Groupe</h2>
+              <h2 id="acc-entites-titre">{t('accueil.entitesTitre')}</h2>
             </div>
             <ul className="acc-entites">
               {ENTITES.map((e) => (
@@ -178,10 +188,10 @@ const Accueil = () => {
                     <img src={e.logo} alt={e.nom} />
                   </div>
                   <h3>{e.nom}</h3>
-                  <p>{e.activite}</p>
+                  <p>{t(`accueil.activites.${e.cle}`)}</p>
                   <div className="acc-entite-pied">
                     <Icone nom="graphique" taille={16} />
-                    Tableaux de bord bientôt disponibles
+                    {t('accueil.bientot')}
                   </div>
                 </li>
               ))}
@@ -190,32 +200,30 @@ const Accueil = () => {
 
           <aside className="acc-colonne">
             <section className="acc-carte" id="favoris" aria-labelledby="acc-favoris-titre">
-              <h2 id="acc-favoris-titre">Mes favoris</h2>
+              <h2 id="acc-favoris-titre">{t('accueil.favoris')}</h2>
               <div className="acc-vide">
                 <Icone nom="etoile" taille={26} />
-                <p>Vos tableaux de bord favoris apparaîtront ici.</p>
+                <p>{t('accueil.favorisVide')}</p>
               </div>
             </section>
 
             <section className="acc-carte" id="recents" aria-labelledby="acc-recents-titre">
-              <h2 id="acc-recents-titre">Récemment consultés</h2>
+              <h2 id="acc-recents-titre">{t('accueil.recents')}</h2>
               <div className="acc-vide">
                 <Icone nom="horloge" taille={26} />
-                <p>Les derniers tableaux de bord ouverts s’afficheront ici.</p>
+                <p>{t('accueil.recentsVide')}</p>
               </div>
             </section>
 
             <section className="acc-carte acc-acces" aria-labelledby="acc-acces-titre">
-              <h2 id="acc-acces-titre">Votre accès</h2>
+              <h2 id="acc-acces-titre">{t('accueil.acces')}</h2>
               <p>
                 <Icone nom="bouclier" taille={18} />
-                {enDemo
-                  ? 'Compte de démonstration : aucun tableau de bord n’est relié.'
-                  : 'Connecté avec votre compte professionnel Microsoft.'}
+                {enDemo ? t('accueil.accesDemo') : t('accueil.accesMicrosoft')}
               </p>
               <p>
                 <Icone nom="cadenas" taille={18} />
-                Chacun ne voit que les données qui le concernent.
+                {t('accueil.perimetre')}
               </p>
             </section>
           </aside>

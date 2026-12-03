@@ -2,7 +2,8 @@
  * PAGE DE CONNEXION : sur le modèle de FDQ, aux couleurs de Neptune Holding Co.
  *
  * La photo de la station Neptune Oil de Ngodi Bakoko occupe tout l'écran ; seule la carte
- * de connexion, en verre dépoli, y est posée.
+ * de connexion, en verre dépoli, y est posée, avec en haut à droite le rappel de la
+ * connexion sécurisée et le choix de la langue (FR | EN).
  * - Ordinateur : carte à gauche ; la photo est cadrée (Connexion.css) pour que la carte
  *   ne masque jamais le nom de la station ni l'emblème de l'auvent. Légende en bas à droite.
  * - Smartphone : carte centrée.
@@ -10,26 +11,22 @@
  * fondu dès qu'elle est chargée, puis un lent « travelling » avant et un reflet animent la page.
  *
  * Connexion : le compte professionnel Microsoft (cas normal) et, s'il est activé dans .env,
- * le compte de démonstration.
+ * le compte de démonstration, dont les paramètres sont affichés au-dessus du formulaire.
  */
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
 import embleme from 'src/assets/neptune-oil-embleme.png'
 import photoStation from 'src/assets/fond-station-ngodi-bakoko.webp'
 import apercuStation from 'src/assets/fond-station-ngodi-bakoko-apercu.webp'
 import Icone from 'src/composants/Icone'
+import SelecteurLangue from 'src/composants/SelecteurLangue'
 import { ENTITES } from 'src/entites'
 import { useAuth } from 'src/auth/AuthContext'
 import { MICROSOFT_CONFIGURE, erreurMicrosoft } from 'src/auth/microsoft'
-import { DEMO_ACTIVE } from 'src/auth/demo'
+import { DEMO_ACTIVE, PARAMETRES_DEMO } from 'src/auth/demo'
 import './Connexion.css'
-
-const GARANTIES = [
-  { icone: 'cadenas', texte: 'Aucun nouveau mot de passe' },
-  { icone: 'telephone', texte: 'Double vérification' },
-  { icone: 'bouclier', texte: 'Accès selon votre périmètre' },
-]
 
 /** Logo Microsoft (quatre carrés), tel que Microsoft le fournit pour ses boutons de connexion. */
 const LogoMicrosoft = () => (
@@ -42,6 +39,7 @@ const LogoMicrosoft = () => (
 )
 
 const FormulaireDemo = () => {
+  const { t } = useTranslation()
   const { seConnecterEnDemo } = useAuth()
   const [identifiant, setIdentifiant] = useState('')
   const [motDePasse, setMotDePasse] = useState('')
@@ -56,27 +54,26 @@ const FormulaireDemo = () => {
   return (
     <form className="cnx-demo-form" onSubmit={valider} noValidate>
       <label className="cnx-champ">
-        <span className="cnx-champ-libelle">Identifiant</span>
+        <span className="cnx-champ-libelle">{t('connexion.demo.identifiant')}</span>
         <span className="cnx-champ-saisie">
           <Icone nom="utilisateur" taille={18} />
           <input
             type="text"
             autoComplete="username"
-            placeholder="Identifiant de démonstration"
+            placeholder={t('connexion.demo.identifiantExemple')}
             value={identifiant}
             onChange={(e) => setIdentifiant(e.target.value)}
-            autoFocus
           />
         </span>
       </label>
       <label className="cnx-champ">
-        <span className="cnx-champ-libelle">Mot de passe</span>
+        <span className="cnx-champ-libelle">{t('connexion.demo.motDePasse')}</span>
         <span className="cnx-champ-saisie">
           <Icone nom="cadenas" taille={18} />
           <input
             type={voirMotDePasse ? 'text' : 'password'}
             autoComplete="current-password"
-            placeholder="Mot de passe"
+            placeholder={t('connexion.demo.motDePasse')}
             value={motDePasse}
             onChange={(e) => setMotDePasse(e.target.value)}
           />
@@ -84,7 +81,7 @@ const FormulaireDemo = () => {
             type="button"
             className="cnx-oeil"
             onClick={() => setVoirMotDePasse((v) => !v)}
-            aria-label={voirMotDePasse ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+            aria-label={t(voirMotDePasse ? 'connexion.demo.masquer' : 'connexion.demo.afficher')}
             aria-pressed={voirMotDePasse}
           >
             <Icone nom={voirMotDePasse ? 'oeilBarre' : 'oeil'} taille={18} />
@@ -93,19 +90,19 @@ const FormulaireDemo = () => {
       </label>
       {refus && (
         <p className="cnx-alerte" role="alert">
-          Identifiant ou mot de passe de démonstration incorrect.
+          {t('connexion.demo.refus')}
         </p>
       )}
       <button type="submit" className="cnx-bouton-demo">
-        Entrer en démonstration
+        {t('connexion.demo.entrer')}
       </button>
     </form>
   )
 }
 
 const Connexion = () => {
+  const { t } = useTranslation()
   const { seConnecterAvecMicrosoft } = useAuth()
-  const [demoOuverte, setDemoOuverte] = useState(false)
   const [erreur, setErreur] = useState(erreurMicrosoft())
 
   const microsoft = async () => {
@@ -130,14 +127,17 @@ const Connexion = () => {
         <div className="cnx-reflet" />
       </div>
 
-      <div className="cnx-securite" aria-hidden="true">
-        <Icone nom="bouclier" taille={16} />
-        Connexion sécurisée
+      <div className="cnx-haut">
+        <div className="cnx-securite" aria-hidden="true">
+          <Icone nom="bouclier" taille={16} />
+          {t('connexion.securisee')}
+        </div>
+        <SelecteurLangue surPhoto />
       </div>
 
       <div className="cnx-legende" aria-hidden="true">
         <img src={embleme} alt="" width={28} height={28} />
-        <span>Station Neptune Oil / Ngodi Bakoko</span>
+        <span>{t('connexion.legendePhoto')}</span>
       </div>
 
       <main className="cnx-zone">
@@ -145,15 +145,13 @@ const Connexion = () => {
           {/* En-tête : le Groupe, puis le portail et son accroche */}
           <header className="cnx-entete">
             <img src={logoHolding} alt="Neptune Holding Co." className="cnx-logo" />
-            <div className="cnx-sigle">Portail CAP100</div>
-            <div className="cnx-nom">Plateforme décisionnelle du Groupe</div>
-            <p className="cnx-accroche">Coordonner, Analyser, Piloter</p>
+            <div className="cnx-sigle">{t('app.portail')}</div>
+            <div className="cnx-nom">{t('app.plateforme')}</div>
+            <p className="cnx-accroche">{t('app.devise')}</p>
           </header>
 
-          <h1 className="cnx-titre">Connexion</h1>
-          <p className="cnx-sous-titre">
-            Avec votre compte professionnel Microsoft, celui d’Outlook et de Teams.
-          </p>
+          <h1 className="cnx-titre">{t('connexion.titre')}</h1>
+          <p className="cnx-sous-titre">{t('connexion.sousTitre')}</p>
 
           <button
             type="button"
@@ -164,70 +162,47 @@ const Connexion = () => {
             <span className="cnx-bouton-microsoft-logo">
               <LogoMicrosoft />
             </span>
-            Se connecter avec Microsoft
+            {t('connexion.boutonMicrosoft')}
           </button>
 
-          {!MICROSOFT_CONFIGURE && (
-            <p className="cnx-info">
-              <Icone nom="info" taille={16} />
-              Connexion Microsoft bientôt disponible : la DSI finalise l’enregistrement du portail
-              dans Entra ID.
-            </p>
-          )}
           {erreur && (
             <p className="cnx-alerte" role="alert">
-              Connexion Microsoft impossible : {erreur}
+              {t('connexion.microsoftImpossible', { erreur })}
             </p>
           )}
-
-          <ul className="cnx-garanties">
-            {GARANTIES.map((g) => (
-              <li key={g.texte}>
-                <Icone nom={g.icone} taille={16} />
-                {g.texte}
-              </li>
-            ))}
-          </ul>
 
           {DEMO_ACTIVE && (
             <div className="cnx-demo">
               <div className="cnx-separateur">
-                <span>ou</span>
+                <span>{t('connexion.ou')}</span>
               </div>
-              {demoOuverte ? (
-                <div className="cnx-demo-cadre">
-                  <div className="cnx-demo-entete">
-                    <b>Environnement de démonstration</b>
-                    <button
-                      type="button"
-                      className="cnx-demo-fermer"
-                      onClick={() => setDemoOuverte(false)}
-                      aria-label="Fermer l’accès de démonstration"
-                    >
-                      ×
-                    </button>
+              {/* Version de démonstration : les paramètres du compte sont affichés */}
+              <div className="cnx-demo-cadre">
+                <b className="cnx-demo-titre">
+                  <Icone nom="info" taille={16} />
+                  {t('connexion.demo.titre')}
+                </b>
+                <dl className="cnx-demo-parametres">
+                  <div>
+                    <dt>{t('connexion.demo.identifiant')}</dt>
+                    <dd translate="no">{PARAMETRES_DEMO.identifiant}</dd>
                   </div>
-                  <FormulaireDemo />
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className="cnx-bouton-ouvrir-demo"
-                  onClick={() => setDemoOuverte(true)}
-                >
-                  <Icone nom="utilisateur" taille={18} />
-                  Accès de démonstration
-                </button>
-              )}
+                  <div>
+                    <dt>{t('connexion.demo.motDePasse')}</dt>
+                    <dd translate="no">{PARAMETRES_DEMO.motDePasse}</dd>
+                  </div>
+                </dl>
+              </div>
+              <FormulaireDemo />
             </div>
           )}
 
           <footer className="cnx-pied">
             <p>
               <Icone nom="cadenas" taille={14} />
-              Accès réservé aux collaborateurs autorisés de Neptune Holding Co. et de ses filiales.
+              {t('connexion.reserve')}
             </p>
-            <ul className="cnx-entites" aria-label="Les entités du Groupe">
+            <ul className="cnx-entites" aria-label={t('connexion.entitesGroupe')}>
               {ENTITES.map((e) => (
                 <li key={e.cle} title={e.nom}>
                   <img src={e.logo} alt={e.nom} />

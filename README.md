@@ -31,7 +31,10 @@ Le portail s'ouvre sur <http://localhost:3100>.
   portail>/` et `http://localhost:3100/` pour le poste de développement).
 - **Compte de démonstration** : identifiant et mot de passe dans `.env`
   (`VITE_DEMO_IDENTIFIANT`, `VITE_DEMO_MOT_DE_PASSE`). Il ne donne accès à aucune donnée.
-  Ses valeurs sont incluses dans la page : **videz-les avant toute mise en ligne**.
+  La page de connexion affiche ces paramètres en clair au-dessus du formulaire :
+  **videz-les avant toute mise en ligne** (l'encadré et le formulaire disparaissent alors).
+- **Langue** : bouton FR | EN en haut à droite (connexion et accueil), mémorisé dans le
+  navigateur. Textes dans `src/i18n/fr.js` et `src/i18n/en.js` (mêmes clés).
 
 ## Fichiers
 

@@ -141,8 +141,6 @@
 /* ---------- Pastilles posées sur la photo ---------- */
 .cnx-securite,
 .cnx-legende {
-  position: fixed;
-  z-index: 1;
   display: flex;
   gap: 0.55rem;
   align-items: center;
@@ -158,16 +156,16 @@
   backdrop-filter: blur(10px) saturate(140%);
 }
 
-/* En haut à droite : rappel de la connexion sécurisée */
-.cnx-securite {
+/* En haut à droite : rappel de la connexion sécurisée, puis le choix de la langue (FR | EN) */
+.cnx-haut {
+  position: absolute;
   top: 1rem;
   right: 1rem;
-  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
   animation: cnx-apparition 0.8s 0.3s ease-out both;
-
-  .icone {
-    color: #8fd3a8;
-  }
 
   @media (min-width: 992px) {
     top: 1.5rem;
@@ -175,8 +173,24 @@
   }
 }
 
+.cnx-securite {
+  min-height: 2.6rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+
+  .icone {
+    color: #8fd3a8;
+  }
+
+  /* Petit téléphone : seule la langue reste en haut */
+  @media (max-width: 419.98px) {
+    display: none;
+  }
+}
+
 /* En bas à droite (ordinateur) : la station à l'écran */
 .cnx-legende {
+  position: fixed;
+  z-index: 1;
   right: 1.75rem;
   bottom: 1.5rem;
   display: none;
@@ -382,21 +396,6 @@
   border-radius: 8px;
 }
 
-.cnx-info {
-  display: flex;
-  gap: 0.5rem;
-  align-items: flex-start;
-  margin-top: 0.7rem;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--gris);
-
-  .icone {
-    margin-top: 0.1rem;
-    color: var(--ciel);
-  }
-}
-
 .cnx-alerte {
   margin-top: 0.7rem;
   padding: 0.55rem 0.8rem;
@@ -405,40 +404,6 @@
   background: #fdf0f0;
   border-left: 3px solid var(--rouge);
   border-radius: 8px;
-}
-
-/* Les trois garanties, côte à côte : pictogramme dans sa pastille, libellé dessous */
-.cnx-garanties {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 1.1rem 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    align-items: center;
-    padding: 0.6rem 0.35rem 0.55rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--marine);
-    text-align: center;
-    background: rgba(53, 137, 203, 0.07);
-    border: 1px solid rgba(53, 137, 203, 0.16);
-    border-radius: 10px;
-  }
-
-  .icone {
-    box-sizing: content-box;
-    padding: 0.35rem;
-    color: #fff;
-    background: linear-gradient(135deg, var(--marine-logo), var(--ciel));
-    border-radius: 50%;
-  }
 }
 
 /* ---------- Compte de démonstration ---------- */
@@ -462,62 +427,55 @@
   }
 }
 
-.cnx-bouton-ouvrir-demo {
-  display: flex;
-  gap: 0.55rem;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 2.9rem;
-  font-weight: 600;
-  color: var(--marine);
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(28, 63, 122, 0.25);
-  border-radius: 12px;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
-
-  &:hover {
-    background: #fff;
-    border-color: var(--marine-logo);
-  }
-}
-
-/* Encadré de démonstration : bleu ciel translucide, comme celui de FDQ */
+/* Paramètres du compte de démonstration : bleu ciel translucide, comme l'encadré de FDQ */
 .cnx-demo-cadre {
-  padding: 0.85rem 0.9rem 0.95rem;
+  margin-bottom: 0.85rem;
+  padding: 0.7rem 0.9rem 0.75rem;
   background: rgba(53, 137, 203, 0.1);
   border-left: 3px solid var(--ciel);
   border-radius: 10px;
 }
 
-.cnx-demo-entete {
+.cnx-demo-titre {
   display: flex;
+  gap: 0.45rem;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--marine);
 
-  b {
-    font-size: 0.85rem;
-    color: var(--marine);
+  .icone {
+    color: var(--ciel);
   }
 }
 
-.cnx-demo-fermer {
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  font-size: 1.25rem;
-  line-height: 1;
-  color: var(--gris);
-  background: none;
-  border: 0;
-  border-radius: 6px;
+.cnx-demo-parametres {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0;
 
-  &:hover {
-    color: var(--encre);
-    background: rgba(19, 33, 63, 0.06);
+  div {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  dt {
+    font-size: 0.8rem;
+    color: var(--gris);
+  }
+
+  dd {
+    margin: 0;
+    padding: 0.1rem 0.5rem;
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--marine);
+    background: #fff;
+    border: 1px solid rgba(53, 137, 203, 0.25);
+    border-radius: 6px;
+    user-select: all; /* un clic sélectionne toute la valeur, prête à copier */
   }
 }
 
