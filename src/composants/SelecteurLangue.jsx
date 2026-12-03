@@ -9,7 +9,7 @@
  * - `translate="no"` : les traducteurs automatiques ne doivent jamais toucher ce contrôle.
  *
  *   <SelecteurLangue />            dans l'en-tête de l'accueil
- *   <SelecteurLangue surPhoto />   sur la photo de la page de connexion
+ *   <SelecteurLangue enVerre />    sur le fond de la page de connexion (verre dépoli)
  */
 import { useTranslation } from 'react-i18next'
 
@@ -17,13 +17,13 @@ import Icone from 'src/composants/Icone'
 import { LANGUES, changerLangue } from 'src/i18n'
 import './SelecteurLangue.css'
 
-const SelecteurLangue = ({ surPhoto = false, className = '' }) => {
+const SelecteurLangue = ({ enVerre = false, className = '' }) => {
   const { t, i18n } = useTranslation()
   const active = LANGUES.findIndex((l) => l.code === i18n.language)
 
   return (
     <div
-      className={`langue${surPhoto ? ' langue-sur-photo' : ''} ${className}`}
+      className={`langue${enVerre ? ' langue-en-verre' : ''} ${className}`}
       role="group"
       aria-label={t('langue.choisir')}
       title={t('langue.choisir')}

@@ -82,32 +82,24 @@
   }
 }
 
-/* Variante posée sur la photo de la page de connexion : verre dépoli */
-.langue-sur-photo {
+/* Variante posée sur le fond de la page de connexion : verre dépoli clair */
+.langue-en-verre {
   padding: 0.3rem 0.3rem 0.3rem 0.65rem;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(4, 12, 36, 0.35);
+  box-shadow: 0 10px 24px -12px rgba(28, 63, 122, 0.35);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
 
   .langue-icone {
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--marine-logo);
   }
 
   .langue-piste {
-    background: rgba(12, 16, 40, 0.28);
-    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(28, 63, 122, 0.06);
+    border-color: rgba(28, 63, 122, 0.1);
     box-shadow: none;
-  }
-
-  .langue-option {
-    color: rgba(255, 255, 255, 0.8);
-
-    &:hover:not(.active) {
-      color: #fff;
-    }
   }
 }
 

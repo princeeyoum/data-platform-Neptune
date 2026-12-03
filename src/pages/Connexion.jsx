@@ -1,26 +1,22 @@
 /**
- * PAGE DE CONNEXION : sur le modèle de FDQ, aux couleurs de Neptune Holding Co.
+ * PAGE DE CONNEXION, aux couleurs de Neptune Holding Co. (fond « CAP100 moderne »).
  *
- * La photo de la station Neptune Oil de Ngodi Bakoko occupe tout l'écran ; seule la carte
- * de connexion, en verre dépoli, y est posée, avec en haut à droite le rappel de la
- * connexion sécurisée et le choix de la langue (FR | EN).
- * - Ordinateur : carte à gauche ; la photo est cadrée (Connexion.css) pour que la carte
- *   ne masque jamais le nom de la station ni l'emblème de l'auvent. Légende en bas à droite.
- * - Smartphone : carte centrée.
- * Une miniature floue (≈ 260 octets) s'affiche aussitôt ; la photo nette la recouvre en
- * fondu dès qu'elle est chargée, puis un lent « travelling » avant et un reflet animent la page.
+ * Fond clair : halos de couleur, quadrillage léger et faisceau de lignes de flux.
+ * - Ordinateur : à gauche, la mosaïque du Groupe (Neptune Holding Co. et ses entités, en
+ *   perspective) ; à droite, la carte de connexion.
+ * - Tablette et smartphone : la carte seule, centrée sur le fond.
+ * En haut à droite : le rappel de la connexion sécurisée et le choix de la langue (FR | EN).
  *
- * Connexion : le compte professionnel Microsoft (cas normal) et, s'il est activé dans .env,
- * le compte de démonstration, dont les paramètres sont affichés au-dessus du formulaire.
+ * Connexion : avec les identifiants Microsoft (cas normal) : l'adresse e-mail ici, le mot de
+ * passe ensuite sur la page de Microsoft. S'il est activé dans .env, le compte de
+ * démonstration (sans Microsoft), dont les paramètres sont affichés au-dessus du formulaire.
  */
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
-import embleme from 'src/assets/neptune-oil-embleme.png'
-import photoStation from 'src/assets/fond-station-ngodi-bakoko.webp'
-import apercuStation from 'src/assets/fond-station-ngodi-bakoko-apercu.webp'
 import Icone from 'src/composants/Icone'
+import MosaiqueGroupe from 'src/composants/MosaiqueGroupe'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
 import { ENTITES } from 'src/donnees/entites'
 import { useAuth } from 'src/auth/AuthContext'
@@ -35,6 +31,49 @@ const LogoMicrosoft = () => (
     <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
     <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
     <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
+  </svg>
+)
+
+/**
+ * Faisceau de sept lignes de flux, en bas de l'écran (repère 1920 x 1080, couvrant l'écran
+ * sans déformation, traits d'épaisseur constante). Un signal lumineux parcourt lentement la
+ * ligne centrale.
+ */
+const FLUX = Array.from({ length: 7 }, (_, k) => {
+  const d = `M-50 ${960 + 14 * k}C500 ${860 + 10 * k} 900 ${1010 - 6 * k} 1350 ${760 + 9 * k}S1800 ${520 + 12 * k} 1990 ${430 + 14 * k}`
+  return { d, opacite: 0.9 - 0.18 * Math.abs(k - 3), centrale: k === 3 }
+})
+
+const LignesDeFlux = () => (
+  <svg className="cnx-flux" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="cnx-flux-degrade" x1="0" x2="1">
+        <stop offset="0" stopColor="#2f7fc4" stopOpacity="0" />
+        <stop offset=".5" stopColor="#2f7fc4" stopOpacity=".5" />
+        <stop offset="1" stopColor="#22c3a6" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#cnx-flux-degrade)">
+      {FLUX.map(({ d, opacite, centrale }) => (
+        <path
+          key={d}
+          d={d}
+          strokeWidth={centrale ? 1.6 : 1}
+          opacity={opacite}
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
+    </g>
+    <path
+      className="cnx-flux-signal"
+      d={FLUX[3].d}
+      pathLength="1"
+      fill="none"
+      stroke="#2f7fc4"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      vectorEffect="non-scaling-stroke"
+    />
   </svg>
 )
 
@@ -109,31 +148,111 @@ const FormulaireDemo = () => {
   )
 }
 
-const Connexion = () => {
+/** Forme d'une adresse e-mail (le compte lui-même est vérifié par Microsoft). */
+const FORME_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/**
+ * Connexion Microsoft, en deux temps :
+ * 1. l'adresse e-mail Microsoft, saisie ici ;
+ * 2. le mot de passe Microsoft, saisi sur la page sécurisée de Microsoft, adresse déjà
+ *    remplie (jamais sur le portail : voir src/auth/microsoft.js).
+ */
+const FormulaireMicrosoft = () => {
   const { t } = useTranslation()
   const { seConnecterAvecMicrosoft } = useAuth()
+  const id = useId()
+  const [email, setEmail] = useState('')
+  const [invalide, setInvalide] = useState(false)
+  const [envoi, setEnvoi] = useState(false)
   const [erreur, setErreur] = useState(erreurMicrosoft())
 
-  const microsoft = async () => {
+  const valider = async (e) => {
+    e.preventDefault()
+    const adresse = email.trim()
+    if (!FORME_EMAIL.test(adresse)) {
+      setInvalide(true)
+      return
+    }
+    setInvalide(false)
     setErreur(null)
+    setEnvoi(true)
     try {
-      await seConnecterAvecMicrosoft()
-    } catch (e) {
-      setErreur(e?.message ?? String(e))
+      await seConnecterAvecMicrosoft(adresse)
+    } catch (err) {
+      setErreur(err?.message ?? String(err))
+      setEnvoi(false)
     }
   }
 
   return (
-    <div
-      className="cnx"
-      style={{
-        '--cnx-photo': `url(${photoStation})`,
-        '--cnx-apercu': `url(${apercuStation})`,
-      }}
-    >
-      {/* Fond : aperçu flou instantané, photo, voile, reflet (purement décoratif) */}
+    <form className="cnx-microsoft" onSubmit={valider} noValidate>
+      <fieldset disabled={!MICROSOFT_CONFIGURE || envoi}>
+        <label className="cnx-etiquette" htmlFor={`${id}-email`}>
+          {t('connexion.email')}
+        </label>
+        <span className="cnx-champ-saisie">
+          <Icone nom="enveloppe" taille={18} />
+          <input
+            id={`${id}-email`}
+            type="email"
+            inputMode="email"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="go"
+            placeholder={t('connexion.emailExemple')}
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setInvalide(false)
+            }}
+            aria-invalid={invalide}
+            aria-describedby={invalide ? `${id}-invalide` : `${id}-etape`}
+          />
+        </span>
+        {invalide && (
+          <p id={`${id}-invalide`} className="cnx-alerte" role="alert">
+            {t('connexion.emailInvalide')}
+          </p>
+        )}
+
+        <button type="submit" className="cnx-bouton-microsoft">
+          <span className="cnx-bouton-microsoft-logo">
+            <LogoMicrosoft />
+          </span>
+          {t(envoi ? 'connexion.redirection' : 'connexion.boutonMicrosoft')}
+        </button>
+      </fieldset>
+
+      {/* Ce qui suit : le mot de passe, sur la page de Microsoft */}
+      <p id={`${id}-etape`} className="cnx-etape">
+        <Icone nom="cadenas" taille={14} />
+        {t('connexion.etapeMotDePasse')}
+      </p>
+
+      {erreur && (
+        <p className="cnx-alerte" role="alert">
+          {t('connexion.microsoftImpossible', { erreur })}
+        </p>
+      )}
+    </form>
+  )
+}
+
+const Connexion = () => {
+  const { t } = useTranslation()
+
+  return (
+    <div className="cnx">
+      {/* Fond : halos, quadrillage, lignes de flux, grain (purement décoratif) */}
       <div className="cnx-fond" aria-hidden="true">
-        <div className="cnx-reflet" />
+        <LignesDeFlux />
+      </div>
+
+      {/* Ordinateur : la mosaïque du Groupe, à gauche de la carte */}
+      <div className="cnx-vitrine">
+        <MosaiqueGroupe />
       </div>
 
       <div className="cnx-haut">
@@ -141,7 +260,7 @@ const Connexion = () => {
           <Icone nom="bouclier" taille={16} />
           {t('connexion.securisee')}
         </div>
-        <SelecteurLangue surPhoto />
+        <SelecteurLangue enVerre />
       </div>
 
       <main className="cnx-zone">
@@ -157,47 +276,35 @@ const Connexion = () => {
           <h1 className="cnx-titre">{t('connexion.titre')}</h1>
           <p className="cnx-sous-titre">{t('connexion.sousTitre')}</p>
 
-          <button
-            type="button"
-            className="cnx-bouton-microsoft"
-            onClick={microsoft}
-            disabled={!MICROSOFT_CONFIGURE}
-          >
-            <span className="cnx-bouton-microsoft-logo">
-              <LogoMicrosoft />
-            </span>
-            {t('connexion.boutonMicrosoft')}
-          </button>
-
-          {erreur && (
-            <p className="cnx-alerte" role="alert">
-              {t('connexion.microsoftImpossible', { erreur })}
-            </p>
-          )}
+          <FormulaireMicrosoft />
 
           {DEMO_ACTIVE && (
             <div className="cnx-demo">
               <div className="cnx-separateur">
                 <span>{t('connexion.ou')}</span>
               </div>
-              {/* Version de démonstration : les paramètres du compte sont affichés */}
-              <div className="cnx-demo-cadre">
-                <b className="cnx-demo-titre">
+              {/* Démonstration, repliée : la connexion Microsoft reste la seule évidente.
+                  Une fois dépliée, les paramètres du compte sont affichés. */}
+              <details className="cnx-demo-volet">
+                <summary className="cnx-demo-titre">
                   <Icone nom="info" taille={16} />
-                  {t('connexion.demo.titre')}
-                </b>
-                <dl className="cnx-demo-parametres">
-                  <div>
-                    <dt>{t('connexion.demo.identifiant')}</dt>
-                    <dd translate="no">{PARAMETRES_DEMO.identifiant}</dd>
-                  </div>
-                  <div>
-                    <dt>{t('connexion.demo.motDePasse')}</dt>
-                    <dd translate="no">{PARAMETRES_DEMO.motDePasse}</dd>
-                  </div>
-                </dl>
-              </div>
-              <FormulaireDemo />
+                  <span>{t('connexion.demo.titre')}</span>
+                  <Icone nom="chevron" taille={16} className="cnx-demo-chevron" />
+                </summary>
+                <div className="cnx-demo-contenu">
+                  <dl className="cnx-demo-parametres">
+                    <div>
+                      <dt>{t('connexion.demo.identifiant')}</dt>
+                      <dd translate="no">{PARAMETRES_DEMO.identifiant}</dd>
+                    </div>
+                    <div>
+                      <dt>{t('connexion.demo.motDePasse')}</dt>
+                      <dd translate="no">{PARAMETRES_DEMO.motDePasse}</dd>
+                    </div>
+                  </dl>
+                  <FormulaireDemo />
+                </div>
+              </details>
             </div>
           )}
 
@@ -216,12 +323,6 @@ const Connexion = () => {
           </footer>
         </div>
       </main>
-
-      {/* En bas à droite (ordinateur) : la station à l'écran */}
-      <div className="cnx-legende" aria-hidden="true">
-        <img src={embleme} alt="" width={28} height={28} />
-        <span>{t('connexion.legendePhoto')}</span>
-      </div>
     </div>
   )
 }

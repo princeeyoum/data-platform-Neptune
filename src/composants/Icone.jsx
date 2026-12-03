@@ -73,6 +73,12 @@ const TRACES = {
       <path d="M6 17v-5M11 17V7M16 17v-8M21 17V4" />
     </>
   ),
+  enveloppe: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
   utilisateur: (
     <>
       <circle cx="12" cy="8" r="4" />

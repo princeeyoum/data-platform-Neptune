@@ -24,14 +24,21 @@ export default {
   },
   connexion: {
     securisee: 'Connexion sécurisée',
-    legendePhoto: 'Station Neptune Oil / Ngodi Bakoko',
     titre: 'Connexion',
-    sousTitre: 'Avec votre compte professionnel Microsoft, celui d’Outlook et de Teams.',
-    boutonMicrosoft: 'Se connecter avec Microsoft',
+    sousTitre:
+      'Avec vos identifiants Microsoft : l’adresse e-mail et le mot de passe d’Outlook et de Teams.',
+    email: 'Adresse e-mail professionnelle',
+    emailExemple: 'prenom.nom@entreprise.com',
+    emailInvalide:
+      'Saisissez votre adresse e-mail professionnelle, par exemple prenom.nom@entreprise.com.',
+    boutonMicrosoft: 'Continuer avec Microsoft',
+    redirection: 'Ouverture de la page Microsoft…',
+    etapeMotDePasse:
+      'Votre mot de passe Microsoft vous sera demandé à l’étape suivante, sur la page sécurisée de Microsoft. Le portail ne le voit jamais.',
     microsoftImpossible: 'Connexion Microsoft impossible : {{erreur}}',
     ou: 'ou',
     demo: {
-      titre: 'Compte de démonstration',
+      titre: 'Compte de démonstration, sans compte Microsoft',
       identifiant: 'Identifiant',
       motDePasse: 'Mot de passe',
       afficher: 'Afficher le mot de passe',

@@ -23,14 +23,20 @@ export default {
   },
   connexion: {
     securisee: 'Secure sign-in',
-    legendePhoto: 'Neptune Oil station / Ngodi Bakoko',
     titre: 'Sign in',
-    sousTitre: 'With your Microsoft work account, the one you use for Outlook and Teams.',
-    boutonMicrosoft: 'Sign in with Microsoft',
+    sousTitre:
+      'With your Microsoft credentials: the email address and password you use for Outlook and Teams.',
+    email: 'Work email address',
+    emailExemple: 'firstname.lastname@company.com',
+    emailInvalide: 'Enter your work email address, e.g. firstname.lastname@company.com.',
+    boutonMicrosoft: 'Continue with Microsoft',
+    redirection: 'Opening the Microsoft page…',
+    etapeMotDePasse:
+      'You will enter your Microsoft password in the next step, on Microsoft’s secure page. The portal never sees it.',
     microsoftImpossible: 'Microsoft sign-in failed: {{erreur}}',
     ou: 'or',
     demo: {
-      titre: 'Demo account',
+      titre: 'Demo account, no Microsoft account needed',
       identifiant: 'Username',
       motDePasse: 'Password',
       afficher: 'Show password',

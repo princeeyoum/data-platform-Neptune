@@ -1,0 +1,238 @@
+/* ---------------------------------------------------------------------------
+   Mosaïque du Groupe (page de connexion, ordinateur) : tuiles en verre clair sur un
+   plan incliné. Toutes les mesures sont en unités du fond d'origine (1920 x 1080),
+   multipliées par --u, l'échelle calculée par Connexion.css.
+   --------------------------------------------------------------------------- */
+
+.mos {
+  position: relative;
+  width: calc(866 * var(--u));
+  height: calc(538 * var(--u));
+  perspective: calc(2200 * var(--u));
+  pointer-events: none;
+  user-select: none;
+
+  /* Ombre portée au sol, sous le plan */
+  &::before {
+    position: absolute;
+    top: calc(519 * var(--u));
+    left: calc(-127 * var(--u));
+    width: calc(1120 * var(--u));
+    height: calc(140 * var(--u));
+    content: '';
+    background: radial-gradient(closest-side, rgba(28, 63, 122, 0.18), rgba(28, 63, 122, 0));
+    border-radius: 50%;
+    filter: blur(calc(18 * var(--u)));
+    animation: mos-apparition 1.2s 0.3s ease-out both;
+  }
+}
+
+/* Le plan : grille 4 x 4, inclinée, qui flotte lentement */
+.mos-plan {
+  --plan: scale(1.08) rotateX(26deg) rotateY(-16deg) rotateZ(9deg);
+
+  display: grid;
+  grid-template-rows: repeat(4, calc(118 * var(--u)));
+  grid-template-columns: repeat(4, calc(200 * var(--u)));
+  gap: calc(22 * var(--u));
+  height: 100%;
+  transform: var(--plan);
+  transform-style: preserve-3d;
+  animation: mos-flotter 14s 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes mos-flotter {
+  from {
+    transform: var(--plan) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.08) rotateX(23deg) rotateY(-13deg) rotateZ(8deg)
+      translate3d(0, calc(-10 * var(--u)), 0);
+  }
+}
+
+/* ---------- Tuiles ---------- */
+.mos-tuile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: calc(var(--marge-v, 16) * var(--u)) calc(var(--marge-h, 18) * var(--u));
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: calc(22 * var(--u));
+  box-shadow:
+    0 calc(40 * var(--u)) calc(60 * var(--u)) calc(-30 * var(--u)) rgba(28, 63, 122, 0.38),
+    0 calc(10 * var(--u)) calc(20 * var(--u)) calc(-12 * var(--u)) rgba(28, 63, 122, 0.18),
+    inset 0 1px 0 #fff;
+  transform: translateZ(calc(var(--z) * var(--u)));
+  /* Les tuiles s'élèvent une à une, le Holding d'abord */
+  animation: mos-elevation 0.9s calc(0.25s + var(--i) * 0.07s) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+@keyframes mos-elevation {
+  from {
+    opacity: 0;
+    transform: translateZ(calc(var(--z) * var(--u) - 60 * var(--u)));
+  }
+}
+
+@keyframes mos-apparition {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Neptune Holding Co. : la tuile maîtresse, liseré aux couleurs du portail et halo */
+.mos-holding {
+  position: relative;
+  background: #fff;
+  border: 0;
+  border-radius: calc(30 * var(--u));
+  box-shadow:
+    0 calc(60 * var(--u)) calc(90 * var(--u)) calc(-36 * var(--u)) rgba(28, 63, 122, 0.55),
+    0 0 0 calc(14 * var(--u)) rgba(255, 255, 255, 0.45),
+    0 0 calc(90 * var(--u)) rgba(47, 127, 196, 0.25);
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    padding: max(1.5px, calc(2 * var(--u)));
+    content: '';
+    background: linear-gradient(135deg, #2f7fc4, #22c3a6 50%, #8ea8ff);
+    border-radius: inherit;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+/* ---------- Tuiles de données : deux libellés (barres grises) et un graphique ---------- */
+.mos-courbe,
+.mos-barres {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: calc(16 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u));
+  background: rgba(255, 255, 255, 0.62);
+
+  .mos-viz {
+    height: calc(58 * var(--u));
+  }
+}
+
+.mos-libelle {
+  display: block;
+  flex-shrink: 0;
+  width: 46%;
+  height: calc(7 * var(--u));
+  margin-bottom: calc(7 * var(--u));
+  background: #b9d0ec;
+  border-radius: calc(4 * var(--u));
+}
+
+.mos-libelle-court {
+  width: 28%;
+  margin-bottom: auto;
+  background: #d7e4f4;
+}
+
+.mos-viz {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.mos-anneau {
+  gap: calc(14 * var(--u));
+  justify-content: flex-start;
+  padding: calc(16 * var(--u)) calc(18 * var(--u));
+  background: rgba(255, 255, 255, 0.62);
+
+  .mos-viz {
+    width: calc(76 * var(--u));
+    height: calc(76 * var(--u));
+  }
+
+  .mos-libelles {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(7 * var(--u));
+  }
+
+  .mos-libelle {
+    width: 80%;
+    margin: 0;
+  }
+
+  .mos-libelle-court {
+    width: 50%;
+  }
+}
+
+/* Les graphiques se dessinent une fois les tuiles posées */
+.mos-trace {
+  stroke-dasharray: 1;
+  animation: mos-trace 1.4s 1.1s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes mos-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.mos-aire {
+  animation: mos-apparition 1s 1.6s ease-out both;
+}
+
+.mos-barre {
+  transform-origin: 50% 100%;
+  transform-box: fill-box;
+  animation: mos-barre 0.7s calc(1.1s + var(--i) * 0.06s) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes mos-barre {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.mos-arc {
+  animation: mos-arc 1.1s 1.15s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+.mos-arc-second {
+  animation-delay: 1.7s;
+  animation-duration: 0.6s;
+}
+
+@keyframes mos-arc {
+  from {
+    stroke-dasharray: 0 176;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mos,
+  .mos *,
+  .mos::before {
+    animation: none !important;
+  }
+}

@@ -4,9 +4,15 @@
  *   VITE_ENTRA_TENANT_ID   annuaire du Groupe
  *   VITE_ENTRA_CLIENT_ID   ID d'application (client) de l'inscription « Portail CAP100 »
  *
- * Déroulé : le bouton envoie vers Microsoft (redirection), qui revient sur l'accueil
- * du portail. Au démarrage, AVANT le premier affichage, `demarrerMicrosoft` termine ce
- * retour et récupère le compte. La double vérification (MFA) est appliquée par Microsoft.
+ * Déroulé : la personne saisit son adresse e-mail Microsoft sur la page de connexion du
+ * portail ; le bouton l'envoie vers Microsoft (redirection), adresse déjà remplie, où elle
+ * saisit son mot de passe Microsoft. Microsoft revient ensuite sur l'accueil du portail.
+ * Au démarrage, AVANT le premier affichage, `demarrerMicrosoft` termine ce retour et
+ * récupère le compte. La double vérification (MFA) est appliquée par Microsoft.
+ *
+ * Le mot de passe n'est jamais saisi sur le portail : seule la page de Microsoft le reçoit
+ * (règle de sécurité de Microsoft pour les applications web, et garantie contre
+ * l'hameçonnage : un mot de passe Microsoft ne se tape que sur une page Microsoft).
  *
  * Power BI : dès la connexion, la personne consent aussi à la lecture de ses rapports.
  * `jetonPowerBI` fournit ensuite le jeton qui affiche les rapports avec SES droits
@@ -105,13 +111,17 @@ export const demarrerMicrosoft = async () => {
 /** Erreur survenue au démarrage (retour de Microsoft refusé, configuration…), ou null. */
 export const erreurMicrosoft = () => erreurDemarrage
 
-/** Envoie vers la page de connexion Microsoft (le portail est quitté). */
-export const connexionMicrosoft = async () => {
+/**
+ * Envoie vers la page de connexion Microsoft (le portail est quitté).
+ * @param {string} [email] adresse saisie sur le portail : Microsoft la reprend et ne demande
+ *   plus que le mot de passe. Sans adresse, Microsoft propose de choisir le compte.
+ */
+export const connexionMicrosoft = async (email) => {
   if (!msal) throw new Error(erreurDemarrage ?? 'Connexion Microsoft non configurée.')
   await msal.loginRedirect({
     scopes: DROITS,
     extraScopesToConsent: DROITS_POWER_BI,
-    prompt: 'select_account',
+    ...(email ? { loginHint: email } : { prompt: 'select_account' }),
   })
 }
 
