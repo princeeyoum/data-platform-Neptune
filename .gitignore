@@ -1,0 +1,29 @@
+# Prêt pour un futur dépôt Git (le projet n'est relié à aucun dépôt pour le moment)
+
+# Dépendances (réinstallées par « npm ci » à partir de package-lock.json)
+node_modules/
+
+# Build
+/build
+/dist
+
+# Variables d'environnement locales : ne JAMAIS publier
+.env
+.env.*
+!.env.example
+
+# Journaux et caches
+*.log
+.eslintcache
+.vite/
+coverage/
+
+# Éditeurs et systèmes
+.claude/launch.json
+.idea/
+.vscode/*
+!.vscode/extensions.json
+~$*
+Thumbs.db
+desktop.ini
+.DS_Store

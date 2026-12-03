@@ -1,0 +1,3 @@
+# Portail interne : rien à indexer.
+User-agent: *
+Disallow: /

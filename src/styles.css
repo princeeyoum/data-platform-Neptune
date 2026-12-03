@@ -1,0 +1,86 @@
+/* ---------------------------------------------------------------------------
+   Charte Neptune Holding Co. (logo et présentation CAP100)
+     Marine  #1C3F7A   Bleu foncé du logo  #22529A
+     Bleu    #2F7FC4   Bleu ciel du logo   #3589CB
+   --------------------------------------------------------------------------- */
+:root {
+  --marine: #1c3f7a;
+  --marine-logo: #22529a;
+  --bleu: #2f7fc4;
+  --ciel: #3589cb;
+  --encre: #13213f;
+  --gris: #56637d;
+  --gris-clair: #7a869d;
+  --trait: #d8dfea;
+  --fond: #f3f6fa;
+  --surface: #fff;
+  --vert: #1e8a4c;
+  --rouge: #c43c3c;
+  --degrade: linear-gradient(135deg, #1c3f7a 0%, #22529a 45%, #2f6db5 100%);
+  --ombre: 0 12px 32px -18px rgba(28, 63, 122, 0.35);
+  --police: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+body {
+  font-family: var(--police);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ciel);
+  outline-offset: 2px;
+}
+
+.icone {
+  flex-shrink: 0;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

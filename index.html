@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no" class="notranslate">
+  <head>
+    <meta charset="utf-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portail CAP100 de Neptune Holding Co. : tous les tableaux de bord du Groupe, au même endroit.">
+    <meta name="application-name" content="Portail CAP100">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Portail CAP100 | Neptune Holding Co.</title>
+    <meta name="theme-color" content="#1c3f7a">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <style>
+      /* Écran de démarrage, retiré en fondu au premier affichage (src/index.jsx) */
+      #cap-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: #fff;
+        background: linear-gradient(135deg, #1c3f7a 0%, #2f6db5 100%);
+        transition: opacity .4s ease;
+      }
+      #cap-splash.sortie { opacity: 0; }
+      .cap-splash-anneau {
+        width: 3rem;
+        height: 3rem;
+        border: 4px solid rgba(255, 255, 255, .25);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: cap-splash-tour 1s linear infinite;
+      }
+      .cap-splash-titre { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+      @keyframes cap-splash-tour { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .cap-splash-anneau { animation: none; } }
+    </style>
+  </head>
+  <body class="notranslate" translate="no">
+    <noscript>Vous devez activer JavaScript pour utiliser le Portail CAP100.</noscript>
+    <div id="cap-splash" aria-hidden="true">
+      <div class="cap-splash-anneau"></div>
+      <div class="cap-splash-titre">Portail CAP100</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
+</html>

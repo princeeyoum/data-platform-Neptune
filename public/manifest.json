@@ -1,0 +1,12 @@
+{
+  "short_name": "CAP100",
+  "name": "Portail CAP100 | Neptune Holding Co.",
+  "description": "Tous les tableaux de bord du Groupe Neptune Holding Co., au même endroit.",
+  "lang": "fr",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1c3f7a",
+  "background_color": "#f3f6fa"
+}

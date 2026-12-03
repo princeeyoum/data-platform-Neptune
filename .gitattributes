@@ -1,0 +1,4 @@
+# Enforce Unix newlines
+* text=auto eol=lf
+# Fichiers de commandes Windows : CRLF obligatoire (sinon cmd.exe se perd dans les étiquettes)
+*.cmd text eol=crlf

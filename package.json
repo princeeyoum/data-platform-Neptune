@@ -1,0 +1,41 @@
+{
+  "name": "portail-cap100",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portail CAP100 de Neptune Holding Co. : point d'entrée unique vers les tableaux de bord du Groupe",
+  "license": "UNLICENSED",
+  "author": "Neptune Holding Co. : Direction du Contrôle de Gestion (Service ERP, BI & Process Automation)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@azure/msal-browser": "^4.30.0",
+    "@fontsource-variable/inter": "^5.2.8",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2"
+  },
+  "overrides": {
+    "rollup": "4.63.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "autoprefixer": "^10.5.4",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^16.5.0",
+    "postcss": "^8.5.26",
+    "prettier": "3.9.6",
+    "vite": "^7.3.6"
+  }
+}
