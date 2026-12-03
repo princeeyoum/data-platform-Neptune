@@ -181,6 +181,17 @@
   }
 }
 
+/* « Organisation du Groupe » : un bouton (il ouvre un panneau), présenté comme les liens */
+button.acc-menu-lien {
+  width: 100%;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
 .acc-menu-logo {
   flex-shrink: 0;
   width: 3.1rem;
@@ -319,7 +330,9 @@
 
 .acc-section-entete {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
   justify-content: space-between;
   margin-bottom: 0.9rem;
 
@@ -375,15 +388,68 @@
   }
 }
 
+/* Ouvre l'organisation du Groupe */
+.acc-bouton-organisation {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0.4rem 0.95rem 0.4rem 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--marine);
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+
+  .icone {
+    color: var(--ciel);
+  }
+
+  &:hover {
+    border-color: var(--marine-logo);
+    box-shadow: var(--ombre);
+    transform: translateY(-1px);
+  }
+}
+
 .acc-entite-logo {
   display: flex;
+  gap: 0.75rem;
   align-items: center;
+  justify-content: space-between;
   height: 3rem;
 
   img {
+    min-width: 0;
     max-width: 75%;
     max-height: 100%;
     object-fit: contain;
+  }
+}
+
+/* Raccourci vers l'organisation de l'entité */
+.acc-entite-organisation {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 9%, white);
+  border: 1px solid color-mix(in srgb, var(--c) 25%, white);
+  border-radius: 10px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  &:hover {
+    color: #fff;
+    background: var(--c);
   }
 }
 

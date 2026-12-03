@@ -72,8 +72,9 @@ button {
   white-space: nowrap;
 }
 
-/* Menu ouvert sur tablette ou téléphone : la page dessous ne défile plus */
-html.defilement-bloque {
+/* Menu (tablette, téléphone) ou organisation du Groupe ouverts : la page dessous ne défile plus */
+html.defilement-bloque,
+html.organigramme-ouvert {
   overflow: hidden;
 }
 

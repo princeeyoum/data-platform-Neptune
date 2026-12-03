@@ -53,6 +53,20 @@ const TRACES = {
   ),
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   croix: <path d="M6 6l12 12M18 6L6 18" />,
+  organigramme: (
+    <>
+      <rect x="9" y="2.5" width="6" height="4.5" rx="1.2" />
+      <rect x="2.5" y="16.5" width="6" height="4.5" rx="1.2" />
+      <rect x="15.5" y="16.5" width="6" height="4.5" rx="1.2" />
+      <path d="M12 7v4.5M5.5 16.5v-2.5h13v2.5M12 11.5v2.5" />
+    </>
+  ),
+  lien: (
+    <>
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" />
+      <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" />
+    </>
+  ),
   graphique: (
     <>
       <path d="M3 21h18" />

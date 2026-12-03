@@ -12,6 +12,7 @@ import logoHolding from 'src/assets/neptune-holding.webp'
 import Icone from 'src/composants/Icone'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
 import Signature from 'src/composants/Signature'
+import Organigramme from 'src/composants/Organigramme'
 import { ENTITES } from 'src/entites'
 import { useAuth } from 'src/auth/AuthContext'
 import { locale } from 'src/i18n'
@@ -50,6 +51,7 @@ const Accueil = () => {
   const { t } = useTranslation()
   const { utilisateur, seDeconnecter } = useAuth()
   const [menuOuvert, setMenuOuvert] = useState(false)
+  const [organigramme, setOrganigramme] = useState(null) // clé de l'entité affichée, ou null
   const enDemo = utilisateur.mode === 'demo'
   const nom = enDemo ? t('accueil.compteDemo') : utilisateur.nom
 
@@ -125,6 +127,10 @@ const Accueil = () => {
           <Icone nom="accueil" />
           {t('accueil.menu.accueil')}
         </a>
+        <button type="button" className="acc-menu-lien" onClick={() => setOrganigramme('no')}>
+          <Icone nom="organigramme" />
+          {t('accueil.menu.organisation')}
+        </button>
 
         <p className="acc-menu-titre">{t('accueil.menu.entites')}</p>
         {ENTITES.map((e) => (
@@ -196,6 +202,14 @@ const Accueil = () => {
           <section aria-labelledby="acc-entites-titre">
             <div className="acc-section-entete">
               <h2 id="acc-entites-titre">{t('accueil.entitesTitre')}</h2>
+              <button
+                type="button"
+                className="acc-bouton-organisation"
+                onClick={() => setOrganigramme('no')}
+              >
+                <Icone nom="organigramme" taille={18} />
+                {t('organisation.ouvrir')}
+              </button>
             </div>
             <ul className="acc-entites">
               {ENTITES.map((e) => (
@@ -207,6 +221,15 @@ const Accueil = () => {
                 >
                   <div className="acc-entite-logo">
                     <img src={e.logo} alt={e.nom} />
+                    <button
+                      type="button"
+                      className="acc-entite-organisation"
+                      onClick={() => setOrganigramme(e.cle)}
+                      title={t('organisation.voirEntite', { entite: e.nom })}
+                      aria-label={t('organisation.voirEntite', { entite: e.nom })}
+                    >
+                      <Icone nom="organigramme" taille={18} />
+                    </button>
                   </div>
                   <h3>{e.nom}</h3>
                   <p>{t(`accueil.activites.${e.cle}`)}</p>
@@ -254,6 +277,11 @@ const Accueil = () => {
           <Signature />
         </footer>
       </main>
+
+      {/* Organisation du Groupe : panneau plein écran, sur cette même page */}
+      {organigramme && (
+        <Organigramme entiteInitiale={organigramme} onFermer={() => setOrganigramme(null)} />
+      )}
     </div>
   )
 }
