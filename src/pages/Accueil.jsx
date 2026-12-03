@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
 import Icone from 'src/composants/Icone'
+import LignesDeFlux from 'src/composants/LignesDeFlux'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
 import Signature from 'src/composants/Signature'
 import Organigramme from 'src/composants/Organigramme'
@@ -61,6 +62,7 @@ const Bienvenue = () => {
 
   return (
     <section className="acc-bandeau" aria-labelledby="acc-bienvenue">
+      <LignesDeFlux className="acc-bandeau-flux" surFonce />
       <span className="acc-bandeau-filigrane" aria-hidden="true">
         CAP100
       </span>
@@ -140,7 +142,11 @@ const Accueil = () => {
     ? t(menuMasque ? 'accueil.afficherMenu' : 'accueil.masquerMenu')
     : t(menuOuvert ? 'accueil.fermerMenu' : 'accueil.ouvrirMenu')
 
-  const classes = ['acc', menuOuvert && 'acc-menu-ouvert', menuMasque && 'acc-menu-masque']
+  const classes = [
+    'acc fond-portail',
+    menuOuvert && 'acc-menu-ouvert',
+    menuMasque && 'acc-menu-masque',
+  ]
 
   return (
     <div className={classes.filter(Boolean).join(' ')}>

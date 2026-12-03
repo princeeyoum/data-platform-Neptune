@@ -88,11 +88,12 @@ avec une invitation à se connecter avec Microsoft.
 src/
   index.jsx              point d'entrée (police, charte, traductions, application)
   App.jsx                les deux pages et la redirection selon la connexion
-  styles.css             charte Neptune Holding Co. : couleurs, police, règles communes
+  styles.css             charte Neptune Holding Co. : couleurs, police, règles communes,
+                         fond des pages (.fond-portail)
   pages/                 une page = un .jsx + son .css (Connexion, Accueil, EspaceEntite)
   composants/            éléments réutilisés : Icone, SelecteurLangue, Signature,
                          Organigramme, RapportPowerBI, MosaiqueGroupe (vitrine de la
-                         page de connexion)
+                         page de connexion), LignesDeFlux (lignes du fond)
   donnees/               le contenu métier, sans affichage
     entites.js           les entités du Groupe : nom, logo, couleur (dans l'ordre d'affichage)
     organisation.js      référentiel des directions, Direction Générale et directions de chaque entité

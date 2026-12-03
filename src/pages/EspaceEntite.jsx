@@ -200,7 +200,7 @@ const EspaceEntite = () => {
   const etapes = { directions: etapeDirections, tableaux: etapeTableaux, rapport: etapeRapport }
 
   return (
-    <div className={`esp esp-etape-${etape}`} style={{ '--c': entite.couleur }}>
+    <div className={`esp fond-portail esp-etape-${etape}`} style={{ '--c': entite.couleur }}>
       {/* ---------- Barre : retour à l'étape précédente, entité, langue ---------- */}
       <header className="esp-barre">
         <Link

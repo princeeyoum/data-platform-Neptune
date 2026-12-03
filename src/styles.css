@@ -2,12 +2,21 @@
    Charte Neptune Holding Co. (logo et présentation CAP100)
      Marine  #1C3F7A   Bleu foncé du logo  #22529A
      Bleu    #2F7FC4   Bleu ciel du logo   #3589CB
+     Turquoise #22C3A6 : l'accent du fond « CAP100 moderne »
    --------------------------------------------------------------------------- */
 :root {
   --marine: #1c3f7a;
   --marine-logo: #22529a;
   --bleu: #2f7fc4;
   --ciel: #3589cb;
+  --turquoise: #22c3a6;
+  /* Liseré des en-têtes et de la carte de connexion : les bleus du logo, jusqu'au turquoise */
+  --liseret: linear-gradient(90deg, var(--marine) 0%, var(--bleu) 55%, var(--turquoise) 100%);
+  /* Cartes posées sur le fond : contour à peine marqué, ombre douce et large */
+  --bord-carte: rgba(28, 63, 122, 0.09);
+  --ombre-carte: 0 1px 2px rgba(28, 63, 122, 0.05), 0 14px 34px -22px rgba(28, 63, 122, 0.4);
+  /* En-têtes en verre clair : le contenu transparaît, flouté, en défilant dessous */
+  --verre: rgba(255, 255, 255, 0.78);
   --encre: #13213f;
   --gris: #56637d;
   --gris-clair: #7a869d;
@@ -65,6 +74,50 @@ button {
 
 .icone {
   flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Fond des pages du portail (accueil, espaces des entités) : déclinaison apaisée du fond
+   de la page de connexion. Des halos de couleur très diffus, un quadrillage léger qui
+   s'estompe vers le bas, un grain fin. Fixe : il ne défile pas avec le contenu.
+   --fond-teinte colore le halo du haut à droite (la couleur de l'entité, dans son espace).
+   --------------------------------------------------------------------------- */
+.fond-portail {
+  position: relative;
+  isolation: isolate; /* le fond (z-index: -1) reste confiné à la page */
+
+  &::before,
+  &::after {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    pointer-events: none;
+  }
+
+  /* Grain, puis halos, sur un blanc bleuté */
+  &::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 0 0.4 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(42% 55% at 0% 0%, rgba(191, 217, 247, 0.8), transparent 72%),
+      radial-gradient(
+        40% 50% at 100% 0%,
+        var(--fond-teinte, rgba(158, 216, 240, 0.55)),
+        transparent 72%
+      ),
+      radial-gradient(38% 50% at 100% 100%, rgba(127, 177, 234, 0.32), transparent 72%),
+      radial-gradient(42% 45% at 25% 100%, rgba(214, 204, 250, 0.35), transparent 72%), #f5f8fd;
+  }
+
+  /* Quadrillage, net en haut, qui s'efface vers le bas */
+  &::after {
+    background-image:
+      linear-gradient(rgba(28, 63, 122, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 63, 122, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(90% 70% at 50% 0%, #000, transparent 75%);
+    mask-image: radial-gradient(90% 70% at 50% 0%, #000, transparent 75%);
+  }
 }
 
 /* Signature du service : sur petit écran, le nom du service passe entier à la ligne */

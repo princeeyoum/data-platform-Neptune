@@ -1,0 +1,24 @@
+/* Lignes de flux (fond « CAP100 moderne ») : le conteneur fixe la position et la taille */
+.flux {
+  display: block;
+  pointer-events: none;
+}
+
+/* Le signal : un trait lumineux qui parcourt la ligne centrale, puis marque une pause */
+.flux-signal {
+  opacity: 0.6;
+  stroke-dasharray: 0.05 0.95;
+  stroke-dashoffset: 1;
+  animation: flux-signal 12s 2s linear infinite;
+}
+
+@keyframes flux-signal {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  65%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}

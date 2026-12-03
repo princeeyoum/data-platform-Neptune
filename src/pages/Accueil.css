@@ -1,4 +1,5 @@
-/* ---------- Page d'accueil : en-tête blanc, menu marine, contenu sur fond clair ---------- */
+/* ---------- Page d'accueil : en-tête en verre clair, menu marine, contenu sur le fond du
+   portail (.fond-portail, styles.css) ---------- */
 .acc {
   --entete: 5rem;
   --menu: 17.5rem;
@@ -15,9 +16,12 @@
   align-items: center;
   height: var(--entete);
   padding: 0 clamp(1rem, 2vw, 1.75rem);
-  background: var(--surface);
-  border-bottom: 3px solid var(--marine-logo);
-  box-shadow: 0 4px 18px -14px rgba(19, 33, 63, 0.5);
+  background: var(--verre);
+  border-bottom: 3px solid transparent;
+  border-image: var(--liseret) 1;
+  box-shadow: 0 8px 24px -20px rgba(19, 33, 63, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
 }
 
 /* ☰ : masque ou affiche le menu (grand écran), ouvre ou ferme le tiroir (tablette, téléphone) */
@@ -150,7 +154,11 @@
   padding: 1.25rem 0.9rem 1rem;
   overflow-y: auto;
   color: #fff;
-  background: linear-gradient(180deg, var(--marine) 0%, #18346a 100%);
+  /* Marine, avec deux lueurs discrètes : le ciel en haut, le turquoise en bas */
+  background:
+    radial-gradient(120% 40% at 100% 0%, rgba(53, 137, 203, 0.35), transparent 70%),
+    radial-gradient(130% 45% at 0% 100%, rgba(34, 195, 166, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--marine) 0%, #18346a 100%);
 }
 
 .acc-menu-titre {
@@ -258,9 +266,12 @@ button.acc-menu-lien {
   padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
   overflow: hidden;
   color: #fff;
-  background: var(--degrade);
+  /* Le dégradé marine, éclairé de deux lueurs (turquoise, lavande) comme le fond du portail */
+  background:
+    radial-gradient(55% 120% at 100% 0%, rgba(34, 195, 166, 0.26), transparent 65%),
+    radial-gradient(45% 110% at 0% 100%, rgba(142, 168, 255, 0.24), transparent 70%), var(--degrade);
   border-radius: 20px;
-  box-shadow: var(--ombre);
+  box-shadow: 0 24px 48px -30px rgba(28, 63, 122, 0.75);
 
   h1 {
     margin: 0.4rem 0 0.35rem;
@@ -268,6 +279,16 @@ button.acc-menu-lien {
     font-weight: 700;
     letter-spacing: -0.015em;
   }
+}
+
+/* Lignes de flux, en blanc, qui traversent le bandeau */
+.acc-bandeau-flux {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
 }
 
 .acc-bandeau-filigrane {
@@ -371,10 +392,10 @@ button.acc-menu-lien {
   flex-direction: column;
   padding: 1.25rem 1.25rem 1rem;
   background: var(--surface);
-  border: 1px solid var(--trait);
+  border: 1px solid var(--bord-carte);
   border-top: 4px solid var(--c);
   border-radius: 14px;
-  box-shadow: 0 6px 18px -14px rgba(19, 33, 63, 0.45);
+  box-shadow: var(--ombre-carte);
   transition:
     transform 0.15s,
     box-shadow 0.15s;
@@ -408,8 +429,9 @@ button.acc-menu-lien {
   font-weight: 600;
   color: var(--marine);
   background: var(--surface);
-  border: 1px solid var(--trait);
+  border: 1px solid var(--bord-carte);
   border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(28, 63, 122, 0.06);
   transition:
     border-color 0.15s,
     box-shadow 0.15s,
@@ -541,8 +563,9 @@ button.acc-menu-lien {
 .acc-carte {
   padding: 1.15rem 1.25rem;
   background: var(--surface);
-  border: 1px solid var(--trait);
+  border: 1px solid var(--bord-carte);
   border-radius: 14px;
+  box-shadow: var(--ombre-carte);
   scroll-margin-top: calc(var(--entete) + 1rem);
 
   h2 {
@@ -561,8 +584,8 @@ button.acc-menu-lien {
   font-size: 0.9rem;
   color: var(--gris);
   text-align: center;
-  background: var(--fond);
-  border: 1px dashed var(--trait);
+  background: linear-gradient(180deg, rgba(53, 137, 203, 0.05), rgba(53, 137, 203, 0.02));
+  border: 1px dashed rgba(53, 137, 203, 0.25);
   border-radius: 10px;
 
   .icone {

@@ -107,25 +107,6 @@
   height: 100%;
 }
 
-/* Le signal : un trait lumineux qui parcourt la ligne centrale, puis marque une pause */
-.cnx-flux-signal {
-  opacity: 0.6;
-  stroke-dasharray: 0.05 0.95;
-  stroke-dashoffset: 1;
-  animation: cnx-signal 12s 2s linear infinite;
-}
-
-@keyframes cnx-signal {
-  0% {
-    stroke-dashoffset: 1;
-  }
-
-  65%,
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
 @keyframes cnx-apparition {
   from {
     opacity: 0;
@@ -250,7 +231,7 @@
     left: 22px;
     height: 4px;
     content: '';
-    background: linear-gradient(90deg, var(--marine) 0%, var(--bleu) 55%, #22c3a6 100%);
+    background: var(--liseret);
     border-radius: 0 0 4px 4px;
   }
 
