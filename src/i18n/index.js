@@ -3,6 +3,7 @@
  *
  * - Bibliothèque : i18next + react-i18next. Dans un composant : `const { t } = useTranslation()`.
  * - Dictionnaires : fr.js et en.js, avec EXACTEMENT les mêmes clés.
+ * - « de » + nom d'entité en français : écrire « {{entite, de}} » (élision, voir plus bas).
  * - La langue choisie est mémorisée sur l'appareil (localStorage « cap100-langue »).
  * - À chaque changement : attribut `lang` de la page et titre de l'onglet.
  */
@@ -36,6 +37,12 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false }, // React échappe déjà
   returnNull: false,
 })
+
+// Français : « de » s'élide devant une voyelle. Dans fr.js, « {{entite, de}} » donne
+// « de Neptune Oil » mais « d’ABC Finance ».
+i18n.services.formatter.add('de', (valeur) =>
+  /^[aeiouyàâäéèêëîïôöùûü]/i.test(valeur) ? `d’${valeur}` : `de ${valeur}`,
+)
 
 const appliquer = (code) => {
   document.documentElement.lang = code

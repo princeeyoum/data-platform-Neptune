@@ -606,6 +606,24 @@
   .org-detail-compte {
     order: 3;
   }
+
+  /* Directions : sigle plus étroit, pour laisser la place au nom */
+  .org-direction {
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .org-sigle {
+    min-width: 2.7rem;
+    padding-inline: 0.35rem;
+  }
+}
+
+/* Écrans tactiles : « Également Directeur Général de… » assez haut pour le doigt */
+@media (pointer: coarse) {
+  .org-pdg-aussi {
+    min-height: 2.5rem;
+  }
 }
 
 /* ---------- Animations ---------- */

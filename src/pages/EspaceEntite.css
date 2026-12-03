@@ -3,6 +3,7 @@
   --barre: 4.25rem;
   display: grid;
   grid-template-rows: var(--barre) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr); /* jamais plus large que l'écran, quel que soit le texte */
   height: 100vh;
   height: 100dvh;
   /* Seul le contenu de l'étape défile : aucune barre de défilement pendant les transitions */
@@ -158,6 +159,8 @@
 
 /* ---------- Contenu de l'étape : apparaît en fondu à chaque changement d'adresse ---------- */
 .esp-contenu {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 76rem;
   min-height: 0;
@@ -165,6 +168,26 @@
   padding: 1.1rem clamp(0.75rem, 2.5vw, 2rem) 2rem;
   overflow-y: auto;
   animation: esp-entree 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Directions et tableaux de bord : le logo de l'entité en filigrane. Il occupe l'espace
+   libre sous les tuiles, aligné à droite du contenu, sans jamais passer derrière elles :
+   grand quand la place le permet, réduit (mais toujours lisible) quand la liste est longue.
+   Assez discret pour ne rien disputer au contenu, assez net pour se lire. */
+.esp-filigrane {
+  flex: 1 1 0;
+  align-self: flex-end;
+  width: min(30rem, 45%);
+  min-height: 5rem;
+  max-height: min(36vh, 16rem);
+  margin-top: auto; /* posé en bas de l'écran quand la place le permet */
+  padding-top: 1rem; /* jamais collé aux tuiles */
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.1;
+  pointer-events: none;
+  user-select: none;
+  animation: esp-filigrane 0.9s 0.1s ease-out both;
 }
 
 /* Étape « tableau de bord » : le cadre occupe toute la largeur et toute la hauteur */
@@ -175,8 +198,6 @@
   }
 
   .esp-contenu {
-    display: flex;
-    flex-direction: column;
     padding-bottom: clamp(0.5rem, 1.5vw, 1.1rem);
     overflow: hidden;
   }
@@ -466,6 +487,14 @@
   }
 }
 
+/* Le filigrane apparaît lentement, jusqu'à son opacité (sans état final : il garde la sienne) */
+@keyframes esp-filigrane {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 @keyframes esp-montee {
   from {
     opacity: 0;
@@ -482,6 +511,12 @@
 @media (max-width: 640px) {
   .esp-barre {
     gap: 0.6rem;
+  }
+
+  .esp-filigrane {
+    align-self: center;
+    width: 70%;
+    object-position: center bottom;
   }
 
   /* Le retour se réduit à sa flèche */
@@ -508,6 +543,49 @@
 
   .esp-entete h2 {
     font-size: 1.15rem;
+  }
+
+  /* Fil d'Ariane sur une seule ligne : les étapes trop longues se terminent par « … » */
+  .esp-ariane ol {
+    flex-wrap: nowrap;
+    padding-top: 0.45rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    /* L'accueil et la page en cours restent lisibles ; les étapes intermédiaires
+       (l'entité est déjà dans la barre) se réduisent d'abord */
+    li:first-child {
+      flex-shrink: 0;
+    }
+
+    li:last-child:not(:first-child) {
+      flex-shrink: 0;
+      max-width: 60%;
+    }
+
+    a,
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+/* Écrans tactiles : les liens du fil d'Ariane, assez hauts pour le doigt */
+@media (pointer: coarse) {
+  .esp-ariane a {
+    display: inline-block;
+    padding-block: 0.45rem;
+  }
+
+  .esp-ariane ol {
+    align-items: center;
+    padding-top: 0.25rem;
   }
 }
 

@@ -1,6 +1,7 @@
 /**
  * PAGE D'ACCUEIL
- * En-tête (logo, portail, choix de la langue, personne connectée), menu latéral marine,
+ * En-tête (logo, portail, choix de la langue, personne connectée), menu latéral marine
+ * (chaque entité y ouvre son espace, comme « Ouvrir l'espace » sur sa carte),
  * bandeau d'accueil, les entités du Groupe (chacune ouvre son espace de tableaux de bord),
  * puis les espaces personnels (favoris, récemment consultés), vides pour l'instant.
  */
@@ -203,17 +204,12 @@ const Accueil = () => {
 
         <p className="acc-menu-titre">{t('accueil.menu.entites')}</p>
         {ENTITES.map((e) => (
-          <a
-            key={e.cle}
-            href={`#entite-${e.cle}`}
-            className="acc-menu-lien"
-            onClick={allerA(`entite-${e.cle}`)}
-          >
+          <Link key={e.cle} to={`/entite/${e.cle}`} className="acc-menu-lien">
             <span className="acc-menu-logo">
               <img src={e.logo} alt="" />
             </span>
             {e.nom}
-          </a>
+          </Link>
         ))}
 
         <p className="acc-menu-titre">{t('accueil.menu.monEspace')}</p>
@@ -265,12 +261,7 @@ const Accueil = () => {
             </div>
             <ul className="acc-entites">
               {ENTITES.map((e) => (
-                <li
-                  key={e.cle}
-                  id={`entite-${e.cle}`}
-                  className="acc-entite"
-                  style={{ '--c': e.couleur }}
-                >
+                <li key={e.cle} className="acc-entite" style={{ '--c': e.couleur }}>
                   <div className="acc-entite-logo">
                     <img src={e.logo} alt={e.nom} />
                     <button

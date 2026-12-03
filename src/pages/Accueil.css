@@ -375,7 +375,6 @@ button.acc-menu-lien {
   border-top: 4px solid var(--c);
   border-radius: 14px;
   box-shadow: 0 6px 18px -14px rgba(19, 33, 63, 0.45);
-  scroll-margin-top: calc(var(--entete) + 1rem);
   transition:
     transform 0.15s,
     box-shadow 0.15s;
@@ -746,30 +745,47 @@ button.acc-menu-lien {
     border-left: 0;
   }
 
-  /* Les trois piliers, empilés et resserrés */
+  /* Les trois piliers sur une ligne, réduits à leur lettre et à leur mot : le bandeau
+     ne prend plus tout le premier écran */
   .acc-piliers {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
-    margin-top: 1.2rem;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
 
     li {
-      padding: 0.7rem 0.95rem;
+      padding: 0.6rem 0.25rem;
+      text-align: center;
     }
 
     b {
-      font-size: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 1.25rem;
+      line-height: 1.2;
 
       span {
-        font-size: 0.98rem;
+        font-size: 0.78rem;
       }
     }
 
     p {
-      font-size: 0.85rem;
+      display: none;
     }
+  }
+
+  .acc-bandeau {
+    padding-inline: 1.1rem;
   }
 
   .acc-bandeau-texte {
     font-size: 0.98rem;
+  }
+
+  .acc-pied {
+    justify-content: center;
+
+    .signature {
+      text-align: center;
+    }
   }
 }

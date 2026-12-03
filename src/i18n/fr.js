@@ -48,11 +48,11 @@ export default {
     sousTitre: 'Neptune Holding Co., ses entités et leurs directions',
     fermer: 'Fermer l’organisation du Groupe',
     ouvrir: 'Organisation du Groupe',
-    voirEntite: 'Voir l’organisation de {{entite}}',
+    voirEntite: 'Voir l’organisation {{entite, de}}',
     pdg: {
       kicker: 'Neptune Holding Co.',
       titre: 'Président-Directeur Général',
-      aussi: 'Également Directeur Général de {{entite}}',
+      aussi: 'Également Directeur Général {{entite, de}}',
     },
     entitesTitre: 'Les entités du Groupe',
     nbDirections_one: '{{count}} direction',
@@ -60,7 +60,7 @@ export default {
     aVenir: 'Bientôt disponible',
     aVenirTitre: 'Organisation bientôt disponible',
     aVenirTexte:
-      'Les directions de {{entite}} seront présentées ici dès qu’elles nous seront communiquées.',
+      'Les directions {{entite, de}} seront présentées ici dès qu’elles nous seront communiquées.',
     directionGenerale: 'Direction Générale',
     dgParPdg: 'Assurée par le Président-Directeur Général du Groupe',
     rattaches: {
@@ -93,7 +93,7 @@ export default {
     },
     ariane: 'Fil d’Ariane',
     vueEnsemble: 'Vue d’ensemble',
-    directionsTitre: 'Les directions de {{entite}}',
+    directionsTitre: 'Les directions {{entite, de}}',
     directionsTexte: 'Choisissez une direction pour afficher ses tableaux de bord.',
     nbTableaux_one: '{{count}} tableau de bord',
     nbTableaux_other: '{{count}} tableaux de bord',

@@ -271,6 +271,10 @@ const EspaceEntite = () => {
       {/* Une nouvelle adresse = un nouveau contenu, qui apparaît en fondu */}
       <main key={pathname} className="esp-contenu">
         {etapes[etape]()}
+
+        {/* Directions et tableaux de bord : le logo de l'entité en filigrane, sous les
+            tuiles, dans l'espace libre en bas à droite (décoratif) */}
+        {etape !== 'rapport' && <img src={entite.logo} alt="" className="esp-filigrane" />}
       </main>
     </div>
   )
