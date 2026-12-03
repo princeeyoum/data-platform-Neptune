@@ -8,7 +8,7 @@ Deux pages :
 | Page | Adresse | Contenu |
 | --- | --- | --- |
 | Connexion | `/connexion` | Compte professionnel Microsoft (Entra ID) ; accès de démonstration |
-| Accueil | `/` | Bandeau d'accueil, les 6 entités, favoris et récemment consultés (vides pour l'instant) |
+| Accueil | `/` | Bandeau d'accueil, les entités, organisation du Groupe, favoris et récemment consultés (vides pour l'instant) |
 
 ## Lancer en local
 
@@ -36,18 +36,49 @@ Le portail s'ouvre sur <http://localhost:3100>.
 - **Langue** : bouton FR | EN en haut à droite (connexion et accueil), mémorisé dans le
   navigateur. Textes dans `src/i18n/fr.js` et `src/i18n/en.js` (mêmes clés).
 
-## Fichiers
+## Organisation du code
 
-| Fichier | Rôle |
+```text
+src/
+  index.jsx              point d'entrée (police, charte, traductions, application)
+  App.jsx                les deux pages et la redirection selon la connexion
+  styles.css             charte Neptune Holding Co. : couleurs, police, règles communes
+  pages/                 une page = un .jsx + son .css (Connexion, Accueil)
+  composants/            éléments réutilisés : Icone, SelecteurLangue, Signature, Organigramme
+  donnees/               le contenu métier, sans affichage
+    entites.js           les entités du Groupe : nom, logo, couleur (dans l'ordre d'affichage)
+    organisation.js      Direction Générale et directions de chaque entité
+  auth/                  connexion : Microsoft (MSAL), démonstration, personne connectée
+  hooks/                 logique React partagée (défilement figé sous un menu ou un panneau)
+  i18n/                  traductions : fr.js et en.js, avec exactement les mêmes clés
+  assets/                logos et photo
+```
+
+Règles suivies :
+
+- **Aucun texte en dur dans les composants** : tout passe par `t('…')` et les dictionnaires.
+- **Les données sont séparées de l'affichage** (`src/donnees/`) : ajouter une entité ou une
+  direction ne touche à aucun composant.
+- **Un composant = un fichier `.jsx` + son `.css`** ; les classes CSS portent le préfixe de
+  leur composant (`cnx-`, `acc-`, `org-`, `langue-`).
+- Imports depuis la racine : `src/…` (alias défini dans `vite.config.mjs`).
+
+## Modifications courantes
+
+| Pour… | Modifier |
 | --- | --- |
-| `src/pages/Connexion.jsx` + `.css` | Page de connexion |
-| `src/pages/Accueil.jsx` + `.css` | Page d'accueil |
-| `src/auth/microsoft.js` | Connexion Microsoft (MSAL), chargée seulement si elle est configurée |
-| `src/auth/demo.js` | Compte de démonstration |
-| `src/auth/AuthContext.jsx` | Personne connectée, connexion et déconnexion |
-| `src/entites.js` | Les 6 entités : nom, activité, logo, couleur |
-| `src/styles.css` | Charte Neptune Holding Co. (couleurs, police Inter) |
-| `src/assets/` | Logo Neptune Holding Co. et logos des entités |
+| Ajouter une entité | une ligne dans `src/donnees/entites.js`, son logo dans `src/assets/entites/`, son activité dans `activites` (`src/i18n/fr.js` et `en.js`) |
+| Renseigner les directions d'une entité | une entrée dans `ORGANISATION` (`src/donnees/organisation.js`), le nom de chaque direction dans `organisation.directions` des deux dictionnaires |
+| Changer un texte | `src/i18n/fr.js` et `src/i18n/en.js` (même clé dans les deux) |
+| Ajouter un pictogramme | ses tracés dans `TRACES` (`src/composants/Icone.jsx`), puis `<Icone nom="…" />` |
+| Changer une couleur de la charte | les variables en tête de `src/styles.css` |
+
+## Vérifier avant un commit
+
+```powershell
+npm run lint
+npm run build
+```
 
 ## Note technique
 

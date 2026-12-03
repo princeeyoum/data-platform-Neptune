@@ -18,6 +18,12 @@ const CLIENT = env.VITE_ENTRA_CLIENT_ID
 /** Connexion Microsoft configurée (les deux identifiants sont renseignés) ? */
 export const MICROSOFT_CONFIGURE = Boolean(TENANT && CLIENT)
 
+/** Valeur de `utilisateur.mode` pour un compte Microsoft. */
+export const MODE_MICROSOFT = 'microsoft'
+
+/** Droits demandés à Microsoft : le profil de la personne (nom, adresse). */
+const DROITS = ['User.Read']
+
 let msal = null
 let erreurDemarrage = null
 
@@ -26,7 +32,7 @@ const versUtilisateur = (compte) =>
     ? {
         nom: compte.name || compte.username,
         email: compte.username,
-        mode: 'microsoft',
+        mode: MODE_MICROSOFT,
       }
     : null
 
@@ -69,7 +75,7 @@ export const erreurMicrosoft = () => erreurDemarrage
 /** Envoie vers la page de connexion Microsoft (le portail est quitté). */
 export const connexionMicrosoft = async () => {
   if (!msal) throw new Error(erreurDemarrage ?? 'Connexion Microsoft non configurée.')
-  await msal.loginRedirect({ scopes: ['User.Read'], prompt: 'select_account' })
+  await msal.loginRedirect({ scopes: DROITS, prompt: 'select_account' })
 }
 
 /** Déconnexion Microsoft complète, puis retour sur la page de connexion. */

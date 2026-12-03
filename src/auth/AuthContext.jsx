@@ -2,9 +2,9 @@
  * Qui est connecté : un compte Microsoft (cas normal) ou le compte de démonstration.
  *   const { utilisateur, seConnecterAvecMicrosoft, seConnecterEnDemo, seDeconnecter } = useAuth()
  */
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 
-import { connexionMicrosoft, deconnexionMicrosoft } from './microsoft'
+import { MODE_MICROSOFT, connexionMicrosoft, deconnexionMicrosoft } from './microsoft'
 import { connexionDemo, deconnexionDemo, sessionDemo } from './demo'
 
 const AuthContext = createContext(null)
@@ -19,7 +19,7 @@ export const AuthProvider = ({ utilisateurMicrosoft, children }) => {
   }, [])
 
   const seDeconnecter = useCallback(async () => {
-    if (utilisateur?.mode === 'microsoft') {
+    if (utilisateur?.mode === MODE_MICROSOFT) {
       await deconnexionMicrosoft()
       return
     }

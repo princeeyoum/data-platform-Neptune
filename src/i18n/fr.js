@@ -13,6 +13,15 @@ export default {
   langue: {
     choisir: 'Choisir la langue',
   },
+  // Activité de chaque entité (src/donnees/entites.js)
+  activites: {
+    no: 'Distribution pétrolière',
+    psl: 'Services & logistique pétrolière',
+    abc: 'Services financiers',
+    ctf: 'Fabrication de pneumatiques',
+    tit: 'Activités maritimes',
+    mai: 'Restauration & commerce',
+  },
   connexion: {
     securisee: 'Connexion sécurisée',
     legendePhoto: 'Station Neptune Oil / Ngodi Bakoko',
@@ -94,7 +103,8 @@ export default {
       groupe: 'Neptune Holding Co. et ses filiales',
     },
     bienvenue: 'Bonjour, bienvenue sur le Portail CAP100',
-    bandeau: 'Les tableaux de bord des 6 entités du Groupe, réunis au même endroit.',
+    bandeau: 'Les tableaux de bord des {{nombre}} entités du Groupe, réunis au même endroit.',
+    // L'initiale de chaque mot est affichée (C. A. P.) : garder l'acronyme CAP
     piliers: {
       coordonner: { mot: 'Coordonner', texte: 'les directions du Groupe et ses entités' },
       analyser: { mot: 'Analyser', texte: 'avec les mêmes définitions partout' },
@@ -102,14 +112,6 @@ export default {
     },
     entitesTitre: 'Les entités du Groupe',
     bientot: 'Tableaux de bord bientôt disponibles',
-    activites: {
-      no: 'Distribution pétrolière',
-      psl: 'Services & logistique pétrolière',
-      abc: 'Services financiers',
-      ctf: 'Fabrication de pneumatiques',
-      tit: 'Activités maritimes',
-      mai: 'Restauration & commerce',
-    },
     favoris: 'Mes favoris',
     favorisVide: 'Vos tableaux de bord favoris apparaîtront ici.',
     recents: 'Récemment consultés',

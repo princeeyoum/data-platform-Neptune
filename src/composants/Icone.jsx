@@ -1,8 +1,7 @@
 /**
  * Pictogrammes au trait (SVG intégré, aucune bibliothèque) : <Icone nom="cadenas" />
+ * Ajouter un pictogramme : ses tracés (grille de 24 × 24) dans TRACES.
  */
-import React from 'react'
-
 const TRACES = {
   accueil: (
     <>
@@ -11,24 +10,16 @@ const TRACES = {
       <path d="M10 21v-6h4v6" />
     </>
   ),
-  cle: (
-    <>
-      <circle cx="7.5" cy="15.5" r="4.5" />
-      <path d="m10.7 12.3 9.3-9.3" />
-      <path d="m16 7 3 3" />
-      <path d="m19 4 2 2" />
-    </>
-  ),
   cadenas: (
     <>
       <rect x="4.5" y="11" width="15" height="10" rx="2" />
       <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
     </>
   ),
-  telephone: (
+  globe: (
     <>
-      <rect x="7" y="2.5" width="10" height="19" rx="2" />
-      <path d="M11 18h2" />
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
     </>
   ),
   bouclier: (
@@ -71,14 +62,6 @@ const TRACES = {
     <>
       <path d="M3 21h18" />
       <path d="M6 17v-5M11 17V7M16 17v-8M21 17V4" />
-    </>
-  ),
-  entites: (
-    <>
-      <rect x="3" y="3" width="7" height="7" rx="1.5" />
-      <rect x="14" y="3" width="7" height="7" rx="1.5" />
-      <rect x="3" y="14" width="7" height="7" rx="1.5" />
-      <rect x="14" y="14" width="7" height="7" rx="1.5" />
     </>
   ),
   utilisateur: (

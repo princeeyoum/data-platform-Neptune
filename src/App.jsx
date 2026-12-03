@@ -2,12 +2,11 @@
  * Deux pages : la connexion (publique) et l'accueil (connexion obligatoire).
  * Toute autre adresse ramène à l'une ou l'autre.
  */
-import React from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
-import { useAuth } from './auth/AuthContext'
-import Connexion from './pages/Connexion'
-import Accueil from './pages/Accueil'
+import { useAuth } from 'src/auth/AuthContext'
+import Connexion from 'src/pages/Connexion'
+import Accueil from 'src/pages/Accueil'
 
 const App = () => {
   const { utilisateur } = useAuth()

@@ -1,31 +1,35 @@
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
-import eslintPluginReact from 'eslint-plugin-react'
-import eslintPluginReactHooks from 'eslint-plugin-react-hooks'
+/**
+ * ESLint : règles JavaScript recommandées, React (JSX moderne, sans `import React`),
+ * règles des hooks, puis Prettier pour la mise en forme.
+ */
+import js from '@eslint/js'
+import react from 'eslint-plugin-react'
+import reactHooks from 'eslint-plugin-react-hooks'
+import prettierRecommended from 'eslint-plugin-prettier/recommended'
 import globals from 'globals'
 
 export default [
-  { ignores: ['build/**', 'eslint.config.mjs'] },
+  { ignores: ['build/**'] },
+  { settings: { react: { version: 'detect' } } },
+  js.configs.recommended,
+  react.configs.flat.recommended,
+  react.configs.flat['jsx-runtime'],
+  reactHooks.configs.flat.recommended,
   {
-    ...eslintPluginReact.configs.flat.recommended,
-    ...eslintPluginReact.configs.flat['jsx-runtime'],
     files: ['src/**/*.{js,jsx}'],
-    plugins: {
-      eslintPluginReact,
-      'react-hooks': eslintPluginReactHooks,
-    },
     languageOptions: {
       globals: { ...globals.browser },
       ecmaVersion: 'latest',
       sourceType: 'module',
-      parserOptions: { ecmaFeatures: { jsx: true } },
     },
-    settings: { react: { version: 'detect' } },
     rules: {
-      ...eslintPluginReactHooks.configs.recommended.rules,
-      'no-undef': 'error',
-      // Petit projet sans PropTypes : les composants sont internes et peu nombreux
+      // Composants internes et peu nombreux : pas de PropTypes
       'react/prop-types': 'off',
     },
   },
-  eslintPluginPrettierRecommended,
+  {
+    files: ['*.{js,mjs,cjs}'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  prettierRecommended,
 ]

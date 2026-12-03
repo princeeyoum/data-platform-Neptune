@@ -19,11 +19,11 @@ const CLE_SESSION = 'cap100-session-demo'
 /** Accès de démonstration proposé sur la page de connexion ? */
 export const DEMO_ACTIVE = Boolean(IDENTIFIANT && MOT_DE_PASSE)
 
-const UTILISATEUR_DEMO = {
-  nom: 'Compte de démonstration',
-  email: 'Démonstration',
-  mode: 'demo',
-}
+/** Valeur de `utilisateur.mode` pour le compte de démonstration. */
+export const MODE_DEMO = 'demo'
+
+// Le nom affiché est traduit par l'accueil (accueil.compteDemo, accueil.modeDemo)
+const UTILISATEUR_DEMO = { mode: MODE_DEMO }
 
 /** Session de démonstration ouverte dans cet onglet, ou null. */
 export const sessionDemo = () => {

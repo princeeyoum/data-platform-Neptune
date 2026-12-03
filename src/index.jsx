@@ -1,14 +1,18 @@
-import React from 'react'
+/**
+ * Point d'entrée : police, charte, traductions, puis l'application.
+ */
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/inter'
 
 import './styles.css'
-import './i18n'
+import 'src/i18n'
 import App from './App'
-import { AuthProvider } from './auth/AuthContext'
-import { demarrerMicrosoft } from './auth/microsoft'
+import { AuthProvider } from 'src/auth/AuthContext'
+import { demarrerMicrosoft } from 'src/auth/microsoft'
 
+/** Retire en fondu l'écran de démarrage d'index.html (transition de 0,4 s). */
 const retirerEcranDemarrage = () => {
   const splash = document.getElementById('cap-splash')
   if (!splash) return
@@ -20,12 +24,12 @@ const retirerEcranDemarrage = () => {
 const utilisateurMicrosoft = await demarrerMicrosoft()
 
 createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
+  <StrictMode>
     <BrowserRouter>
       <AuthProvider utilisateurMicrosoft={utilisateurMicrosoft}>
         <App />
       </AuthProvider>
     </BrowserRouter>
-  </React.StrictMode>,
+  </StrictMode>,
 )
 requestAnimationFrame(retirerEcranDemarrage)

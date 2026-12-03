@@ -11,27 +11,11 @@
  *   <SelecteurLangue />            dans l'en-tête de l'accueil
  *   <SelecteurLangue surPhoto />   sur la photo de la page de connexion
  */
-import React from 'react'
 import { useTranslation } from 'react-i18next'
 
+import Icone from 'src/composants/Icone'
 import { LANGUES, changerLangue } from 'src/i18n'
 import './SelecteurLangue.css'
-
-const Globe = () => (
-  <svg
-    className="langue-icone"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <circle cx="12" cy="12" r="9" />
-    <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
-  </svg>
-)
 
 const SelecteurLangue = ({ surPhoto = false, className = '' }) => {
   const { t, i18n } = useTranslation()
@@ -45,7 +29,7 @@ const SelecteurLangue = ({ surPhoto = false, className = '' }) => {
       title={t('langue.choisir')}
       translate="no"
     >
-      <Globe />
+      <Icone nom="globe" className="langue-icone" />
       <span className="langue-piste" style={{ '--langue-index': Math.max(active, 0) }}>
         {LANGUES.map((l) => {
           const estActive = l.code === i18n.language

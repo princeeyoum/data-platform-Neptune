@@ -1,11 +1,11 @@
 /**
  * PAGE D'ACCUEIL
  * En-tête (logo, portail, choix de la langue, personne connectée), menu latéral marine,
- * bandeau d'accueil, les 6 entités du Groupe, puis les espaces personnels (favoris,
+ * bandeau d'accueil, les entités du Groupe, puis les espaces personnels (favoris,
  * récemment consultés). Aucun chiffre n'est inventé : les tableaux de bord Power BI
  * viendront remplir ces espaces.
  */
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
@@ -13,16 +13,18 @@ import Icone from 'src/composants/Icone'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
 import Signature from 'src/composants/Signature'
 import Organigramme from 'src/composants/Organigramme'
-import { ENTITES } from 'src/entites'
+import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
 import { useAuth } from 'src/auth/AuthContext'
+import { MODE_DEMO } from 'src/auth/demo'
+import useDefilementBloque from 'src/hooks/useDefilementBloque'
 import { locale } from 'src/i18n'
 import './Accueil.css'
 
-const PILIERS = [
-  { lettre: 'C.', cle: 'coordonner' },
-  { lettre: 'A.', cle: 'analyser' },
-  { lettre: 'P.', cle: 'piloter' },
-]
+/** Les trois piliers de CAP100 ; la lettre affichée est l'initiale du mot traduit. */
+const PILIERS = ['coordonner', 'analyser', 'piloter']
+
+/** Largeur à partir de laquelle le menu est toujours visible (voir Accueil.css). */
+const ECRAN_LARGE = '(min-width: 1001px)'
 
 const initiales = (nom = '') =>
   nom
@@ -52,22 +54,22 @@ const Accueil = () => {
   const { utilisateur, seDeconnecter } = useAuth()
   const [menuOuvert, setMenuOuvert] = useState(false)
   const [organigramme, setOrganigramme] = useState(null) // clé de l'entité affichée, ou null
-  const enDemo = utilisateur.mode === 'demo'
+  const enDemo = utilisateur.mode === MODE_DEMO
   const nom = enDemo ? t('accueil.compteDemo') : utilisateur.nom
+  const ouvrirOrganigramme = (cle = ENTITE_PAR_DEFAUT) => setOrganigramme(cle)
 
   // Menu ouvert (tablette, téléphone) : la page dessous ne défile plus, Échap le referme,
   // et il se referme seul si l'écran repasse en grand (rotation de la tablette).
+  useDefilementBloque(menuOuvert)
   useEffect(() => {
     if (!menuOuvert) return undefined
-    const grandEcran = window.matchMedia('(min-width: 1001px)')
+    const grandEcran = window.matchMedia(ECRAN_LARGE)
     const fermer = () => setMenuOuvert(false)
     const surTouche = (e) => e.key === 'Escape' && fermer()
     const surEcran = (e) => e.matches && fermer()
-    document.documentElement.classList.add('defilement-bloque')
     document.addEventListener('keydown', surTouche)
     grandEcran.addEventListener('change', surEcran)
     return () => {
-      document.documentElement.classList.remove('defilement-bloque')
       document.removeEventListener('keydown', surTouche)
       grandEcran.removeEventListener('change', surEcran)
     }
@@ -127,7 +129,7 @@ const Accueil = () => {
           <Icone nom="accueil" />
           {t('accueil.menu.accueil')}
         </a>
-        <button type="button" className="acc-menu-lien" onClick={() => setOrganigramme('no')}>
+        <button type="button" className="acc-menu-lien" onClick={() => ouvrirOrganigramme()}>
           <Icone nom="organigramme" />
           {t('accueil.menu.organisation')}
         </button>
@@ -185,16 +187,19 @@ const Accueil = () => {
           </span>
           <p className="acc-date">{dateDuJour()}</p>
           <h1 id="acc-bienvenue">{t('accueil.bienvenue')}</h1>
-          <p className="acc-bandeau-texte">{t('accueil.bandeau')}</p>
+          <p className="acc-bandeau-texte">{t('accueil.bandeau', { nombre: ENTITES.length })}</p>
           <ul className="acc-piliers">
-            {PILIERS.map((p) => (
-              <li key={p.cle}>
-                <b>
-                  {p.lettre} <span>{t(`accueil.piliers.${p.cle}.mot`)}</span>
-                </b>
-                <p>{t(`accueil.piliers.${p.cle}.texte`)}</p>
-              </li>
-            ))}
+            {PILIERS.map((cle) => {
+              const mot = t(`accueil.piliers.${cle}.mot`)
+              return (
+                <li key={cle}>
+                  <b>
+                    {mot.charAt(0)}. <span>{mot}</span>
+                  </b>
+                  <p>{t(`accueil.piliers.${cle}.texte`)}</p>
+                </li>
+              )
+            })}
           </ul>
         </section>
 
@@ -205,7 +210,7 @@ const Accueil = () => {
               <button
                 type="button"
                 className="acc-bouton-organisation"
-                onClick={() => setOrganigramme('no')}
+                onClick={() => ouvrirOrganigramme()}
               >
                 <Icone nom="organigramme" taille={18} />
                 {t('organisation.ouvrir')}
@@ -224,7 +229,7 @@ const Accueil = () => {
                     <button
                       type="button"
                       className="acc-entite-organisation"
-                      onClick={() => setOrganigramme(e.cle)}
+                      onClick={() => ouvrirOrganigramme(e.cle)}
                       title={t('organisation.voirEntite', { entite: e.nom })}
                       aria-label={t('organisation.voirEntite', { entite: e.nom })}
                     >
@@ -232,7 +237,7 @@ const Accueil = () => {
                     </button>
                   </div>
                   <h3>{e.nom}</h3>
-                  <p>{t(`accueil.activites.${e.cle}`)}</p>
+                  <p>{t(`activites.${e.cle}`)}</p>
                   <div className="acc-entite-pied">
                     <Icone nom="graphique" taille={16} />
                     {t('accueil.bientot')}

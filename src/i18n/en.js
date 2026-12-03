@@ -3,7 +3,7 @@ export default {
   app: {
     titreDocument: 'CAP100 Portal | Neptune Holding Co.',
     portail: 'CAP100 Portal',
-    devise: 'Coordinate, Analyse, Steer',
+    devise: 'Coordinate, Analyse, Pilot',
     plateforme: 'Group decision-making platform',
     signature: {
       prefixe: 'Developed by the',
@@ -12,6 +12,14 @@ export default {
   },
   langue: {
     choisir: 'Choose language',
+  },
+  activites: {
+    no: 'Petroleum distribution',
+    psl: 'Petroleum services & logistics',
+    abc: 'Financial services',
+    ctf: 'Tyre manufacturing',
+    tit: 'Maritime activities',
+    mai: 'Food service & retail',
   },
   connexion: {
     securisee: 'Secure sign-in',
@@ -92,22 +100,14 @@ export default {
       groupe: 'Neptune Holding Co. and its subsidiaries',
     },
     bienvenue: 'Hello, welcome to the CAP100 Portal',
-    bandeau: 'The dashboards of the Group’s 6 companies, all in one place.',
+    bandeau: 'The dashboards of the Group’s {{nombre}} companies, all in one place.',
     piliers: {
       coordonner: { mot: 'Coordinate', texte: 'the Group’s departments and companies' },
       analyser: { mot: 'Analyse', texte: 'with the same definitions everywhere' },
-      piloter: { mot: 'Steer', texte: 'using reliable, shared figures' },
+      piloter: { mot: 'Pilot', texte: 'using reliable, shared figures' },
     },
     entitesTitre: 'Group companies',
     bientot: 'Dashboards coming soon',
-    activites: {
-      no: 'Petroleum distribution',
-      psl: 'Petroleum services & logistics',
-      abc: 'Financial services',
-      ctf: 'Tyre manufacturing',
-      tit: 'Maritime activities',
-      mai: 'Food service & retail',
-    },
     favoris: 'My favourites',
     favorisVide: 'Your favourite dashboards will appear here.',
     recents: 'Recently viewed',

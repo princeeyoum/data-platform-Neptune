@@ -3,32 +3,35 @@
  *
  *   Président-Directeur Général de Neptune Holding Co.
  *        │
- *   Les 6 entités (un clic sur l'une d'elles affiche ses directions)
+ *   Les entités (un clic sur l'une d'elles affiche ses directions)
  *        │
  *   Directions de l'entité choisie (niveau des directions seulement)
  *
- * Le PDG de la Holding est aussi le Directeur Général de Neptune Oil : une seule personne,
- * rappelée sur sa carte et dans la Direction Générale de Neptune Oil.
+ * Les données viennent de src/donnees/ (entites.js, organisation.js). Le PDG de la Holding
+ * peut aussi être le Directeur Général d'une entité (directionGenerale.parPdg) : sa carte
+ * le rappelle et y mène.
  *
  * Accessibilité : fenêtre modale (Échap ou × pour fermer, focus gardé dans le panneau puis
  * rendu à l'élément d'origine), entités en boutons à état (aria-pressed).
  */
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import Icone from 'src/composants/Icone'
-import { ENTITES } from 'src/entites'
-import { DIRECTIONS, DIRECTION_GENERALE, DIRECTION_GENERALE_PAR_PDG } from 'src/organisation'
+import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
+import { organisationDe } from 'src/donnees/organisation'
+import useDefilementBloque from 'src/hooks/useDefilementBloque'
 import './Organigramme.css'
 
-const DUREE_SORTIE = 220 // ms, voir .org-sortie
+/** Durée du fondu de fermeture, en ms (transmise au CSS : --org-duree-sortie). */
+const DUREE_SORTIE = 220
 
 const mouvementReduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Entités dont le PDG du Groupe est aussi le Directeur Général (pour sa carte). */
-const ENTITES_DU_PDG = ENTITES.filter((e) => DIRECTION_GENERALE_PAR_PDG.includes(e.cle))
+const ENTITES_DU_PDG = ENTITES.filter((e) => organisationDe(e.cle).directionGenerale?.parPdg)
 
-const Organigramme = ({ entiteInitiale = 'no', onFermer }) => {
+const Organigramme = ({ entiteInitiale = ENTITE_PAR_DEFAUT, onFermer }) => {
   const { t } = useTranslation()
   const [choisie, setChoisie] = useState(entiteInitiale)
   const [sortie, setSortie] = useState(false)
@@ -40,16 +43,17 @@ const Organigramme = ({ entiteInitiale = 'no', onFermer }) => {
     onFermerRef.current = onFermer
   }, [onFermer])
 
+  useDefilementBloque()
+
   // Fondu de sortie, puis le parent retire le panneau
   const fermer = useCallback(() => {
     setSortie(true)
     setTimeout(() => onFermerRef.current(), mouvementReduit() ? 0 : DUREE_SORTIE)
   }, [])
 
-  // Ouverture : page dessous figée, focus sur « Fermer », Échap, focus gardé dans le panneau
+  // Ouverture : focus sur « Fermer », Échap, focus gardé dans le panneau
   useEffect(() => {
     const origine = document.activeElement
-    document.documentElement.classList.add('organigramme-ouvert')
     fermerRef.current?.focus()
 
     const surTouche = (e) => {
@@ -72,7 +76,6 @@ const Organigramme = ({ entiteInitiale = 'no', onFermer }) => {
     }
     document.addEventListener('keydown', surTouche)
     return () => {
-      document.documentElement.classList.remove('organigramme-ouvert')
       document.removeEventListener('keydown', surTouche)
       origine?.focus?.()
     }
@@ -92,14 +95,14 @@ const Organigramme = ({ entiteInitiale = 'no', onFermer }) => {
   }
 
   const entite = ENTITES.find((e) => e.cle === choisie) ?? ENTITES[0]
-  const directions = DIRECTIONS[entite.cle] ?? []
-  const dgParPdg = DIRECTION_GENERALE_PAR_PDG.includes(entite.cle)
-  const rattaches = DIRECTION_GENERALE[entite.cle] ?? []
+  const { directionGenerale, directions } = organisationDe(entite.cle)
+  const rattaches = directionGenerale?.rattaches ?? []
 
   return (
     <div
       ref={panneauRef}
       className={`org${sortie ? ' org-sortie' : ''}`}
+      style={{ '--org-duree-sortie': `${DUREE_SORTIE}ms` }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="org-titre"
@@ -150,7 +153,7 @@ const Organigramme = ({ entiteInitiale = 'no', onFermer }) => {
           <h3 className="visuellement-cache">{t('organisation.entitesTitre')}</h3>
           <ul className="org-entites">
             {ENTITES.map((e, i) => {
-              const nb = DIRECTIONS[e.cle]?.length ?? 0
+              const nb = organisationDe(e.cle).directions.length
               return (
                 <li key={e.cle} style={{ '--c': e.couleur, '--i': i }}>
                   <button
@@ -191,7 +194,7 @@ const Organigramme = ({ entiteInitiale = 'no', onFermer }) => {
               </span>
               <div>
                 <h3 id="org-detail-titre">{entite.nom}</h3>
-                <p>{t(`accueil.activites.${entite.cle}`)}</p>
+                <p>{t(`activites.${entite.cle}`)}</p>
               </div>
               {directions.length > 0 && (
                 <span className="org-detail-compte">
@@ -202,7 +205,7 @@ const Organigramme = ({ entiteInitiale = 'no', onFermer }) => {
 
             {directions.length > 0 ? (
               <>
-                {dgParPdg && (
+                {directionGenerale?.parPdg && (
                   <div className="org-dg">
                     <span className="org-dg-icone" aria-hidden="true">
                       <Icone nom="lien" taille={18} />

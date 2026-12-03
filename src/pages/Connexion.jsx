@@ -13,7 +13,7 @@
  * Connexion : le compte professionnel Microsoft (cas normal) et, s'il est activé dans .env,
  * le compte de démonstration, dont les paramètres sont affichés au-dessus du formulaire.
  */
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
@@ -22,7 +22,7 @@ import photoStation from 'src/assets/fond-station-ngodi-bakoko.webp'
 import apercuStation from 'src/assets/fond-station-ngodi-bakoko-apercu.webp'
 import Icone from 'src/composants/Icone'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
-import { ENTITES } from 'src/entites'
+import { ENTITES } from 'src/donnees/entites'
 import { useAuth } from 'src/auth/AuthContext'
 import { MICROSOFT_CONFIGURE, erreurMicrosoft } from 'src/auth/microsoft'
 import { DEMO_ACTIVE, PARAMETRES_DEMO } from 'src/auth/demo'

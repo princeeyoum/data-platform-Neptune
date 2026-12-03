@@ -18,7 +18,8 @@
   animation: org-entree 0.28s ease-out both;
 
   &.org-sortie {
-    animation: org-sortie 0.22s ease-in both;
+    /* Durée fixée par Organigramme.jsx (DUREE_SORTIE) */
+    animation: org-sortie var(--org-duree-sortie) ease-in both;
   }
 }
 
