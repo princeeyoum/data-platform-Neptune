@@ -1,5 +1,5 @@
 /**
- * Signature du service, en bas à droite des pages :
+ * Signature du service, en bas à droite de la page d'accueil (pas sur la connexion) :
  * « Développé par le Service ERP, BI & Process Automation ».
  */
 import React from 'react'
