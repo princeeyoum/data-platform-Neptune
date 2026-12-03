@@ -117,6 +117,7 @@ Règles suivies :
 | Changer un texte                       | `src/i18n/fr.js` et `src/i18n/en.js` (même clé dans les deux)                                                                                                                                             |
 | Ajouter un pictogramme                 | ses tracés dans `TRACES` (`src/composants/Icone.jsx`), puis `<Icone nom="…" />`                                                                                                                           |
 | Changer une couleur de la charte       | les variables en tête de `src/styles.css`                                                                                                                                                                 |
+| Changer le favicon                     | `public/favicon.svg`, puis le même dessin dans `scripts/favicons.ps1`, à lancer pour régénérer les PNG et l'ICO                                                                                           |
 
 ## Mise en ligne de la maquette (Cloudflare)
 
