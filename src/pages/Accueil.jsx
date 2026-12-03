@@ -1,11 +1,11 @@
 /**
  * PAGE D'ACCUEIL
  * En-tête (logo, portail, choix de la langue, personne connectée), menu latéral marine,
- * bandeau d'accueil, les entités du Groupe, puis les espaces personnels (favoris,
- * récemment consultés). Aucun chiffre n'est inventé : les tableaux de bord Power BI
- * viendront remplir ces espaces.
+ * bandeau d'accueil, les entités du Groupe et leurs rapports Power BI, puis les espaces
+ * personnels (favoris, récemment consultés), vides pour l'instant.
  */
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
@@ -14,6 +14,7 @@ import SelecteurLangue from 'src/composants/SelecteurLangue'
 import Signature from 'src/composants/Signature'
 import Organigramme from 'src/composants/Organigramme'
 import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
+import { estRelie, rapportsDe, titreRapport } from 'src/donnees/rapports'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
 import useDefilementBloque from 'src/hooks/useDefilementBloque'
@@ -42,6 +43,37 @@ const dateDuJour = () => {
     year: 'numeric',
   })
   return texte.charAt(0).toUpperCase() + texte.slice(1)
+}
+
+/** Rapports d'une entité (catalogue src/donnees/rapports.js), en bas de sa carte. */
+const ListeRapports = ({ entite }) => {
+  const { t, i18n } = useTranslation()
+  const rapports = rapportsDe(entite.cle)
+
+  if (rapports.length === 0) {
+    return (
+      <div className="acc-entite-pied">
+        <Icone nom="graphique" taille={16} />
+        {t('accueil.bientot')}
+      </div>
+    )
+  }
+  return (
+    <ul className="acc-rapports" aria-label={t('accueil.rapportsDe', { entite: entite.nom })}>
+      {rapports.map((r) => (
+        <li key={r.cle}>
+          <Link to={`/rapport/${r.cle}`} className="acc-rapport">
+            <Icone nom="graphique" taille={16} />
+            <span className="acc-rapport-titre">{titreRapport(r, i18n.language)}</span>
+            {!estRelie(r) && (
+              <span className="acc-rapport-statut">{t('accueil.rapportBientot')}</span>
+            )}
+            <Icone nom="chevron" taille={16} className="acc-rapport-fleche" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 const allerA = (id) => (e) => {
@@ -238,10 +270,7 @@ const Accueil = () => {
                   </div>
                   <h3>{e.nom}</h3>
                   <p>{t(`activites.${e.cle}`)}</p>
-                  <div className="acc-entite-pied">
-                    <Icone nom="graphique" taille={16} />
-                    {t('accueil.bientot')}
-                  </div>
+                  <ListeRapports entite={e} />
                 </li>
               ))}
             </ul>

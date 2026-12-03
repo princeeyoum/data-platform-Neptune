@@ -43,6 +43,15 @@ const TRACES = {
     </>
   ),
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+  retour: <path d="M19 12H5m6-6-6 6 6 6" />,
+  chevron: <path d="m9 6 6 6-6 6" />,
+  pleinEcran: <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />,
+  alerte: (
+    <>
+      <path d="M12 3.5 2.5 20h19z" />
+      <path d="M12 10v4.5M12 17.5h.01" />
+    </>
+  ),
   croix: <path d="M6 6l12 12M18 6L6 18" />,
   organigramme: (
     <>

@@ -383,6 +383,7 @@ button.acc-menu-lien {
   }
 
   p {
+    margin-bottom: 1.1rem;
     font-size: 0.9rem;
     color: var(--gris);
   }
@@ -457,7 +458,7 @@ button.acc-menu-lien {
   display: flex;
   gap: 0.45rem;
   align-items: center;
-  margin-top: 1.1rem;
+  margin-top: auto;
   padding-top: 0.8rem;
   font-size: 0.85rem;
   font-weight: 500;
@@ -467,6 +468,69 @@ button.acc-menu-lien {
   .icone {
     color: var(--c);
   }
+}
+
+/* Rapports de l'entité, en bas de sa carte */
+.acc-rapports {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  /* Poussée en bas de la carte : les listes d'une même ligne s'alignent */
+  margin: auto 0 0;
+  padding: 0.6rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--trait);
+}
+
+.acc-rapport {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: var(--encre);
+  text-decoration: none;
+  border-radius: 9px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  .icone {
+    color: var(--c);
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--c) 8%, white);
+
+    .acc-rapport-fleche {
+      transform: translateX(2px);
+    }
+  }
+}
+
+.acc-rapport-titre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.acc-rapport-statut {
+  flex-shrink: 0;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gris);
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+}
+
+.acc-rapport-fleche {
+  margin-left: auto;
+  transition: transform 0.15s;
 }
 
 /* Colonne personnelle */
