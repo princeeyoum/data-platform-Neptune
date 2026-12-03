@@ -116,6 +116,8 @@ export default {
   accueil: {
     ouvrirMenu: 'Ouvrir le menu',
     fermerMenu: 'Fermer le menu',
+    masquerMenu: 'Masquer le menu',
+    afficherMenu: 'Afficher le menu',
     seDeconnecter: 'Se déconnecter',
     compteDemo: 'Compte de démonstration',
     modeDemo: 'Mode démonstration',

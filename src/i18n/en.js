@@ -113,6 +113,8 @@ export default {
   accueil: {
     ouvrirMenu: 'Open menu',
     fermerMenu: 'Close menu',
+    masquerMenu: 'Hide menu',
+    afficherMenu: 'Show menu',
     seDeconnecter: 'Sign out',
     compteDemo: 'Demo account',
     modeDemo: 'Demo mode',

@@ -20,8 +20,9 @@
   box-shadow: 0 4px 18px -14px rgba(19, 33, 63, 0.5);
 }
 
+/* ☰ : masque ou affiche le menu (grand écran), ouvre ou ferme le tiroir (tablette, téléphone) */
 .acc-bouton-menu {
-  display: none;
+  display: grid;
   flex-shrink: 0;
   place-items: center;
   width: 2.5rem;
@@ -30,6 +31,14 @@
   background: none;
   border: 1px solid var(--trait);
   border-radius: 8px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    background: var(--fond);
+    border-color: var(--marine-logo);
+  }
 }
 
 .acc-logo {
@@ -599,6 +608,32 @@ button.acc-menu-lien {
   }
 }
 
+/* ---------- Grand écran : menu masquable, le contenu prend alors toute la largeur ---------- */
+@media (min-width: 1001px) {
+  .acc-menu {
+    transition: transform 0.22s ease;
+  }
+
+  .acc-contenu {
+    transition: margin-left 0.22s ease;
+  }
+
+  /* Menu masqué : hors de l'écran et hors du parcours au clavier (visibility) */
+  .acc-menu-masque {
+    .acc-menu {
+      visibility: hidden;
+      transform: translateX(-100%);
+      transition:
+        transform 0.22s ease,
+        visibility 0s linear 0.22s;
+    }
+
+    .acc-contenu {
+      margin-left: 0;
+    }
+  }
+}
+
 /* ---------- Écrans moyens : la colonne personnelle passe dessous ---------- */
 @media (max-width: 1280px) {
   .acc-grille {
@@ -620,10 +655,6 @@ button.acc-menu-lien {
 @media (max-width: 1000px) {
   .acc {
     --entete: 4.25rem;
-  }
-
-  .acc-bouton-menu {
-    display: grid;
   }
 
   /* Menu fermé : hors de l'écran et hors du parcours au clavier (visibility) */

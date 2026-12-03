@@ -18,6 +18,8 @@ import { rapportsDe } from 'src/donnees/rapports'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
 import useHeureCameroun, { FUSEAU } from 'src/hooks/useHeureCameroun'
+import usePreference from 'src/hooks/usePreference'
+import useRequeteMedia from 'src/hooks/useRequeteMedia'
 import useTiroir from 'src/hooks/useTiroir'
 import { locale } from 'src/i18n'
 import './Accueil.css'
@@ -25,7 +27,7 @@ import './Accueil.css'
 /** Les trois piliers de CAP100 ; la lettre affichée est l'initiale du mot traduit. */
 const PILIERS = ['coordonner', 'analyser', 'piloter']
 
-/** Largeur à partir de laquelle le menu est toujours visible (voir Accueil.css). */
+/** Largeur à partir de laquelle le menu est à côté du contenu, et masquable (voir Accueil.css). */
 const ECRAN_LARGE = '(min-width: 1001px)'
 
 const initiales = (nom = '') =>
@@ -122,23 +124,37 @@ const Accueil = () => {
   const nom = enDemo ? t('accueil.compteDemo') : utilisateur.nom
   const ouvrirOrganigramme = (cle = ENTITE_PAR_DEFAUT) => setOrganigramme(cle)
 
-  // Menu (tablette, téléphone) : un tiroir, voir src/hooks/useTiroir.js
+  // Menu latéral, piloté par le bouton ☰ de l'en-tête :
+  // - grand écran : toujours là, il peut être masqué (choix mémorisé sur l'appareil) ;
+  // - tablette, téléphone : un tiroir qui s'ouvre par-dessus la page (src/hooks/useTiroir.js).
+  const ecranLarge = useRequeteMedia(ECRAN_LARGE)
+  const [menuMasque, setMenuMasque] = usePreference('cap100-menu-masque', false)
   const fermerMenu = useCallback(() => setMenuOuvert(false), [])
   useTiroir(menuOuvert, fermerMenu, ECRAN_LARGE)
 
+  const menuVisible = ecranLarge ? !menuMasque : menuOuvert
+  const basculerMenu = () =>
+    ecranLarge ? setMenuMasque((masque) => !masque) : setMenuOuvert((ouvert) => !ouvert)
+  const libelleMenu = ecranLarge
+    ? t(menuMasque ? 'accueil.afficherMenu' : 'accueil.masquerMenu')
+    : t(menuOuvert ? 'accueil.fermerMenu' : 'accueil.ouvrirMenu')
+
+  const classes = ['acc', menuOuvert && 'acc-menu-ouvert', menuMasque && 'acc-menu-masque']
+
   return (
-    <div className={`acc${menuOuvert ? ' acc-menu-ouvert' : ''}`}>
+    <div className={classes.filter(Boolean).join(' ')}>
       {/* ---------- En-tête ---------- */}
       <header className="acc-entete">
         <button
           type="button"
           className="acc-bouton-menu"
-          aria-label={t(menuOuvert ? 'accueil.fermerMenu' : 'accueil.ouvrirMenu')}
-          aria-expanded={menuOuvert}
+          aria-label={libelleMenu}
+          title={libelleMenu}
+          aria-expanded={menuVisible}
           aria-controls="acc-menu"
-          onClick={() => setMenuOuvert((o) => !o)}
+          onClick={basculerMenu}
         >
-          <Icone nom={menuOuvert ? 'croix' : 'menu'} />
+          <Icone nom={!ecranLarge && menuOuvert ? 'croix' : 'menu'} />
         </button>
         <img src={logoHolding} alt="Neptune Holding Co." className="acc-logo" />
         <div className="acc-portail">
