@@ -22,6 +22,7 @@ import photoStation from 'src/assets/fond-station-ngodi-bakoko.webp'
 import apercuStation from 'src/assets/fond-station-ngodi-bakoko-apercu.webp'
 import Icone from 'src/composants/Icone'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
+import Signature from 'src/composants/Signature'
 import { ENTITES } from 'src/entites'
 import { useAuth } from 'src/auth/AuthContext'
 import { MICROSOFT_CONFIGURE, erreurMicrosoft } from 'src/auth/microsoft'
@@ -144,11 +145,6 @@ const Connexion = () => {
         <SelecteurLangue surPhoto />
       </div>
 
-      <div className="cnx-legende" aria-hidden="true">
-        <img src={embleme} alt="" width={28} height={28} />
-        <span>{t('connexion.legendePhoto')}</span>
-      </div>
-
       <main className="cnx-zone">
         <div className="cnx-carte">
           {/* En-tête : le Groupe, puis le portail et son accroche */}
@@ -221,6 +217,15 @@ const Connexion = () => {
           </footer>
         </div>
       </main>
+
+      {/* Bas de page à droite : la station à l'écran (ordinateur), puis la signature du service */}
+      <footer className="cnx-bas">
+        <div className="cnx-legende" aria-hidden="true">
+          <img src={embleme} alt="" width={28} height={28} />
+          <span>{t('connexion.legendePhoto')}</span>
+        </div>
+        <Signature className="cnx-signature" />
+      </footer>
     </div>
   )
 }

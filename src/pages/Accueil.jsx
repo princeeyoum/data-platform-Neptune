@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import logoHolding from 'src/assets/neptune-holding.webp'
 import Icone from 'src/composants/Icone'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
+import Signature from 'src/composants/Signature'
 import { ENTITES } from 'src/entites'
 import { useAuth } from 'src/auth/AuthContext'
 import { locale } from 'src/i18n'
@@ -248,6 +249,10 @@ const Accueil = () => {
             </section>
           </aside>
         </div>
+
+        <footer className="acc-pied">
+          <Signature />
+        </footer>
       </main>
     </div>
   )

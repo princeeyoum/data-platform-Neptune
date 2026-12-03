@@ -5,6 +5,10 @@ export default {
     portail: 'CAP100 Portal',
     devise: 'Coordinate, Analyse, Steer',
     plateforme: 'Group decision-making platform',
+    signature: {
+      prefixe: 'Developed by the',
+      service: 'ERP, BI & Process Automation Service',
+    },
   },
   langue: {
     choisir: 'Choose language',

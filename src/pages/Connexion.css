@@ -13,6 +13,7 @@
   position: relative;
   isolation: isolate; /* le fond (z-index: -1) reste confiné à la page */
   display: flex;
+  flex-direction: column; /* la carte, puis (tablette, téléphone) la signature dessous */
   min-height: 100vh;
   min-height: 100dvh;
   /* Ciel bleu, puis miniature floue de la photo : rien ne « clignote » au chargement */
@@ -187,18 +188,45 @@
   }
 }
 
-/* En bas à droite (ordinateur) : la station à l'écran */
-.cnx-legende {
-  position: fixed;
-  z-index: 1;
-  right: 1.75rem;
-  bottom: 1.5rem;
-  display: none;
-  padding: 0.45rem 1rem 0.45rem 0.5rem;
+/* Bas de page à droite : légende de la station (ordinateur) et signature du service.
+   Ordinateur : posés sur la photo, en bas à droite. Tablette, téléphone : sous la carte. */
+.cnx-bas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-end;
+  padding: 0 1rem 1.1rem;
   animation: cnx-montee 0.8s 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
   @media (min-width: 992px) {
+    position: fixed;
+    z-index: 1;
+    right: 1.75rem;
+    bottom: 1.5rem;
+    padding: 0;
+  }
+}
+
+.cnx-legende {
+  display: none;
+  padding: 0.45rem 1rem 0.45rem 0.5rem;
+
+  @media (min-width: 992px) {
     display: flex;
+  }
+}
+
+.cnx-signature {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: right;
+  text-shadow: 0 1px 4px rgba(4, 12, 36, 0.75);
+  letter-spacing: 0.01em;
+
+  strong {
+    font-weight: 650;
+    color: #fff;
   }
 }
 

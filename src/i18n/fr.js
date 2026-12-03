@@ -5,6 +5,10 @@ export default {
     portail: 'Portail CAP100',
     devise: 'Coordonner, Analyser, Piloter',
     plateforme: 'Plateforme décisionnelle du Groupe',
+    signature: {
+      prefixe: 'Développé par le',
+      service: 'Service ERP, BI & Process Automation',
+    },
   },
   langue: {
     choisir: 'Choisir la langue',

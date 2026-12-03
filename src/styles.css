@@ -67,6 +67,11 @@ button {
   flex-shrink: 0;
 }
 
+/* Signature du service : sur petit écran, le nom du service passe entier à la ligne */
+.signature strong {
+  white-space: nowrap;
+}
+
 /* Menu ouvert sur tablette ou téléphone : la page dessous ne défile plus */
 html.defilement-bloque {
   overflow: hidden;
