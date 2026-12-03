@@ -3,13 +3,13 @@
 Point d'entrée unique vers les tableaux de bord du Groupe (Neptune Oil, PSL, ABC Finance,
 CTF, TITIMA SA, Maithé Food), aux couleurs de Neptune Holding Co.
 
-| Page | Adresse | Contenu |
-| --- | --- | --- |
-| Connexion | `/connexion` | Compte professionnel Microsoft (Entra ID) ; accès de démonstration |
-| Accueil | `/` | Bandeau d'accueil, les entités (accès à leur espace), organisation du Groupe, favoris et récemment consultés (vides pour l'instant) |
-| Espace d'une entité | `/entite/<entite>` | 1. Les directions de l'entité |
-| | `/entite/<entite>/<direction>` | 2. Les tableaux de bord de la direction (`ensemble` : vue d'ensemble de l'entité) |
-| | `/entite/<entite>/<direction>/<tableau>` | 3. Le tableau de bord Power BI sur toute la page (plein écran possible) |
+| Page                | Adresse                                  | Contenu                                                                                                                             |
+| ------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Connexion           | `/connexion`                             | Compte professionnel Microsoft (Entra ID) ; accès de démonstration                                                                  |
+| Accueil             | `/`                                      | Bandeau d'accueil, les entités (accès à leur espace), organisation du Groupe, favoris et récemment consultés (vides pour l'instant) |
+| Espace d'une entité | `/entite/<entite>`                       | 1. Les directions de l'entité                                                                                                       |
+|                     | `/entite/<entite>/<direction>`           | 2. Les tableaux de bord de la direction (`ensemble` : vue d'ensemble de l'entité)                                                   |
+|                     | `/entite/<entite>/<direction>/<tableau>` | 3. Le tableau de bord Power BI sur toute la page (plein écran possible)                                                             |
 
 Dans l'espace, le bouton « Retour » ramène à l'étape précédente et le fil d'Ariane à
 n'importe quelle étape.
@@ -32,7 +32,7 @@ Le portail s'ouvre sur <http://localhost:3100>.
   Le bouton reste grisé tant que `VITE_ENTRA_TENANT_ID` et `VITE_ENTRA_CLIENT_ID` sont vides
   dans `.env` : ces valeurs viennent de l'inscription d'application que la DSI crée dans
   Entra ID (type « Application monopage (SPA) », URI de redirection `https://<adresse du
-  portail>/` et `http://localhost:3100/` pour le poste de développement).
+portail>/` et `http://localhost:3100/` pour le poste de développement).
 - **Compte de démonstration** : identifiant et mot de passe dans `.env`
   (`VITE_DEMO_IDENTIFIANT`, `VITE_DEMO_MOT_DE_PASSE`). Il ne donne accès à aucune donnée.
   La page de connexion affiche ces paramètres en clair au-dessus du formulaire :
@@ -46,7 +46,7 @@ Une entité a des directions (`src/donnees/organisation.js`), une direction a de
 bord (`src/donnees/rapports.js`). Un tableau de bord sans direction concerne toute l'entité :
 il est rangé sous « Vue d'ensemble ».
 
-Intégration « pour votre organisation » (*user owns data*) : chaque rapport est affiché avec
+Intégration « pour votre organisation » (_user owns data_) : chaque rapport est affiché avec
 le jeton Microsoft de la personne connectée, donc avec **ses** droits Power BI (accès à
 l'espace de travail ou à l'application, sécurité par ligne). Aucun compte technique, aucun
 serveur : le portail reste une application web statique.
@@ -54,9 +54,9 @@ serveur : le portail reste une application web statique.
 **Ébauche prête à recevoir les vraies informations.** Rien d'autre que ces deux fichiers
 n'est à modifier :
 
-| Information | Où la déposer |
-| --- | --- |
-| Identifiants Entra ID (annuaire, application) | `.env` : `VITE_ENTRA_TENANT_ID`, `VITE_ENTRA_CLIENT_ID` |
+| Information                                                         | Où la déposer                                                               |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Identifiants Entra ID (annuaire, application)                       | `.env` : `VITE_ENTRA_TENANT_ID`, `VITE_ENTRA_CLIENT_ID`                     |
 | Identifiants de chaque tableau de bord (espace de travail, rapport) | `src/donnees/rapports.js` : `espace`, `rapport` (et le titre, la direction) |
 
 **Maquette :** en attendant les vraies informations, les directions des entités autres que
@@ -109,29 +109,41 @@ Règles suivies :
 
 ## Modifications courantes
 
-| Pour… | Modifier |
-| --- | --- |
-| Ajouter une entité | une ligne dans `src/donnees/entites.js`, son logo dans `src/assets/entites/`, son activité dans `activites` (`src/i18n/fr.js` et `en.js`) |
+| Pour…                                  | Modifier                                                                                                                                                                                                  |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ajouter une entité                     | une ligne dans `src/donnees/entites.js`, son logo dans `src/assets/entites/`, son activité dans `activites` (`src/i18n/fr.js` et `en.js`)                                                                 |
 | Renseigner les directions d'une entité | leurs clés dans `ORGANISATION` (`src/donnees/organisation.js`) ; une direction nouvelle s'ajoute aussi au référentiel `DIRECTIONS` (sigle, couleur) et à `organisation.directions` des deux dictionnaires |
-| Relier ou ajouter un tableau de bord | une ligne dans `RAPPORTS` (`src/donnees/rapports.js`) : entité, direction, titre, identifiants Power BI |
-| Changer un texte | `src/i18n/fr.js` et `src/i18n/en.js` (même clé dans les deux) |
-| Ajouter un pictogramme | ses tracés dans `TRACES` (`src/composants/Icone.jsx`), puis `<Icone nom="…" />` |
-| Changer une couleur de la charte | les variables en tête de `src/styles.css` |
+| Relier ou ajouter un tableau de bord   | une ligne dans `RAPPORTS` (`src/donnees/rapports.js`) : entité, direction, titre, identifiants Power BI                                                                                                   |
+| Changer un texte                       | `src/i18n/fr.js` et `src/i18n/en.js` (même clé dans les deux)                                                                                                                                             |
+| Ajouter un pictogramme                 | ses tracés dans `TRACES` (`src/composants/Icone.jsx`), puis `<Icone nom="…" />`                                                                                                                           |
+| Changer une couleur de la charte       | les variables en tête de `src/styles.css`                                                                                                                                                                 |
 
 ## Mise en ligne de la maquette (Cloudflare)
 
 La maquette est publiée sur Cloudflare (fichiers statiques d'un Worker « portail-cap100 »,
-voir `wrangler.jsonc`), à l'adresse `workers.dev` du compte Cloudflare. Pour publier la
-version du poste :
+voir `wrangler.jsonc`), à l'adresse `workers.dev` du compte Cloudflare.
 
-```powershell
-npm run deploiement
-```
+**Mise à jour automatique.** Le Worker est relié à ce dépôt GitHub (Workers Builds) :
+chaque push sur `main` reconstruit et republie la maquette en une à deux minutes. Le suivi
+des builds se trouve dans le tableau de bord Cloudflare : Workers & Pages › portail-cap100 ›
+Deployments. Réglages (Settings › Build) :
 
-La première fois sur un poste, `npx wrangler@4 login` ouvre la connexion Cloudflare dans le
-navigateur. Le build reprend le `.env` du poste : le compte de démonstration publié est
-celui qui y est renseigné. Le site n'est pas référencé par les moteurs de recherche
-(`public/robots.txt`, `public/_headers`).
+| Réglage                 | Valeur                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Branche                 | `main`                                                                          |
+| Commande de build       | `npm run build`                                                                 |
+| Commande de déploiement | `npx wrangler deploy`                                                           |
+| Variables de build      | `VITE_DEMO_IDENTIFIANT`, `VITE_DEMO_MOT_DE_PASSE` (et plus tard `VITE_ENTRA_…`) |
+
+Le `.env` n'étant pas dans le dépôt, les variables du build se renseignent dans ces
+réglages ; la version de Node vient de `.nvmrc`.
+
+**Publication manuelle** (dépannage), depuis un poste : `npm run deploiement`. La première
+fois, `npx wrangler@4 login` ouvre la connexion Cloudflare dans le navigateur ; le build
+reprend alors le `.env` du poste.
+
+Le site n'est pas référencé par les moteurs de recherche (`public/robots.txt`,
+`public/_headers`).
 
 La production se fera dans l'environnement Microsoft du Groupe, pas sur Cloudflare.
 

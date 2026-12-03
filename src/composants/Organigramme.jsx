@@ -5,21 +5,24 @@
  *        │
  *   Les entités (un clic sur l'une d'elles affiche ses directions)
  *        │
- *   Directions de l'entité choisie (niveau des directions seulement)
+ *   Directions de l'entité choisie : un clic sur l'une d'elles ouvre ses tableaux de bord
+ *   (/entite/<entité>/<direction>, voir src/pages/EspaceEntite.jsx)
  *
- * Les données viennent de src/donnees/ (entites.js, organisation.js). Le PDG de la Holding
- * peut aussi être le Directeur Général d'une entité (directionGenerale.parPdg) : sa carte
- * le rappelle et y mène.
+ * Les données viennent de src/donnees/ (entites.js, organisation.js, rapports.js). Le PDG de
+ * la Holding peut aussi être le Directeur Général d'une entité (directionGenerale.parPdg) :
+ * sa carte le rappelle et y mène.
  *
  * Accessibilité : fenêtre modale (Échap ou × pour fermer, focus gardé dans le panneau puis
  * rendu à l'élément d'origine), entités en boutons à état (aria-pressed).
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import Icone from 'src/composants/Icone'
 import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
 import { organisationDe } from 'src/donnees/organisation'
+import { rubriqueParCle } from 'src/donnees/rapports'
 import useDefilementBloque from 'src/hooks/useDefilementBloque'
 import './Organigramme.css'
 
@@ -27,6 +30,9 @@ import './Organigramme.css'
 const DUREE_SORTIE = 220
 
 const mouvementReduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Éléments du panneau que la touche Tab parcourt (le focus y reste enfermé). */
+const FOCUSABLES = 'a[href], button:not([disabled])'
 
 /** Entités dont le PDG du Groupe est aussi le Directeur Général (pour sa carte). */
 const ENTITES_DU_PDG = ENTITES.filter((e) => organisationDe(e.cle).directionGenerale?.parPdg)
@@ -63,7 +69,7 @@ const Organigramme = ({ entiteInitiale = ENTITE_PAR_DEFAUT, onFermer }) => {
         return
       }
       if (e.key !== 'Tab' || !panneauRef.current) return
-      const focusables = panneauRef.current.querySelectorAll('button:not([disabled])')
+      const focusables = panneauRef.current.querySelectorAll(FOCUSABLES)
       const premier = focusables[0]
       const dernier = focusables[focusables.length - 1]
       if (e.shiftKey && document.activeElement === premier) {
@@ -224,18 +230,32 @@ const Organigramme = ({ entiteInitiale = ENTITE_PAR_DEFAUT, onFermer }) => {
                   </div>
                 )}
 
-                <h4 className="org-detail-sous-titre">{t('organisation.directionsTitre')}</h4>
+                <div className="org-detail-sous-titre">
+                  <h4>{t('organisation.directionsTitre')}</h4>
+                  <p>{t('espace.directionsTexte')}</p>
+                </div>
                 <ul className="org-directions">
-                  {directions.map((d, i) => (
-                    <li key={d.cle} style={{ '--d': d.couleur, '--i': i }}>
-                      <span className="org-sigle" translate="no">
-                        {d.sigle}
-                      </span>
-                      <span className="org-direction-nom">
-                        {t(`organisation.directions.${d.cle}`)}
-                      </span>
-                    </li>
-                  ))}
+                  {directions.map((d, i) => {
+                    const nbTableaux = rubriqueParCle(entite.cle, d.cle)?.rapports.length ?? 0
+                    return (
+                      <li key={d.cle} style={{ '--d': d.couleur, '--i': i }}>
+                        <Link to={`/entite/${entite.cle}/${d.cle}`} className="org-direction">
+                          <span className="org-sigle" translate="no">
+                            {d.sigle}
+                          </span>
+                          <span className="org-direction-texte">
+                            <b>{t(`organisation.directions.${d.cle}`)}</b>
+                            <span>
+                              {nbTableaux
+                                ? t('espace.nbTableaux', { count: nbTableaux })
+                                : t('espace.aVenir')}
+                            </span>
+                          </span>
+                          <Icone nom="chevron" taille={18} className="org-direction-fleche" />
+                        </Link>
+                      </li>
+                    )
+                  })}
                 </ul>
               </>
             ) : (
