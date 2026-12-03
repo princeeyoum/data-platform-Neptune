@@ -67,6 +67,11 @@ button {
   flex-shrink: 0;
 }
 
+/* Menu ouvert sur tablette ou téléphone : la page dessous ne défile plus */
+html.defilement-bloque {
+  overflow: hidden;
+}
+
 .visuellement-cache {
   position: absolute;
   width: 1px;

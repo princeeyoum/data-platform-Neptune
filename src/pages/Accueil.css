@@ -22,6 +22,7 @@
 
 .acc-bouton-menu {
   display: none;
+  flex-shrink: 0;
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
@@ -32,6 +33,7 @@
 }
 
 .acc-logo {
+  flex-shrink: 0;
   width: 10rem;
   height: auto;
 }
@@ -39,8 +41,10 @@
 .acc-portail {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding-left: 1.25rem;
   line-height: 1.25;
+  white-space: nowrap; /* jamais sur deux lignes : l'en-tête garde sa hauteur */
   border-left: 1px solid var(--trait);
 
   b {
@@ -63,6 +67,7 @@
 
 .acc-personne {
   display: flex;
+  flex-shrink: 0;
   gap: 0.75rem;
   align-items: center;
   padding-left: 1.25rem;
@@ -71,6 +76,7 @@
 
 .acc-avatar {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 2.6rem;
   height: 2.6rem;
@@ -107,6 +113,7 @@
 
 .acc-deconnexion {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 2.4rem;
   height: 2.4rem;
@@ -175,17 +182,18 @@
 }
 
 .acc-menu-logo {
-  display: grid;
-  place-items: center;
+  flex-shrink: 0;
   width: 3.1rem;
   height: 1.75rem;
   padding: 0.15rem 0.3rem;
   background: #fff;
   border-radius: 6px;
 
+  /* Le logo remplit sa vignette sans en déborder, quelles que soient ses proportions */
   img {
-    max-width: 100%;
-    max-height: 100%;
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
   }
 }
@@ -322,9 +330,14 @@
   }
 }
 
+/* Cartes d'au moins 15rem, et jamais plus de 3 par ligne : les 6 entités font 2 x 3 ou 3 x 2,
+   jamais 4 + 2 sur les grands écrans */
 .acc-entites {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(15rem, calc((100% - 2rem) / 3))), 1fr)
+  );
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -458,6 +471,10 @@
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
     padding-top: 0;
   }
+
+  .acc-personne-texte {
+    max-width: 12rem;
+  }
 }
 
 /* ---------- Tablette et téléphone : menu escamotable ---------- */
@@ -470,13 +487,22 @@
     display: grid;
   }
 
+  /* Menu fermé : hors de l'écran et hors du parcours au clavier (visibility) */
   .acc-menu {
+    width: min(var(--menu), 85vw);
+    overscroll-behavior: contain;
+    visibility: hidden;
     transform: translateX(-100%);
-    transition: transform 0.2s ease;
+    transition:
+      transform 0.22s ease,
+      visibility 0s linear 0.22s;
   }
 
   .acc-menu-ouvert .acc-menu {
+    visibility: visible;
     transform: none;
+    box-shadow: 12px 0 32px rgba(4, 12, 36, 0.3);
+    transition: transform 0.22s ease;
   }
 
   .acc-menu-ouvert .acc-voile {
@@ -494,11 +520,33 @@
   .acc-logo {
     width: 8rem;
   }
+
+  .acc-portail {
+    padding-left: 1rem;
+
+    span {
+      display: none; /* la devise reste dans le bandeau d'accueil */
+    }
+  }
+
+  .acc-entete {
+    gap: 1rem;
+  }
+
+  .acc-personne {
+    padding-left: 1rem;
+  }
+}
+
+/* Tablette en portrait : la personne connectée se résume à son avatar (nom en info-bulle) */
+@media (max-width: 900px) {
+  .acc-personne-texte {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {
-  .acc-portail,
-  .acc-personne-texte {
+  .acc-portail {
     display: none;
   }
 
@@ -528,7 +576,30 @@
     border-left: 0;
   }
 
+  /* Les trois piliers, empilés et resserrés */
   .acc-piliers {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+
+    li {
+      padding: 0.7rem 0.95rem;
+    }
+
+    b {
+      font-size: 1.15rem;
+
+      span {
+        font-size: 0.98rem;
+      }
+    }
+
+    p {
+      font-size: 0.85rem;
+    }
+  }
+
+  .acc-bandeau-texte {
+    font-size: 0.98rem;
   }
 }

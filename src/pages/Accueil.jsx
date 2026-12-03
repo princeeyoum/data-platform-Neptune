@@ -5,7 +5,7 @@
  * récemment consultés). Aucun chiffre n'est inventé : les tableaux de bord Power BI
  * viendront remplir ces espaces.
  */
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import logoHolding from 'src/assets/neptune-holding.webp'
@@ -52,6 +52,24 @@ const Accueil = () => {
   const enDemo = utilisateur.mode === 'demo'
   const nom = enDemo ? t('accueil.compteDemo') : utilisateur.nom
 
+  // Menu ouvert (tablette, téléphone) : la page dessous ne défile plus, Échap le referme,
+  // et il se referme seul si l'écran repasse en grand (rotation de la tablette).
+  useEffect(() => {
+    if (!menuOuvert) return undefined
+    const grandEcran = window.matchMedia('(min-width: 1001px)')
+    const fermer = () => setMenuOuvert(false)
+    const surTouche = (e) => e.key === 'Escape' && fermer()
+    const surEcran = (e) => e.matches && fermer()
+    document.documentElement.classList.add('defilement-bloque')
+    document.addEventListener('keydown', surTouche)
+    grandEcran.addEventListener('change', surEcran)
+    return () => {
+      document.documentElement.classList.remove('defilement-bloque')
+      document.removeEventListener('keydown', surTouche)
+      grandEcran.removeEventListener('change', surEcran)
+    }
+  }, [menuOuvert])
+
   return (
     <div className={`acc${menuOuvert ? ' acc-menu-ouvert' : ''}`}>
       {/* ---------- En-tête ---------- */}
@@ -59,11 +77,12 @@ const Accueil = () => {
         <button
           type="button"
           className="acc-bouton-menu"
-          aria-label={t('accueil.ouvrirMenu')}
+          aria-label={t(menuOuvert ? 'accueil.fermerMenu' : 'accueil.ouvrirMenu')}
           aria-expanded={menuOuvert}
+          aria-controls="acc-menu"
           onClick={() => setMenuOuvert((o) => !o)}
         >
-          <Icone nom="menu" />
+          <Icone nom={menuOuvert ? 'croix' : 'menu'} />
         </button>
         <img src={logoHolding} alt="Neptune Holding Co." className="acc-logo" />
         <div className="acc-portail">
@@ -74,7 +93,7 @@ const Accueil = () => {
         <SelecteurLangue className="acc-langue" />
 
         <div className="acc-personne">
-          <span className="acc-avatar" aria-hidden="true">
+          <span className="acc-avatar" aria-hidden="true" title={nom}>
             {enDemo ? <Icone nom="utilisateur" taille={18} /> : initiales(nom)}
           </span>
           <div className="acc-personne-texte">
@@ -95,6 +114,7 @@ const Accueil = () => {
 
       {/* ---------- Menu latéral ---------- */}
       <nav
+        id="acc-menu"
         className="acc-menu"
         aria-label={t('accueil.menu.principal')}
         onClick={() => setMenuOuvert(false)}

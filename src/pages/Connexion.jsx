@@ -53,26 +53,35 @@ const FormulaireDemo = () => {
 
   return (
     <form className="cnx-demo-form" onSubmit={valider} noValidate>
+      {/* Libellés lus par les lecteurs d'écran ; à l'écran, l'icône et le texte d'aide suffisent */}
       <label className="cnx-champ">
-        <span className="cnx-champ-libelle">{t('connexion.demo.identifiant')}</span>
+        <span className="visuellement-cache">{t('connexion.demo.identifiant')}</span>
         <span className="cnx-champ-saisie">
           <Icone nom="utilisateur" taille={18} />
           <input
             type="text"
             autoComplete="username"
-            placeholder={t('connexion.demo.identifiantExemple')}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
+            placeholder={t('connexion.demo.identifiant')}
             value={identifiant}
             onChange={(e) => setIdentifiant(e.target.value)}
           />
         </span>
       </label>
       <label className="cnx-champ">
-        <span className="cnx-champ-libelle">{t('connexion.demo.motDePasse')}</span>
+        <span className="visuellement-cache">{t('connexion.demo.motDePasse')}</span>
         <span className="cnx-champ-saisie">
           <Icone nom="cadenas" taille={18} />
           <input
             type={voirMotDePasse ? 'text' : 'password'}
             autoComplete="current-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="go"
             placeholder={t('connexion.demo.motDePasse')}
             value={motDePasse}
             onChange={(e) => setMotDePasse(e.target.value)}

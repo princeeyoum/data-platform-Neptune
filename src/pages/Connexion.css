@@ -389,6 +389,7 @@
 /* Le logo Microsoft sur sa pastille blanche, à gauche du libellé */
 .cnx-bouton-microsoft-logo {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
   width: 2.1rem;
   height: 2.1rem;
@@ -490,15 +491,7 @@
 }
 
 .cnx-champ {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.cnx-champ-libelle {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--gris);
+  display: block;
 }
 
 .cnx-champ-saisie {
@@ -525,6 +518,8 @@
     min-width: 0;
     height: 2.6rem;
     padding: 0 0.65rem;
+    /* 16 px au moins : en dessous, iPhone et iPad zooment sur le champ au toucher */
+    font-size: 1rem;
     color: var(--encre);
     background: transparent;
     border: 0;
@@ -596,8 +591,6 @@
   list-style: none;
 
   li {
-    display: grid;
-    place-items: center;
     height: 2.1rem;
     padding: 0.25rem 0.3rem;
     background: #fff;
@@ -605,10 +598,121 @@
     border-radius: 8px;
   }
 
+  /* Le logo remplit sa vignette sans jamais en déborder, quelles que soient ses proportions */
   img {
-    max-width: 100%;
-    max-height: 100%;
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+  }
+}
+
+/* ---------- Ordinateurs portables et tablettes à l'horizontale (écran peu haut) ----------
+   1440 x 900, 1366 x 768, 1280 x 720, 1024 x 768 : la carte entière tient à l'écran, sans défiler. */
+@media (min-width: 992px) and (max-height: 960px) {
+  .cnx-carte {
+    padding: 1.35rem 2rem 1.1rem;
+  }
+
+  .cnx-entete {
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .cnx-logo {
+    width: 7rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .cnx-sigle {
+    font-size: 1.7rem;
+  }
+
+  .cnx-nom {
+    margin-top: 0.25rem;
+  }
+
+  .cnx-accroche {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .cnx-titre {
+    font-size: 1.2rem;
+  }
+
+  .cnx-sous-titre {
+    margin-bottom: 0.8rem;
+    font-size: 0.88rem;
+  }
+
+  .cnx-bouton-microsoft {
+    min-height: 2.9rem;
+    padding-block: 0.4rem;
+  }
+
+  .cnx-separateur {
+    margin: 0.75rem 0 0.6rem;
+  }
+
+  .cnx-demo-cadre {
+    margin-bottom: 0.6rem;
+    padding: 0.55rem 0.85rem 0.6rem;
+  }
+
+  .cnx-demo-parametres {
+    gap: 0.2rem;
+    margin-top: 0.35rem;
+  }
+
+  .cnx-demo-form {
+    gap: 0.5rem;
+  }
+
+  .cnx-champ-saisie {
+    min-height: 2.6rem;
+
+    input {
+      height: 2.45rem;
+    }
+  }
+
+  .cnx-oeil {
+    height: 2.45rem;
+  }
+
+  .cnx-bouton-demo {
+    min-height: 2.6rem;
+  }
+
+  .cnx-pied {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+  }
+
+  .cnx-entites {
+    margin-top: 0.6rem;
+  }
+}
+
+/* Écrans très peu hauts (1280 x 720, fenêtre réduite) : l'essentiel seulement */
+@media (min-width: 992px) and (max-height: 760px) {
+  .cnx-logo {
+    width: 6.25rem;
+  }
+
+  .cnx-accroche,
+  .cnx-pied p {
+    display: none;
+  }
+
+  .cnx-pied {
+    padding-top: 0;
+    border-top: 0;
   }
 }
 
@@ -631,5 +735,32 @@
 
   .cnx-entites {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Très petits téléphones (320 à 360 px de large) */
+@media (max-width: 360px) {
+  .cnx-zone {
+    padding-inline: 0.75rem;
+  }
+
+  .cnx-carte {
+    padding: 1.75rem 1.15rem 1.25rem;
+  }
+
+  .cnx-nom {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .cnx-bouton-microsoft {
+    gap: 0.5rem;
+    padding: 0.5rem 0.6rem 0.5rem 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .cnx-bouton-microsoft-logo {
+    width: 1.9rem;
+    height: 1.9rem;
   }
 }

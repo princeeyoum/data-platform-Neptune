@@ -20,7 +20,6 @@ export default {
     demo: {
       titre: 'Compte de démonstration',
       identifiant: 'Identifiant',
-      identifiantExemple: 'Identifiant de démonstration',
       motDePasse: 'Mot de passe',
       afficher: 'Afficher le mot de passe',
       masquer: 'Masquer le mot de passe',
@@ -33,6 +32,7 @@ export default {
   },
   accueil: {
     ouvrirMenu: 'Ouvrir le menu',
+    fermerMenu: 'Fermer le menu',
     seDeconnecter: 'Se déconnecter',
     compteDemo: 'Compte de démonstration',
     modeDemo: 'Mode démonstration',
