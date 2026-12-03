@@ -1,10 +1,10 @@
 /**
  * PAGE D'ACCUEIL
  * En-tête (logo, portail, choix de la langue, personne connectée), menu latéral marine,
- * bandeau d'accueil, les entités du Groupe et leurs rapports Power BI, puis les espaces
- * personnels (favoris, récemment consultés), vides pour l'instant.
+ * bandeau d'accueil, les entités du Groupe (chacune ouvre son espace de tableaux de bord),
+ * puis les espaces personnels (favoris, récemment consultés), vides pour l'instant.
  */
-import { useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
@@ -14,10 +14,10 @@ import SelecteurLangue from 'src/composants/SelecteurLangue'
 import Signature from 'src/composants/Signature'
 import Organigramme from 'src/composants/Organigramme'
 import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
-import { estRelie, rapportsDe, titreRapport } from 'src/donnees/rapports'
+import { rapportsDe } from 'src/donnees/rapports'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
-import useDefilementBloque from 'src/hooks/useDefilementBloque'
+import useTiroir from 'src/hooks/useTiroir'
 import { locale } from 'src/i18n'
 import './Accueil.css'
 
@@ -45,12 +45,12 @@ const dateDuJour = () => {
   return texte.charAt(0).toUpperCase() + texte.slice(1)
 }
 
-/** Rapports d'une entité (catalogue src/donnees/rapports.js), en bas de sa carte. */
-const ListeRapports = ({ entite }) => {
-  const { t, i18n } = useTranslation()
-  const rapports = rapportsDe(entite.cle)
+/** Bas de la carte d'une entité : accès à son espace et nombre de tableaux de bord. */
+const AccesEspace = ({ entite }) => {
+  const { t } = useTranslation()
+  const nombre = rapportsDe(entite.cle).length
 
-  if (rapports.length === 0) {
+  if (nombre === 0) {
     return (
       <div className="acc-entite-pied">
         <Icone nom="graphique" taille={16} />
@@ -59,20 +59,14 @@ const ListeRapports = ({ entite }) => {
     )
   }
   return (
-    <ul className="acc-rapports" aria-label={t('accueil.rapportsDe', { entite: entite.nom })}>
-      {rapports.map((r) => (
-        <li key={r.cle}>
-          <Link to={`/rapport/${r.cle}`} className="acc-rapport">
-            <Icone nom="graphique" taille={16} />
-            <span className="acc-rapport-titre">{titreRapport(r, i18n.language)}</span>
-            {!estRelie(r) && (
-              <span className="acc-rapport-statut">{t('accueil.rapportBientot')}</span>
-            )}
-            <Icone nom="chevron" taille={16} className="acc-rapport-fleche" />
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <Link to={`/entite/${entite.cle}`} className="acc-espace">
+      <Icone nom="graphique" taille={18} />
+      <span className="acc-espace-texte">
+        <b>{t('accueil.ouvrirEspace')}</b>
+        <span>{t('espace.nbTableaux', { count: nombre })}</span>
+      </span>
+      <Icone nom="chevron" taille={18} className="acc-espace-fleche" />
+    </Link>
   )
 }
 
@@ -90,22 +84,9 @@ const Accueil = () => {
   const nom = enDemo ? t('accueil.compteDemo') : utilisateur.nom
   const ouvrirOrganigramme = (cle = ENTITE_PAR_DEFAUT) => setOrganigramme(cle)
 
-  // Menu ouvert (tablette, téléphone) : la page dessous ne défile plus, Échap le referme,
-  // et il se referme seul si l'écran repasse en grand (rotation de la tablette).
-  useDefilementBloque(menuOuvert)
-  useEffect(() => {
-    if (!menuOuvert) return undefined
-    const grandEcran = window.matchMedia(ECRAN_LARGE)
-    const fermer = () => setMenuOuvert(false)
-    const surTouche = (e) => e.key === 'Escape' && fermer()
-    const surEcran = (e) => e.matches && fermer()
-    document.addEventListener('keydown', surTouche)
-    grandEcran.addEventListener('change', surEcran)
-    return () => {
-      document.removeEventListener('keydown', surTouche)
-      grandEcran.removeEventListener('change', surEcran)
-    }
-  }, [menuOuvert])
+  // Menu (tablette, téléphone) : un tiroir, voir src/hooks/useTiroir.js
+  const fermerMenu = useCallback(() => setMenuOuvert(false), [])
+  useTiroir(menuOuvert, fermerMenu, ECRAN_LARGE)
 
   return (
     <div className={`acc${menuOuvert ? ' acc-menu-ouvert' : ''}`}>
@@ -270,7 +251,7 @@ const Accueil = () => {
                   </div>
                   <h3>{e.nom}</h3>
                   <p>{t(`activites.${e.cle}`)}</p>
-                  <ListeRapports entite={e} />
+                  <AccesEspace entite={e} />
                 </li>
               ))}
             </ul>

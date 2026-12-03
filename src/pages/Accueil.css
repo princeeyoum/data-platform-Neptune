@@ -470,65 +470,54 @@ button.acc-menu-lien {
   }
 }
 
-/* Rapports de l'entité, en bas de sa carte */
-.acc-rapports {
+/* Accès à l'espace de l'entité, poussé en bas de la carte (alignés sur une même ligne) */
+.acc-espace {
   display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  /* Poussée en bas de la carte : les listes d'une même ligne s'alignent */
-  margin: auto 0 0;
-  padding: 0.6rem 0 0;
-  list-style: none;
-  border-top: 1px solid var(--trait);
-}
-
-.acc-rapport {
-  display: flex;
-  gap: 0.55rem;
+  gap: 0.7rem;
   align-items: center;
-  min-height: 2.4rem;
-  padding: 0.35rem 0.6rem;
-  font-size: 0.9rem;
-  font-weight: 550;
+  margin-top: auto;
+  padding: 0.7rem 0.8rem;
   color: var(--encre);
   text-decoration: none;
-  border-radius: 9px;
+  background: color-mix(in srgb, var(--c) 6%, white);
+  border: 1px solid color-mix(in srgb, var(--c) 18%, white);
+  border-radius: 11px;
   transition:
     background 0.15s,
-    color 0.15s;
+    border-color 0.15s;
 
   .icone {
     color: var(--c);
   }
 
   &:hover {
-    background: color-mix(in srgb, var(--c) 8%, white);
+    background: color-mix(in srgb, var(--c) 11%, white);
+    border-color: color-mix(in srgb, var(--c) 35%, white);
 
-    .acc-rapport-fleche {
-      transform: translateX(2px);
+    .acc-espace-fleche {
+      transform: translateX(3px);
     }
   }
 }
 
-.acc-rapport-titre {
+.acc-espace-texte {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.3;
+
+  b {
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  span {
+    font-size: 0.8rem;
+    color: var(--gris);
+  }
 }
 
-.acc-rapport-statut {
-  flex-shrink: 0;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--gris);
-  background: var(--fond);
-  border: 1px solid var(--trait);
-  border-radius: 999px;
-}
-
-.acc-rapport-fleche {
+.acc-espace-fleche {
   margin-left: auto;
   transition: transform 0.15s;
 }

@@ -1,0 +1,518 @@
+/* ---------- Espace d'une entité : directions → tableaux de bord → tableau de bord ---------- */
+.esp {
+  --barre: 4.25rem;
+  display: grid;
+  grid-template-rows: var(--barre) auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  /* Seul le contenu de l'étape défile : aucune barre de défilement pendant les transitions */
+  overflow: hidden;
+
+  /* Titres d'étape : reçoivent le focus à chaque étape, sans contour à la souris */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+}
+
+/* ---------- Barre ---------- */
+.esp-barre {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0 clamp(0.75rem, 2vw, 1.75rem);
+  background: var(--surface);
+  border-bottom: 3px solid var(--marine-logo);
+  box-shadow: 0 4px 18px -14px rgba(19, 33, 63, 0.5);
+}
+
+/* Boutons de la barre : même contour, même hauteur */
+.esp-retour,
+.esp-plein-ecran {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--marine);
+  text-decoration: none;
+  background: none;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    border-color: var(--marine-logo);
+    box-shadow: var(--ombre);
+  }
+}
+
+.esp-retour .icone {
+  transition: transform 0.15s;
+}
+
+.esp-retour:hover .icone {
+  transform: translateX(-2px);
+}
+
+.esp-plein-ecran {
+  padding: 0;
+}
+
+.esp-entite {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  min-width: 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--trait);
+}
+
+.esp-logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0.3rem;
+  background: color-mix(in srgb, var(--c) 7%, white);
+  border: 1px solid color-mix(in srgb, var(--c) 20%, white);
+  border-radius: 10px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.esp-entite-texte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+
+  h1,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+    font-weight: 650;
+    color: var(--marine);
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: var(--gris);
+  }
+}
+
+.esp-langue {
+  margin-left: auto;
+}
+
+/* ---------- Fil d'Ariane ---------- */
+.esp-ariane ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.45rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0.85rem clamp(0.75rem, 2.5vw, 2rem) 0;
+  font-size: 0.85rem;
+  color: var(--gris);
+  list-style: none;
+
+  li + li::before {
+    content: '›';
+    margin-right: 0.45rem;
+    color: var(--gris-clair);
+  }
+
+  a {
+    color: var(--marine-logo);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  [aria-current='page'] {
+    font-weight: 600;
+    color: var(--encre);
+  }
+}
+
+/* ---------- Contenu de l'étape : apparaît en fondu à chaque changement d'adresse ---------- */
+.esp-contenu {
+  width: 100%;
+  max-width: 76rem;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 1.1rem clamp(0.75rem, 2.5vw, 2rem) 2rem;
+  overflow-y: auto;
+  animation: esp-entree 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Étape « tableau de bord » : le cadre occupe toute la largeur et toute la hauteur */
+.esp-etape-rapport {
+  .esp-ariane ol,
+  .esp-contenu {
+    max-width: none;
+  }
+
+  .esp-contenu {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(0.5rem, 1.5vw, 1.1rem);
+    overflow: hidden;
+  }
+}
+
+.esp-entete {
+  margin-bottom: 1.25rem;
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 650;
+    line-height: 1.25;
+    color: var(--encre);
+  }
+
+  p {
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+    color: var(--gris);
+  }
+}
+
+/* En-tête d'une direction : sa pastille à gauche du titre */
+.esp-entete-rubrique {
+  --d: var(--c);
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+
+  p {
+    margin-top: 0.1rem;
+  }
+}
+
+/* ---------- Tuiles (directions, puis tableaux de bord) ---------- */
+.esp-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    animation: esp-montee 0.4s calc(0.06s + min(var(--i), 12) * 35ms) cubic-bezier(0.2, 0.7, 0.3, 1)
+      both;
+  }
+}
+
+.esp-tuile {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  height: 100%;
+  min-height: 4.4rem;
+  padding: 0.8rem 1rem;
+  color: var(--encre);
+  text-decoration: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--d) 7%, white), #fff 65%);
+  border: 1px solid var(--trait);
+  border-left: 4px solid var(--d);
+  border-radius: 12px;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--d) 40%, var(--trait));
+    box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
+    transform: translateY(-2px);
+
+    .esp-tuile-fleche {
+      color: var(--d);
+      transform: translateX(3px);
+    }
+  }
+}
+
+.esp-pastille {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  min-width: 3.1rem;
+  height: 2.4rem;
+  padding: 0 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: var(--d);
+  background: color-mix(in srgb, var(--d) 12%, white);
+  border-radius: 8px;
+}
+
+.esp-tuile-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  line-height: 1.3;
+
+  b {
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+
+  span {
+    font-size: 0.8rem;
+    color: var(--gris);
+  }
+}
+
+.esp-tuile-fleche {
+  margin-left: auto;
+  color: var(--gris-clair);
+  transition:
+    transform 0.18s,
+    color 0.18s;
+}
+
+/* ---------- Cartes des tableaux de bord : un aperçu stylisé, le titre, l'état ---------- */
+.esp-grille-tableaux {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+}
+
+.esp-carte {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: var(--encre);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px -14px rgba(19, 33, 63, 0.45);
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--d) 40%, var(--trait));
+    box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
+    transform: translateY(-3px);
+
+    .esp-apercu i {
+      transform: scaleY(1.08);
+    }
+
+    .esp-statut .icone {
+      transform: translateX(3px);
+    }
+  }
+}
+
+/* Petit histogramme décoratif */
+.esp-apercu {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-end;
+  height: 6.5rem;
+  padding: 1.1rem 1.25rem 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--d) 11%, white),
+    color-mix(in srgb, var(--d) 3%, white)
+  );
+  border-bottom: 1px solid color-mix(in srgb, var(--d) 15%, var(--trait));
+
+  i {
+    flex: 1;
+    height: 50%;
+    background: color-mix(in srgb, var(--d) 45%, white);
+    border-radius: 4px 4px 0 0;
+    transform-origin: bottom;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+
+    &:nth-child(2) {
+      height: 72%;
+    }
+
+    &:nth-child(3) {
+      height: 58%;
+    }
+
+    &:nth-child(4) {
+      height: 86%;
+    }
+
+    &:nth-child(5) {
+      height: 66%;
+    }
+
+    &:nth-child(6) {
+      height: 94%;
+      background: var(--d);
+    }
+  }
+}
+
+.esp-carte-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.95rem 1.15rem 1.05rem;
+
+  b {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+}
+
+.esp-statut {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.18rem 0.4rem 0.18rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gris);
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+
+  .icone {
+    transition: transform 0.18s;
+  }
+}
+
+/* Tableau de bord relié à Power BI */
+.esp-statut-pret {
+  color: var(--d);
+  background: color-mix(in srgb, var(--d) 9%, white);
+  border-color: color-mix(in srgb, var(--d) 25%, white);
+}
+
+/* Entité sans directions renseignées, ou direction sans tableau de bord */
+.esp-a-venir {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  font-size: 0.9rem;
+  color: var(--gris);
+  background: var(--fond);
+  border: 1px dashed var(--trait);
+  border-radius: 12px;
+  animation: esp-montee 0.4s 0.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+
+  .icone {
+    color: var(--c);
+  }
+}
+
+/* ---------- La page du tableau de bord ---------- */
+.esp-cadre {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-top: 4px solid var(--c);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px -14px rgba(19, 33, 63, 0.45);
+
+  /* En plein écran, le rapport occupe tout l'écran, sans cadre */
+  &:fullscreen {
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@keyframes esp-entree {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes esp-montee {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 640px) {
+  .esp-barre {
+    gap: 0.6rem;
+  }
+
+  /* Le retour se réduit à sa flèche */
+  .esp-retour {
+    padding: 0;
+
+    span {
+      display: none;
+    }
+  }
+
+  .esp-entite {
+    padding-left: 0.6rem;
+  }
+
+  .esp-logo,
+  .esp-entite-texte span {
+    display: none;
+  }
+
+  .esp-entite-texte h1 {
+    font-size: 1rem;
+  }
+
+  .esp-entete h2 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .esp-langue .langue-icone {
+    display: none;
+  }
+}

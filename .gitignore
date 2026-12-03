@@ -1,4 +1,4 @@
-# Prêt pour un futur dépôt Git (le projet n'est relié à aucun dépôt pour le moment)
+# Fichiers à ne pas publier dans le dépôt Git
 
 # Dépendances (réinstallées par « npm ci » à partir de package-lock.json)
 node_modules/
@@ -16,6 +16,7 @@ node_modules/
 *.log
 .eslintcache
 .vite/
+.wrangler/
 coverage/
 
 # Éditeurs et systèmes

@@ -1,79 +1,152 @@
 /**
- * CATALOGUE DES RAPPORTS POWER BI affichés dans le portail.
+ * CATALOGUE DES TABLEAUX DE BORD (rapports Power BI) affichés dans le portail.
+ *
+ * Parcours : entité → ses directions → les tableaux de bord d'une direction → le tableau
+ * de bord. Chaque ligne du catalogue est un tableau de bord :
  *
  *   {
- *     cle: 'no-synthese',        // unique ; adresse du rapport : /rapport/no-synthese
  *     entite: 'no',              // clé de l'entité (src/donnees/entites.js)
- *     titre: { fr: 'Synthèse', en: 'Overview' },
+ *     direction: 'dcg',          // clé de la direction (src/donnees/organisation.js) ;
+ *                                // à omettre pour un tableau de bord de toute l'entité
+ *                                // (rangé sous « Vue d'ensemble »)
+ *     cle: 'budget',             // unique dans sa direction ; adresse :
+ *                                // /entite/no/dcg/budget
+ *     titre: { fr: 'Suivi budgétaire', en: 'Budget tracking' },
  *     espace: '',                // identifiant de l'espace de travail Power BI
  *     rapport: '',               // identifiant du rapport
  *   }
  *
- * ÉBAUCHE : une entrée par entité, sans identifiants. Le portail les affiche
- * « Bientôt disponible ». Pour relier un vrai rapport, renseigner `espace` et `rapport`
- * (et ajuster le titre) : aucun autre fichier n'est à modifier. Ajouter un rapport =
- * ajouter une ligne.
- *
  * Les deux identifiants se lisent dans l'adresse du rapport ouvert dans Power BI :
  *   https://app.powerbi.com/groups/<espace>/reports/<rapport>/…
+ * Tant qu'ils sont vides, le portail affiche le tableau de bord « Bientôt disponible ».
+ *
+ * MAQUETTE : une « Synthèse » par entité et un tableau de bord FICTIF par direction
+ * (`fictif(entite, direction)`, titre selon la direction), tous sans identifiants. Pour un
+ * vrai rapport, remplacer la ligne `fictif(…)` par un objet complet comme ci-dessus.
+ * Ajouter un tableau de bord = ajouter une ligne.
  *
  * Le catalogue ne donne aucun droit : chacun voit le rapport avec SES droits Power BI
  * (accès à l'espace ou à l'application, sécurité par ligne).
  */
+import { organisationDe } from 'src/donnees/organisation'
+
+/** Rubrique (et segment d'adresse) des tableaux de bord sans direction : toute l'entité. */
+export const VUE_ENSEMBLE = 'ensemble'
+
+// ---------- Maquette : tableaux de bord fictifs, sans identifiants Power BI ----------
+const A_RELIER = { espace: '', rapport: '' }
+
+/** Titre du tableau de bord fictif de chaque direction. */
+const TITRES_FICTIFS = {
+  dag: { fr: 'Moyens généraux', en: 'General services' },
+  daj: { fr: 'Suivi juridique', en: 'Legal tracking' },
+  dai: { fr: 'Plan d’audit', en: 'Audit plan' },
+  dco: { fr: 'Ventes et opérations', en: 'Sales and operations' },
+  dcg: { fr: 'Suivi budgétaire', en: 'Budget tracking' },
+  ddr: { fr: 'Développement du réseau', en: 'Network development' },
+  df: { fr: 'Pilotage financier', en: 'Financial management' },
+  dit: { fr: 'Services informatiques', en: 'IT services' },
+  drh: { fr: 'Effectifs et masse salariale', en: 'Headcount and payroll' },
+  dsp: { fr: 'Indicateurs stratégiques', en: 'Strategic indicators' },
+  dt: { fr: 'Exploitation technique', en: 'Technical operations' },
+  pe: { fr: 'Activité Petro Express', en: 'Petro Express activity' },
+}
+
+const synthese = (entite) => ({
+  entite,
+  cle: 'synthese',
+  titre: { fr: 'Synthèse', en: 'Overview' },
+  ...A_RELIER,
+})
+
+const fictif = (entite, direction) => ({
+  entite,
+  direction,
+  cle: 'principal',
+  titre: TITRES_FICTIFS[direction],
+  ...A_RELIER,
+})
 
 export const RAPPORTS = [
-  {
-    cle: 'no-synthese',
-    entite: 'no',
-    titre: { fr: 'Synthèse', en: 'Overview' },
-    espace: '',
-    rapport: '',
-  },
-  {
-    cle: 'psl-synthese',
-    entite: 'psl',
-    titre: { fr: 'Synthèse', en: 'Overview' },
-    espace: '',
-    rapport: '',
-  },
-  {
-    cle: 'abc-synthese',
-    entite: 'abc',
-    titre: { fr: 'Synthèse', en: 'Overview' },
-    espace: '',
-    rapport: '',
-  },
-  {
-    cle: 'ctf-synthese',
-    entite: 'ctf',
-    titre: { fr: 'Synthèse', en: 'Overview' },
-    espace: '',
-    rapport: '',
-  },
-  {
-    cle: 'tit-synthese',
-    entite: 'tit',
-    titre: { fr: 'Synthèse', en: 'Overview' },
-    espace: '',
-    rapport: '',
-  },
-  {
-    cle: 'mai-synthese',
-    entite: 'mai',
-    titre: { fr: 'Synthèse', en: 'Overview' },
-    espace: '',
-    rapport: '',
-  },
+  // ---------- Neptune Oil ----------
+  synthese('no'),
+  fictif('no', 'dag'),
+  fictif('no', 'daj'),
+  fictif('no', 'dai'),
+  fictif('no', 'dco'),
+  fictif('no', 'dcg'),
+  fictif('no', 'ddr'),
+  fictif('no', 'df'),
+  fictif('no', 'dit'),
+  fictif('no', 'drh'),
+  fictif('no', 'dsp'),
+  fictif('no', 'dt'),
+  fictif('no', 'pe'),
+
+  // ---------- PSL ----------
+  synthese('psl'),
+  fictif('psl', 'dco'),
+  fictif('psl', 'dt'),
+  fictif('psl', 'df'),
+
+  // ---------- ABC Finance ----------
+  synthese('abc'),
+  fictif('abc', 'df'),
+  fictif('abc', 'daj'),
+  fictif('abc', 'dai'),
+
+  // ---------- CTF ----------
+  synthese('ctf'),
+  fictif('ctf', 'dt'),
+  fictif('ctf', 'dco'),
+  fictif('ctf', 'drh'),
+
+  // ---------- TITIMA SA ----------
+  synthese('tit'),
+  fictif('tit', 'dt'),
+  fictif('tit', 'dco'),
+  fictif('tit', 'df'),
+
+  // ---------- Maithé Food ----------
+  synthese('mai'),
+  fictif('mai', 'dco'),
+  fictif('mai', 'df'),
+  fictif('mai', 'drh'),
 ]
 
-/** Rapports d'une entité, dans l'ordre du catalogue. */
+/** Rubrique d'un tableau de bord : sa direction, ou la vue d'ensemble. */
+const rubriqueDe = (rapport) => rapport.direction ?? VUE_ENSEMBLE
+
+/** Tous les tableaux de bord d'une entité. */
 export const rapportsDe = (entite) => RAPPORTS.filter((r) => r.entite === entite)
 
-/** Rapport d'après sa clé, ou undefined. */
-export const rapportParCle = (cle) => RAPPORTS.find((r) => r.cle === cle)
+/**
+ * Rubriques de l'espace d'une entité, dans l'ordre d'affichage : la vue d'ensemble (si elle
+ * a des tableaux de bord), puis TOUTES les directions de l'organisation, même sans tableau
+ * de bord pour l'instant.
+ * @returns {{ cle: string, sigle?: string, couleur?: string, rapports: object[] }[]}
+ */
+export const rubriquesDe = (entite) => {
+  const rapports = rapportsDe(entite)
+  const ensemble = rapports.filter((r) => !r.direction)
+  return [
+    ...(ensemble.length ? [{ cle: VUE_ENSEMBLE, rapports: ensemble }] : []),
+    ...organisationDe(entite).directions.map((d) => ({
+      ...d,
+      rapports: rapports.filter((r) => r.direction === d.cle),
+    })),
+  ]
+}
 
-/** Le rapport est-il relié à Power BI (ses deux identifiants sont renseignés) ? */
+/** Une rubrique d'après sa clé (direction ou vue d'ensemble), ou undefined. */
+export const rubriqueParCle = (entite, cle) => rubriquesDe(entite).find((r) => r.cle === cle)
+
+/** Un tableau de bord d'après son entité, sa rubrique et sa clé, ou undefined. */
+export const rapportDe = (entite, rubrique, cle) =>
+  RAPPORTS.find((r) => r.entite === entite && rubriqueDe(r) === rubrique && r.cle === cle)
+
+/** Le tableau de bord est-il relié à Power BI (ses deux identifiants sont renseignés) ? */
 export const estRelie = (rapport) => Boolean(rapport.espace && rapport.rapport)
 
-/** Titre du rapport dans la langue demandée (français à défaut). */
+/** Titre du tableau de bord dans la langue demandée (français à défaut). */
 export const titreRapport = (rapport, langue) => rapport.titre[langue] ?? rapport.titre.fr

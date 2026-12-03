@@ -6,8 +6,13 @@ CTF, TITIMA SA, Maithé Food), aux couleurs de Neptune Holding Co.
 | Page | Adresse | Contenu |
 | --- | --- | --- |
 | Connexion | `/connexion` | Compte professionnel Microsoft (Entra ID) ; accès de démonstration |
-| Accueil | `/` | Bandeau d'accueil, les entités et leurs rapports, organisation du Groupe, favoris et récemment consultés (vides pour l'instant) |
-| Rapport | `/rapport/<cle>` | Un rapport Power BI en pleine page (retour, langue, plein écran) |
+| Accueil | `/` | Bandeau d'accueil, les entités (accès à leur espace), organisation du Groupe, favoris et récemment consultés (vides pour l'instant) |
+| Espace d'une entité | `/entite/<entite>` | 1. Les directions de l'entité |
+| | `/entite/<entite>/<direction>` | 2. Les tableaux de bord de la direction (`ensemble` : vue d'ensemble de l'entité) |
+| | `/entite/<entite>/<direction>/<tableau>` | 3. Le tableau de bord Power BI sur toute la page (plein écran possible) |
+
+Dans l'espace, le bouton « Retour » ramène à l'étape précédente et le fil d'Ariane à
+n'importe quelle étape.
 
 ## Lancer en local
 
@@ -35,7 +40,11 @@ Le portail s'ouvre sur <http://localhost:3100>.
 - **Langue** : bouton FR | EN en haut à droite (connexion et accueil), mémorisé dans le
   navigateur. Textes dans `src/i18n/fr.js` et `src/i18n/en.js` (mêmes clés).
 
-## Rapports Power BI
+## Tableaux de bord Power BI
+
+Une entité a des directions (`src/donnees/organisation.js`), une direction a des tableaux de
+bord (`src/donnees/rapports.js`). Un tableau de bord sans direction concerne toute l'entité :
+il est rangé sous « Vue d'ensemble ».
 
 Intégration « pour votre organisation » (*user owns data*) : chaque rapport est affiché avec
 le jeton Microsoft de la personne connectée, donc avec **ses** droits Power BI (accès à
@@ -48,11 +57,13 @@ n'est à modifier :
 | Information | Où la déposer |
 | --- | --- |
 | Identifiants Entra ID (annuaire, application) | `.env` : `VITE_ENTRA_TENANT_ID`, `VITE_ENTRA_CLIENT_ID` |
-| Identifiants de chaque rapport (espace de travail, rapport) | `src/donnees/rapports.js` : `espace`, `rapport` (et le titre) |
+| Identifiants de chaque tableau de bord (espace de travail, rapport) | `src/donnees/rapports.js` : `espace`, `rapport` (et le titre, la direction) |
 
-Le catalogue contient pour l'instant une entrée « Synthèse » par entité, sans
-identifiants : le portail l'affiche « Bientôt disponible ». Les identifiants se lisent dans
-l'adresse du rapport ouvert dans Power BI : `app.powerbi.com/groups/<espace>/reports/<rapport>`.
+**Maquette :** en attendant les vraies informations, les directions des entités autres que
+Neptune Oil sont fictives (`organisation.js`), et chaque direction a un tableau de bord
+fictif (`fictif(…)` dans `rapports.js`), en plus d'une « Synthèse » par entité. Aucun n'a
+d'identifiants : le portail les affiche « Bientôt disponible ». Les identifiants se lisent dans l'adresse du rapport ouvert dans Power BI :
+`app.powerbi.com/groups/<espace>/reports/<rapport>`.
 
 À demander à la DSI, en plus de l'inscription d'application :
 
@@ -63,8 +74,8 @@ l'adresse du rapport ouvert dans Power BI : `app.powerbi.com/groups/<espace>/rep
 3. Licences : Power BI Pro pour chaque utilisateur, ou rapports hébergés sur une capacité
    Fabric F64 ou supérieure.
 
-Le compte de démonstration n'a pas de jeton Power BI : il voit les rapports listés, avec
-une invitation à se connecter avec Microsoft.
+Le compte de démonstration n'a pas de jeton Power BI : il voit les tableaux de bord listés,
+avec une invitation à se connecter avec Microsoft.
 
 ## Organisation du code
 
@@ -73,16 +84,16 @@ src/
   index.jsx              point d'entrée (police, charte, traductions, application)
   App.jsx                les deux pages et la redirection selon la connexion
   styles.css             charte Neptune Holding Co. : couleurs, police, règles communes
-  pages/                 une page = un .jsx + son .css (Connexion, Accueil, Rapport)
+  pages/                 une page = un .jsx + son .css (Connexion, Accueil, EspaceEntite)
   composants/            éléments réutilisés : Icone, SelecteurLangue, Signature,
                          Organigramme, RapportPowerBI
   donnees/               le contenu métier, sans affichage
     entites.js           les entités du Groupe : nom, logo, couleur (dans l'ordre d'affichage)
-    organisation.js      Direction Générale et directions de chaque entité
-    rapports.js          catalogue des rapports Power BI
+    organisation.js      référentiel des directions, Direction Générale et directions de chaque entité
+    rapports.js          catalogue des tableaux de bord Power BI, par entité et direction
   auth/                  connexion : Microsoft (MSAL, jeton Power BI), démonstration,
                          personne connectée
-  hooks/                 logique React partagée (défilement figé sous un menu ou un panneau)
+  hooks/                 logique React partagée : tiroir (menu de l'accueil) et défilement figé
   i18n/                  traductions : fr.js et en.js, avec exactement les mêmes clés
   assets/                logos et photo
 ```
@@ -101,11 +112,28 @@ Règles suivies :
 | Pour… | Modifier |
 | --- | --- |
 | Ajouter une entité | une ligne dans `src/donnees/entites.js`, son logo dans `src/assets/entites/`, son activité dans `activites` (`src/i18n/fr.js` et `en.js`) |
-| Renseigner les directions d'une entité | une entrée dans `ORGANISATION` (`src/donnees/organisation.js`), le nom de chaque direction dans `organisation.directions` des deux dictionnaires |
-| Relier ou ajouter un rapport Power BI | une ligne dans `RAPPORTS` (`src/donnees/rapports.js`) |
+| Renseigner les directions d'une entité | leurs clés dans `ORGANISATION` (`src/donnees/organisation.js`) ; une direction nouvelle s'ajoute aussi au référentiel `DIRECTIONS` (sigle, couleur) et à `organisation.directions` des deux dictionnaires |
+| Relier ou ajouter un tableau de bord | une ligne dans `RAPPORTS` (`src/donnees/rapports.js`) : entité, direction, titre, identifiants Power BI |
 | Changer un texte | `src/i18n/fr.js` et `src/i18n/en.js` (même clé dans les deux) |
 | Ajouter un pictogramme | ses tracés dans `TRACES` (`src/composants/Icone.jsx`), puis `<Icone nom="…" />` |
 | Changer une couleur de la charte | les variables en tête de `src/styles.css` |
+
+## Mise en ligne de la maquette (Cloudflare)
+
+La maquette est publiée sur Cloudflare (fichiers statiques d'un Worker « portail-cap100 »,
+voir `wrangler.jsonc`), à l'adresse `workers.dev` du compte Cloudflare. Pour publier la
+version du poste :
+
+```powershell
+npm run deploiement
+```
+
+La première fois sur un poste, `npx wrangler@4 login` ouvre la connexion Cloudflare dans le
+navigateur. Le build reprend le `.env` du poste : le compte de démonstration publié est
+celui qui y est renseigné. Le site n'est pas référencé par les moteurs de recherche
+(`public/robots.txt`, `public/_headers`).
+
+La production se fera dans l'environnement Microsoft du Groupe, pas sur Cloudflare.
 
 ## Vérifier avant un commit
 

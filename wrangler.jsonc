@@ -1,0 +1,11 @@
+// Cloudflare : le portail est publié tel quel (fichiers du dossier build/), sans code serveur.
+// Déployer : npm run deploiement
+{
+  "name": "portail-cap100",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./build",
+    // Application monopage : toute adresse inconnue (/rapport/…) sert index.html
+    "not_found_handling": "single-page-application",
+  },
+}

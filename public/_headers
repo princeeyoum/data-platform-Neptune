@@ -1,0 +1,4 @@
+# Cloudflare : en-têtes ajoutés à toutes les pages du portail.
+# Maquette et portail interne : jamais dans les moteurs de recherche (voir aussi robots.txt).
+/*
+  X-Robots-Tag: noindex, nofollow
