@@ -22,3 +22,20 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* Thème sombre : sur le bleu nuit, les lignes du fond clair s'éclaircissent et le signal
+   devient un trait de lumière */
+[data-theme='sombre'] .flux-sur-clair {
+  stop:nth-child(-n + 2) {
+    stop-color: #6fb4f0;
+  }
+
+  stop:nth-child(3) {
+    stop-color: #4fe3c6;
+  }
+
+  .flux-signal {
+    stroke: #9fd3ff;
+    opacity: 0.75;
+  }
+}

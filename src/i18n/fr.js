@@ -13,6 +13,10 @@ export default {
   langue: {
     choisir: 'Choisir la langue',
   },
+  theme: {
+    versSombre: 'Passer en mode sombre',
+    versClair: 'Passer en mode clair',
+  },
   // Activité de chaque entité (src/donnees/entites.js)
   activites: {
     no: 'Distribution pétrolière',

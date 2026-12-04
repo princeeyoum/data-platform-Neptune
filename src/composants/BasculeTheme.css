@@ -1,0 +1,92 @@
+/* ---------------------------------------------------------------------------
+   Bascule clair / sombre : bouton rond de la hauteur du sélecteur de langue.
+   --------------------------------------------------------------------------- */
+.theme {
+  /* Même hauteur que le sélecteur de langue voisin */
+  --theme-taille: calc(2rem + 2px);
+
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: var(--theme-taille);
+  height: var(--theme-taille);
+  padding: 0;
+  color: var(--titre);
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+
+  &:hover {
+    color: var(--lien);
+    border-color: var(--lien);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lien) 14%, transparent);
+  }
+
+  /* Écrans tactiles : assez grand pour le doigt */
+  @media (max-width: 767.98px), (pointer: coarse) {
+    --theme-taille: calc(2.5rem + 2px);
+  }
+
+  /* Les deux pictogrammes, superposés : l'un s'efface en tournant, l'autre arrive */
+  .icone {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.3s ease,
+      transform 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .theme-soleil {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+
+  &[data-theme-actif='sombre'] {
+    .theme-lune {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.6);
+    }
+
+    .theme-soleil {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Soleil en sombre : un jaune doux, seule note chaude de l'interface */
+[data-theme='sombre'] .theme {
+  color: #f4d27a;
+
+  &:hover {
+    color: #ffe39d;
+    border-color: #f4d27a;
+    box-shadow: 0 0 0 3px rgba(244, 210, 122, 0.14);
+  }
+}
+
+/* Variante posée sur le fond de la page de connexion : verre dépoli, comme le sélecteur */
+.theme-en-verre {
+  --theme-taille: calc(2rem + 0.6rem + 4px);
+
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 24px -12px rgba(28, 63, 122, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+
+  @media (max-width: 767.98px), (pointer: coarse) {
+    --theme-taille: calc(2.5rem + 0.6rem + 4px);
+  }
+}
+
+[data-theme='sombre'] .theme-en-verre {
+  background: rgba(13, 26, 52, 0.55);
+  border-color: rgba(160, 200, 255, 0.18);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}

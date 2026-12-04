@@ -28,7 +28,62 @@
   --degrade: linear-gradient(135deg, #1c3f7a 0%, #22529a 45%, #2f6db5 100%);
   --ombre: 0 12px 32px -18px rgba(28, 63, 122, 0.35);
   --police: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Rôles des couleurs, déclinés par le thème sombre plus bas */
+  --titre: var(--marine); /* titres et textes de marque */
+  --lien: var(--marine-logo); /* liens, icônes d'accent */
+  --plaque: #fff; /* fond des logos : ils restent sur blanc, quel que soit le thème */
+  --voile: rgba(255, 255, 255, 0.6); /* encarts translucides posés sur le fond */
+  --eclaircir: 0%; /* les couleurs des entités, éclaircies pour se lire sur fond sombre */
   color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Thème sombre : bleu nuit profond, mêmes bleus de marque éclaircis pour le texte.
+   Choisi par le bouton clair / sombre (src/theme.js), ou par le système à défaut ;
+   appliqué avant le premier affichage par index.html (aucun éclair blanc).
+   --------------------------------------------------------------------------- */
+[data-theme='sombre'] {
+  --bord-carte: rgba(150, 185, 235, 0.13);
+  --ombre-carte: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 36px -22px rgba(0, 0, 0, 0.75);
+  --verre: rgba(13, 23, 41, 0.76);
+  --encre: #e6edf7;
+  --gris: #a6b3c7;
+  --gris-clair: #8492a9;
+  --trait: #2a3a56;
+  --fond: #0a1322;
+  --surface: #111c31;
+  --vert: #4cc38a;
+  --rouge: #f07f7f;
+  --ombre: 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+  --titre: #b8d5f5;
+  --lien: #8ec3f3;
+  --plaque: #f2f5fa;
+  --voile: rgba(17, 28, 49, 0.6);
+  --eclaircir: 42%;
+  color-scheme: dark;
+}
+
+/* Couleur d'une entité (--c) ou d'une direction (--d) employée pour du texte */
+[style*='--c:'] {
+  --c-texte: color-mix(in srgb, var(--c), #fff var(--eclaircir));
+}
+
+[style*='--d:'],
+.esp-entete-rubrique {
+  --d-texte: color-mix(in srgb, var(--d), #fff var(--eclaircir));
+}
+
+/* Bascule clair / sombre : un fondu bref, le temps du changement (src/theme.js) */
+.theme-en-transition,
+.theme-en-transition *,
+.theme-en-transition *::before,
+.theme-en-transition *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
 }
 
 *,
@@ -117,6 +172,29 @@ button {
     background-size: 56px 56px;
     -webkit-mask-image: radial-gradient(90% 70% at 50% 0%, #000, transparent 75%);
     mask-image: radial-gradient(90% 70% at 50% 0%, #000, transparent 75%);
+  }
+}
+
+/* Le même fond, de nuit : halos bleus et turquoise sur un bleu nuit, quadrillage clair */
+[data-theme='sombre'] .fond-portail {
+  &::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.8 0 0 0 0 0.88 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(42% 55% at 0% 0%, rgba(47, 127, 196, 0.28), transparent 72%),
+      radial-gradient(
+        40% 50% at 100% 0%,
+        var(--fond-teinte, rgba(34, 195, 166, 0.13)),
+        transparent 72%
+      ),
+      radial-gradient(38% 50% at 100% 100%, rgba(53, 137, 203, 0.16), transparent 72%),
+      radial-gradient(42% 45% at 25% 100%, rgba(110, 96, 210, 0.14), transparent 72%),
+      linear-gradient(160deg, #0b1628 0%, #08111f 100%);
+  }
+
+  &::after {
+    background-image:
+      linear-gradient(rgba(159, 205, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(159, 205, 255, 0.045) 1px, transparent 1px);
   }
 }
 

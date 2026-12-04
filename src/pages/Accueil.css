@@ -3,6 +3,7 @@
 .acc {
   --entete: 5rem;
   --menu: 17.5rem;
+  --contenu-max: 96rem;
   min-height: 100vh;
 }
 
@@ -31,7 +32,7 @@
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  color: var(--marine);
+  color: var(--titre);
   background: none;
   border: 1px solid var(--trait);
   border-radius: 8px;
@@ -41,7 +42,7 @@
 
   &:hover {
     background: var(--fond);
-    border-color: var(--marine-logo);
+    border-color: var(--lien);
   }
 }
 
@@ -63,7 +64,7 @@
   b {
     font-size: 1.15rem;
     font-weight: 650;
-    color: var(--marine);
+    color: var(--titre);
   }
 
   span {
@@ -115,7 +116,7 @@
 
   b {
     font-weight: 650;
-    color: var(--marine);
+    color: var(--titre);
   }
 
   span {
@@ -214,7 +215,7 @@ button.acc-menu-lien {
   width: 3.1rem;
   height: 1.75rem;
   padding: 0.15rem 0.3rem;
-  background: #fff;
+  background: var(--plaque);
   border-radius: 6px;
 
   /* Le logo remplit sa vignette sans en déborder, quelles que soient ses proportions */
@@ -252,9 +253,11 @@ button.acc-menu-lien {
 }
 
 /* ---------- Contenu ---------- */
+/* Centré dans l'espace à droite du menu (sur les très grands écrans, la marge en trop se
+   partage de part et d'autre) ; centré sur la page quand le menu est masqué */
 .acc-contenu {
-  max-width: 96rem;
-  margin-left: var(--menu);
+  max-width: var(--contenu-max);
+  margin-left: calc(var(--menu) + max(0px, (100% - var(--menu) - var(--contenu-max)) / 2));
   padding: 1.75rem clamp(1rem, 2.5vw, 2.25rem) 1.5rem;
   scroll-margin-top: var(--entete);
 }
@@ -427,7 +430,7 @@ button.acc-menu-lien {
   padding: 0.4rem 0.95rem 0.4rem 0.8rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--marine);
+  color: var(--titre);
   background: var(--surface);
   border: 1px solid var(--bord-carte);
   border-radius: 10px;
@@ -442,7 +445,7 @@ button.acc-menu-lien {
   }
 
   &:hover {
-    border-color: var(--marine-logo);
+    border-color: var(--lien);
     box-shadow: var(--ombre);
     transform: translateY(-1px);
   }
@@ -470,9 +473,9 @@ button.acc-menu-lien {
   place-items: center;
   width: 2.3rem;
   height: 2.3rem;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 9%, white);
-  border: 1px solid color-mix(in srgb, var(--c) 25%, white);
+  color: var(--c-texte);
+  background: color-mix(in srgb, var(--c) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c) 25%, var(--surface));
   border-radius: 10px;
   transition:
     background 0.15s,
@@ -496,7 +499,7 @@ button.acc-menu-lien {
   border-top: 1px solid var(--trait);
 
   .icone {
-    color: var(--c);
+    color: var(--c-texte);
   }
 }
 
@@ -509,20 +512,20 @@ button.acc-menu-lien {
   padding: 0.7rem 0.8rem;
   color: var(--encre);
   text-decoration: none;
-  background: color-mix(in srgb, var(--c) 6%, white);
-  border: 1px solid color-mix(in srgb, var(--c) 18%, white);
+  background: color-mix(in srgb, var(--c) 6%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c) 18%, var(--surface));
   border-radius: 11px;
   transition:
     background 0.15s,
     border-color 0.15s;
 
   .icone {
-    color: var(--c);
+    color: var(--c-texte);
   }
 
   &:hover {
-    background: color-mix(in srgb, var(--c) 11%, white);
-    border-color: color-mix(in srgb, var(--c) 35%, white);
+    background: color-mix(in srgb, var(--c) 11%, var(--surface));
+    border-color: color-mix(in srgb, var(--c) 35%, var(--surface));
 
     .acc-espace-fleche {
       transform: translateX(3px);
@@ -606,7 +609,7 @@ button.acc-menu-lien {
 
   .icone {
     margin-top: 0.1rem;
-    color: var(--marine-logo);
+    color: var(--lien);
   }
 }
 
@@ -625,12 +628,12 @@ button.acc-menu-lien {
 
     strong {
       font-weight: 600;
-      color: var(--marine);
+      color: var(--titre);
     }
   }
 }
 
-/* ---------- Grand écran : menu masquable, le contenu prend alors toute la largeur ---------- */
+/* ---------- Grand écran : menu masquable, le contenu reste alors centré sur la page ---------- */
 @media (min-width: 1001px) {
   .acc-menu {
     transition: transform 0.22s ease;
@@ -651,7 +654,7 @@ button.acc-menu-lien {
     }
 
     .acc-contenu {
-      margin-left: 0;
+      margin-left: max(0px, (100% - var(--contenu-max)) / 2);
     }
   }
 }
@@ -752,10 +755,15 @@ button.acc-menu-lien {
   }
 }
 
-/* Téléphone : en-tête resserré (menu, logo, FR | EN, déconnexion) */
+/* Téléphone : en-tête resserré (menu, logo, FR | EN, clair / sombre, déconnexion) */
 @media (max-width: 480px) {
+  .acc-entete {
+    gap: 0.4rem;
+    padding-inline: 0.75rem;
+  }
+
   .acc-logo {
-    width: 6.5rem;
+    width: 5.25rem;
   }
 
   .acc-langue .langue-icone,
@@ -810,5 +818,80 @@ button.acc-menu-lien {
     .signature {
       text-align: center;
     }
+  }
+}
+
+/* Très petits téléphones (320 à 360 px) : boutons de l'en-tête un peu plus compacts */
+@media (max-width: 360px) {
+  .acc-logo {
+    width: 4.75rem;
+  }
+
+  .acc-bouton-menu,
+  .acc-entete .theme {
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+
+  .acc-langue .langue-option {
+    min-width: 2.1rem;
+    padding-inline: 0.4rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Thème sombre : en-tête en verre nuit, menu d'un bleu plus profond, cartes sur la surface
+   sombre ; les logos des entités restent sur leur plaque claire.
+   --------------------------------------------------------------------------- */
+[data-theme='sombre'] {
+  .acc-entete {
+    box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Logo du Holding : en blanc */
+  .acc-logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.94;
+  }
+
+  .acc-menu {
+    background:
+      radial-gradient(120% 40% at 100% 0%, rgba(53, 137, 203, 0.22), transparent 70%),
+      radial-gradient(130% 45% at 0% 100%, rgba(34, 195, 166, 0.1), transparent 70%),
+      linear-gradient(180deg, #0f2246 0%, #0a1830 100%);
+    border-right: 1px solid rgba(160, 200, 255, 0.08);
+  }
+
+  .acc-bandeau {
+    box-shadow:
+      0 24px 48px -30px rgba(0, 0, 0, 0.9),
+      inset 0 0 0 1px rgba(160, 200, 255, 0.1);
+  }
+
+  .acc-entite-logo img {
+    padding: 0.3rem 0.55rem;
+    background: var(--plaque);
+    border-radius: 8px;
+  }
+
+  .acc-bouton-organisation {
+    box-shadow: none;
+
+    .icone {
+      color: var(--lien);
+    }
+  }
+
+  .acc-vide {
+    background: linear-gradient(180deg, rgba(90, 168, 236, 0.07), rgba(90, 168, 236, 0.02));
+    border-color: rgba(90, 168, 236, 0.25);
+
+    .icone {
+      color: var(--lien);
+    }
+  }
+
+  .acc-menu-ouvert .acc-voile {
+    background: rgba(2, 6, 14, 0.6);
   }
 }

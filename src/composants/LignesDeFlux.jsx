@@ -8,6 +8,8 @@
  *   <LignesDeFlux className="cnx-flux" signal />   fond clair, avec un signal lumineux qui
  *                                                   parcourt lentement la ligne centrale
  *   <LignesDeFlux className="…" surFonce />          en blanc, sur un fond marine
+ *
+ * En thème sombre, les lignes du fond clair s'éclaircissent (LignesDeFlux.css).
  */
 import { useId } from 'react'
 
@@ -30,7 +32,7 @@ const LignesDeFlux = ({ className = '', surFonce = false, signal = false }) => {
 
   return (
     <svg
-      className={`flux ${className}`}
+      className={`flux ${surFonce ? 'flux-sur-fonce' : 'flux-sur-clair'} ${className}`}
       viewBox="0 0 1920 1080"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"

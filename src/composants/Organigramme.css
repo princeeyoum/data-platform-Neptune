@@ -53,7 +53,7 @@
   h2 {
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--marine);
+    color: var(--titre);
   }
 
   p {
@@ -81,9 +81,9 @@
     background 0.15s;
 
   &:hover {
-    color: var(--marine);
+    color: var(--titre);
     background: var(--fond);
-    border-color: var(--marine-logo);
+    border-color: var(--lien);
   }
 }
 
@@ -253,7 +253,7 @@
       0 14px 30px -16px color-mix(in srgb, var(--c) 70%, rgba(19, 33, 63, 0.6));
 
     .org-entite-nom {
-      color: var(--c);
+      color: var(--c-texte);
     }
   }
 }
@@ -347,7 +347,7 @@
   width: 4.75rem;
   height: 2.9rem;
   padding: 0.3rem 0.45rem;
-  background: #fff;
+  background: var(--plaque);
   border: 1px solid var(--trait);
   border-radius: 10px;
 
@@ -363,9 +363,9 @@
   padding: 0.3rem 0.75rem;
   font-size: 0.8rem;
   font-weight: 650;
-  color: var(--c);
+  color: var(--c-texte);
   white-space: nowrap;
-  background: color-mix(in srgb, var(--c) 10%, white);
+  background: color-mix(in srgb, var(--c) 10%, var(--surface));
   border-radius: 999px;
 }
 
@@ -477,7 +477,11 @@
   padding: 0.7rem 0.9rem;
   color: var(--encre);
   text-decoration: none;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--d) 7%, white), #fff 65%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--d) 7%, var(--surface)),
+    var(--surface) 65%
+  );
   border: 1px solid var(--trait);
   border-left: 4px solid var(--d);
   border-radius: 12px;
@@ -492,7 +496,7 @@
     box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
 
     .org-direction-fleche {
-      color: var(--d);
+      color: var(--d-texte);
       transform: translateX(3px);
     }
   }
@@ -509,9 +513,9 @@
   font-size: 0.74rem;
   font-weight: 750;
   letter-spacing: 0.06em;
-  color: var(--d);
+  color: var(--d-texte);
   text-align: center;
-  background: color-mix(in srgb, var(--d) 12%, white);
+  background: color-mix(in srgb, var(--d) 12%, var(--surface));
   border-radius: 7px;
 }
 
@@ -572,8 +576,8 @@
   width: 3.2rem;
   height: 3.2rem;
   margin-bottom: 0.3rem;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, white);
+  color: var(--c-texte);
+  background: color-mix(in srgb, var(--c) 12%, var(--surface));
   border-radius: 50%;
 }
 
@@ -672,5 +676,43 @@
 
   to {
     transform: scaleX(1);
+  }
+}
+
+/* ---------- Thème sombre : points et traits clairs sur le bleu nuit, logos sur plaque ---------- */
+[data-theme='sombre'] {
+  .org {
+    --org-trait: #3a4e72;
+
+    background-image: radial-gradient(rgba(159, 205, 255, 0.1) 1.1px, transparent 1.2px);
+  }
+
+  .org-barre {
+    background: var(--verre);
+    border-bottom-color: #2f6db5;
+    box-shadow: 0 4px 18px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  .org-pdg {
+    box-shadow:
+      0 18px 38px -18px rgba(0, 0, 0, 0.9),
+      inset 0 0 0 1px rgba(160, 200, 255, 0.12);
+  }
+
+  .org-entite-logo {
+    display: flex;
+    justify-content: center;
+
+    img {
+      width: auto;
+      max-width: 100%;
+      padding: 0.25rem 0.55rem;
+      background: var(--plaque);
+      border-radius: 8px;
+    }
+  }
+
+  .org-detail-logo {
+    border-color: transparent;
   }
 }

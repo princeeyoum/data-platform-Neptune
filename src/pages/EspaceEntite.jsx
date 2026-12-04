@@ -18,6 +18,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import Icone from 'src/composants/Icone'
+import BasculeTheme from 'src/composants/BasculeTheme'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
 import RapportPowerBI, { MessageRapport } from 'src/composants/RapportPowerBI'
 import { ENTITES } from 'src/donnees/entites'
@@ -224,6 +225,7 @@ const EspaceEntite = () => {
         </div>
 
         <SelecteurLangue className="esp-langue" />
+        <BasculeTheme />
 
         {affichable && (
           <button

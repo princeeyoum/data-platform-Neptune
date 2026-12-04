@@ -45,7 +45,7 @@
 
 /* Panneau affiché à la place d'un rapport */
 .pbi-message {
-  --ton: var(--marine-logo);
+  --ton: var(--lien);
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -83,8 +83,8 @@
   height: 4rem;
   margin-bottom: 0.4rem;
   color: var(--ton);
-  background: color-mix(in srgb, var(--ton) 9%, white);
-  border: 1px solid color-mix(in srgb, var(--ton) 22%, white);
+  background: color-mix(in srgb, var(--ton) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ton) 22%, var(--surface));
   border-radius: 18px;
 }
 

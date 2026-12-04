@@ -168,7 +168,7 @@
   padding: 0.45rem 0.95rem 0.45rem 0.75rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--marine);
+  color: var(--titre);
   letter-spacing: 0.02em;
   background: rgba(255, 255, 255, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -261,7 +261,7 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: var(--marine);
+  color: var(--titre);
   background: linear-gradient(90deg, var(--marine) 0%, var(--marine-logo) 45%, var(--ciel) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -461,7 +461,7 @@
   padding: 0.5rem 0.85rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--marine);
+  color: var(--titre);
   list-style: none;
   cursor: pointer;
   border-radius: 12px;
@@ -520,7 +520,7 @@
     font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--marine);
+    color: var(--titre);
     background: #fff;
     border: 1px solid rgba(53, 137, 203, 0.25);
     border-radius: 6px;
@@ -591,7 +591,7 @@
   border-left: 1px solid var(--trait);
 
   &:hover {
-    color: var(--marine);
+    color: var(--titre);
   }
 }
 
@@ -816,5 +816,147 @@
   .cnx-bouton-microsoft-logo {
     width: 1.9rem;
     height: 1.9rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Thème sombre : le même fond, de nuit. Bleu nuit profond, halos bleus et turquoise,
+   carte en verre sombre ; le texte garde un contraste élevé.
+   --------------------------------------------------------------------------- */
+[data-theme='sombre'] {
+  .cnx-fond {
+    background:
+      radial-gradient(34% 52% at 10% 9%, rgba(58, 141, 255, 0.3), transparent),
+      radial-gradient(33% 49% at 85% 14%, rgba(34, 195, 166, 0.16), transparent),
+      radial-gradient(31% 50% at 92% 85%, rgba(53, 137, 203, 0.26), transparent),
+      radial-gradient(23% 38% at 60% 56%, rgba(47, 127, 196, 0.16), transparent),
+      radial-gradient(29% 41% at 30% 89%, rgba(120, 104, 230, 0.16), transparent),
+      linear-gradient(125deg, #06142f 0%, #0a2150 45%, #0f2d63 75%, #123a7c 100%);
+
+    &::before {
+      background-image:
+        linear-gradient(rgba(159, 205, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(159, 205, 255, 0.08) 1px, transparent 1px);
+    }
+
+    &::after {
+      opacity: 0.1;
+      mix-blend-mode: screen;
+    }
+  }
+
+  .cnx-securite {
+    color: #dce9fb;
+    background: rgba(13, 26, 52, 0.55);
+    border-color: rgba(160, 200, 255, 0.18);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .langue-en-verre {
+    background: rgba(13, 26, 52, 0.55);
+    border-color: rgba(160, 200, 255, 0.18);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+
+    .langue-piste {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(160, 200, 255, 0.16);
+    }
+  }
+
+  .cnx-carte {
+    background: rgba(12, 23, 44, 0.82);
+    border-color: rgba(160, 200, 255, 0.14);
+    box-shadow:
+      0 50px 90px -40px rgba(0, 0, 0, 0.8),
+      0 18px 36px -24px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  /* Logo du Holding : en blanc sur le verre sombre */
+  .cnx-logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.94;
+  }
+
+  .cnx-sigle {
+    background-image: linear-gradient(90deg, #dbeaff 0%, #9fcbf5 50%, #6fe0cb 100%);
+  }
+
+  .cnx-nom {
+    color: #7fb9ee;
+  }
+
+  .cnx-entete,
+  .cnx-pied {
+    border-color: rgba(160, 200, 255, 0.12);
+  }
+
+  .cnx-separateur::before,
+  .cnx-separateur::after {
+    background: rgba(160, 200, 255, 0.14);
+  }
+
+  .cnx-champ-saisie {
+    background: rgba(5, 12, 26, 0.55);
+    border-color: rgba(160, 200, 255, 0.2);
+
+    &:focus-within {
+      color: #8ec3f3;
+      border-color: #5aa8ec;
+      box-shadow: 0 0 0 3px rgba(90, 168, 236, 0.25);
+    }
+
+    input::placeholder {
+      color: #6e7d96;
+    }
+  }
+
+  .cnx-microsoft fieldset:disabled .cnx-champ-saisie {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  /* Bouton principal : la marine s'éclaircit pour se détacher du fond sombre */
+  .cnx-bouton-microsoft {
+    background: linear-gradient(90deg, #22529a 0%, #2f6db5 50%, #3589cb 100%);
+    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.8);
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 18px 32px -14px rgba(47, 127, 196, 0.55);
+    }
+  }
+
+  .cnx-alerte {
+    background: rgba(240, 127, 127, 0.1);
+  }
+
+  .cnx-demo-volet {
+    background: rgba(90, 168, 236, 0.08);
+    border-color: rgba(90, 168, 236, 0.2);
+
+    &:not([open]):hover {
+      background: rgba(90, 168, 236, 0.13);
+    }
+  }
+
+  .cnx-demo-titre .icone {
+    color: #7fb9ee;
+  }
+
+  .cnx-demo-parametres dd {
+    background: rgba(5, 12, 26, 0.55);
+    border-color: rgba(90, 168, 236, 0.28);
+  }
+
+  .cnx-bouton-demo {
+    background: #2f6db5;
+
+    &:hover {
+      background: #3589cb;
+    }
+  }
+
+  .cnx-entites li {
+    background: var(--plaque);
+    border-color: transparent;
   }
 }

@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next'
 import logoHolding from 'src/assets/neptune-holding.webp'
 import Icone from 'src/composants/Icone'
 import LignesDeFlux from 'src/composants/LignesDeFlux'
+import BasculeTheme from 'src/composants/BasculeTheme'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
 import Signature from 'src/composants/Signature'
 import Organigramme from 'src/composants/Organigramme'
@@ -170,6 +171,7 @@ const Accueil = () => {
         </div>
 
         <SelecteurLangue className="acc-langue" />
+        <BasculeTheme />
 
         <div className="acc-personne">
           <span className="acc-avatar" aria-hidden="true" title={nom}>

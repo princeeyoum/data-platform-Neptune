@@ -89,9 +89,10 @@ src/
   index.jsx              point d'entrée (police, charte, traductions, application)
   App.jsx                les deux pages et la redirection selon la connexion
   styles.css             charte Neptune Holding Co. : couleurs, police, règles communes,
-                         fond des pages (.fond-portail)
+                         fond des pages (.fond-portail), couleurs du thème sombre
+  theme.js               thème clair / sombre : choix mémorisé, sinon celui du système
   pages/                 une page = un .jsx + son .css (Connexion, Accueil, EspaceEntite)
-  composants/            éléments réutilisés : Icone, SelecteurLangue, Signature,
+  composants/            éléments réutilisés : Icone, SelecteurLangue, BasculeTheme, Signature,
                          Organigramme, RapportPowerBI, MosaiqueGroupe (vitrine de la
                          page de connexion), LignesDeFlux (lignes du fond)
   donnees/               le contenu métier, sans affichage
@@ -111,7 +112,11 @@ Règles suivies :
 - **Les données sont séparées de l'affichage** (`src/donnees/`) : ajouter une entité ou une
   direction ne touche à aucun composant.
 - **Un composant = un fichier `.jsx` + son `.css`** ; les classes CSS portent le préfixe de
-  leur composant (`cnx-`, `acc-`, `org-`, `mos-`, `langue-`).
+  leur composant (`cnx-`, `acc-`, `org-`, `mos-`, `langue-`, `theme-`).
+- **Thème clair / sombre** : les couleurs passent par les variables de `src/styles.css`,
+  redéfinies pour `[data-theme='sombre']`. Une couleur écrite en dur dans une page a sa
+  variante sombre (bloc « Thème sombre » en fin de feuille). Texte aux couleurs d'une entité
+  ou d'une direction : `var(--c-texte)` / `var(--d-texte)`, éclaircis en sombre.
 - Imports depuis la racine : `src/…` (alias défini dans `vite.config.mjs`).
 
 ## Modifications courantes
@@ -123,7 +128,7 @@ Règles suivies :
 | Relier ou ajouter un tableau de bord   | une ligne dans `RAPPORTS` (`src/donnees/rapports.js`) : entité, direction, titre, identifiants Power BI                                                                                                   |
 | Changer un texte                       | `src/i18n/fr.js` et `src/i18n/en.js` (même clé dans les deux)                                                                                                                                             |
 | Ajouter un pictogramme                 | ses tracés dans `TRACES` (`src/composants/Icone.jsx`), puis `<Icone nom="…" />`                                                                                                                           |
-| Changer une couleur de la charte       | les variables en tête de `src/styles.css`                                                                                                                                                                 |
+| Changer une couleur de la charte       | les variables en tête de `src/styles.css`, et leur valeur sombre juste en dessous                                                                                                                         |
 | Changer le favicon                     | `public/favicon.svg`, puis le même dessin dans `scripts/favicons.ps1`, à lancer pour régénérer les PNG et l'ICO                                                                                           |
 
 ## Mise en ligne de la maquette (Cloudflare)

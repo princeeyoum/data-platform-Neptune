@@ -18,6 +18,7 @@ import logoHolding from 'src/assets/neptune-holding.webp'
 import Icone from 'src/composants/Icone'
 import LignesDeFlux from 'src/composants/LignesDeFlux'
 import MosaiqueGroupe from 'src/composants/MosaiqueGroupe'
+import BasculeTheme from 'src/composants/BasculeTheme'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
 import { ENTITES } from 'src/donnees/entites'
 import { useAuth } from 'src/auth/AuthContext'
@@ -219,6 +220,7 @@ const Connexion = () => {
           {t('connexion.securisee')}
         </div>
         <SelecteurLangue enVerre />
+        <BasculeTheme enVerre />
       </div>
 
       <main className="cnx-zone">

@@ -13,6 +13,10 @@ export default {
   langue: {
     choisir: 'Choose language',
   },
+  theme: {
+    versSombre: 'Switch to dark mode',
+    versClair: 'Switch to light mode',
+  },
   activites: {
     no: 'Petroleum distribution',
     psl: 'Petroleum services & logistics',

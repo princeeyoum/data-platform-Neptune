@@ -229,6 +229,68 @@
   }
 }
 
+/* ---------- Thème sombre : tuiles des logos en verre clair, tuiles de données en verre
+   sombre, ombres plus profondes ---------- */
+[data-theme='sombre'] {
+  .mos::before {
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+  }
+
+  .mos-tuile {
+    background: rgba(242, 246, 252, 0.94);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 calc(40 * var(--u)) calc(60 * var(--u)) calc(-30 * var(--u)) rgba(0, 0, 0, 0.6),
+      0 calc(10 * var(--u)) calc(20 * var(--u)) calc(-12 * var(--u)) rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 #fff;
+  }
+
+  .mos-holding {
+    background: #fff;
+    box-shadow:
+      0 calc(60 * var(--u)) calc(90 * var(--u)) calc(-36 * var(--u)) rgba(0, 0, 0, 0.7),
+      0 0 0 calc(14 * var(--u)) rgba(255, 255, 255, 0.07),
+      0 0 calc(110 * var(--u)) rgba(58, 141, 255, 0.35);
+  }
+
+  .mos-courbe,
+  .mos-barres,
+  .mos-anneau {
+    background: rgba(18, 36, 70, 0.72);
+    border-color: rgba(160, 200, 255, 0.16);
+    box-shadow:
+      0 calc(40 * var(--u)) calc(60 * var(--u)) calc(-30 * var(--u)) rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .mos-libelle {
+    background: rgba(159, 205, 255, 0.32);
+  }
+
+  .mos-libelle-court {
+    background: rgba(159, 205, 255, 0.18);
+  }
+
+  /* Graphiques : les bleus foncés s'éclaircissent pour se lire sur le verre sombre */
+  #mos-barre-0 stop:first-child {
+    stop-color: #4f9be0;
+  }
+
+  #mos-barre-1 {
+    stop:first-child {
+      stop-color: #8ec3f3;
+    }
+
+    stop:last-child {
+      stop-color: #3d7fd0;
+    }
+  }
+
+  .mos-anneau circle:first-child {
+    stroke: rgba(159, 205, 255, 0.16);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mos,
   .mos *,

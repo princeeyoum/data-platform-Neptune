@@ -46,7 +46,7 @@
   padding: 0 0.85rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--marine);
+  color: var(--titre);
   text-decoration: none;
   background: none;
   border: 1px solid var(--trait);
@@ -56,7 +56,7 @@
     box-shadow 0.15s;
 
   &:hover {
-    border-color: var(--marine-logo);
+    border-color: var(--lien);
     box-shadow: var(--ombre);
   }
 }
@@ -89,8 +89,8 @@
   width: 2.6rem;
   height: 2.6rem;
   padding: 0.3rem;
-  background: color-mix(in srgb, var(--c) 7%, white);
-  border: 1px solid color-mix(in srgb, var(--c) 20%, white);
+  background: color-mix(in srgb, var(--c) 7%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c) 20%, var(--surface));
   border-radius: 10px;
 
   img {
@@ -116,7 +116,7 @@
   h1 {
     font-size: 1.1rem;
     font-weight: 650;
-    color: var(--marine);
+    color: var(--titre);
   }
 
   span {
@@ -148,7 +148,7 @@
   }
 
   a {
-    color: var(--marine-logo);
+    color: var(--lien);
     text-decoration: none;
 
     &:hover {
@@ -261,7 +261,11 @@
   padding: 0.8rem 1rem;
   color: var(--encre);
   text-decoration: none;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--d) 7%, white), #fff 65%);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--d) 7%, var(--surface)),
+    var(--surface) 65%
+  );
   border: 1px solid var(--bord-carte);
   border-left: 4px solid var(--d);
   border-radius: 12px;
@@ -277,7 +281,7 @@
     transform: translateY(-2px);
 
     .esp-tuile-fleche {
-      color: var(--d);
+      color: var(--d-texte);
       transform: translateX(3px);
     }
   }
@@ -293,8 +297,8 @@
   font-size: 0.74rem;
   font-weight: 750;
   letter-spacing: 0.06em;
-  color: var(--d);
-  background: color-mix(in srgb, var(--d) 12%, white);
+  color: var(--d-texte);
+  background: color-mix(in srgb, var(--d) 12%, var(--surface));
   border-radius: 8px;
 }
 
@@ -370,15 +374,15 @@
   padding: 1.1rem 1.25rem 0;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--d) 11%, white),
-    color-mix(in srgb, var(--d) 3%, white)
+    color-mix(in srgb, var(--d) 11%, var(--surface)),
+    color-mix(in srgb, var(--d) 3%, var(--surface))
   );
   border-bottom: 1px solid color-mix(in srgb, var(--d) 15%, var(--trait));
 
   i {
     flex: 1;
     height: 50%;
-    background: color-mix(in srgb, var(--d) 45%, white);
+    background: color-mix(in srgb, var(--d) 45%, var(--surface));
     border-radius: 4px 4px 0 0;
     transform-origin: bottom;
     transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -439,9 +443,9 @@
 
 /* Tableau de bord relié à Power BI */
 .esp-statut-pret {
-  color: var(--d);
-  background: color-mix(in srgb, var(--d) 9%, white);
-  border-color: color-mix(in srgb, var(--d) 25%, white);
+  color: var(--d-texte);
+  background: color-mix(in srgb, var(--d) 9%, var(--surface));
+  border-color: color-mix(in srgb, var(--d) 25%, var(--surface));
 }
 
 /* Entité sans directions renseignées, ou direction sans tableau de bord */
@@ -453,13 +457,13 @@
   padding: 1rem 1.2rem;
   font-size: 0.9rem;
   color: var(--gris);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--voile);
   border: 1px dashed color-mix(in srgb, var(--c) 30%, transparent);
   border-radius: 12px;
   animation: esp-montee 0.4s 0.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
   .icone {
-    color: var(--c);
+    color: var(--c-texte);
   }
 }
 
@@ -510,6 +514,30 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------- Thème sombre ---------- */
+[data-theme='sombre'] {
+  /* Le halo de l'entité, plus discret sur le bleu nuit */
+  .esp {
+    --fond-teinte: color-mix(in srgb, var(--c) 17%, transparent);
+  }
+
+  .esp-barre {
+    box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Le logo de l'entité reste sur sa plaque claire */
+  .esp-logo {
+    background: var(--plaque);
+    border-color: transparent;
+  }
+
+  /* Filigrane : la silhouette du logo, en clair */
+  .esp-filigrane {
+    filter: brightness(0) invert(1);
+    opacity: 0.06;
   }
 }
 

@@ -93,7 +93,7 @@
   backdrop-filter: blur(14px) saturate(140%);
 
   .langue-icone {
-    color: var(--marine-logo);
+    color: var(--lien);
   }
 
   .langue-piste {

@@ -9,6 +9,17 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Portail CAP100 | Neptune Holding Co.</title>
     <meta name="theme-color" content="#1c3f7a">
+    <!-- Thème clair / sombre, posé avant le premier affichage : le choix mémorisé, sinon
+         celui du système (même règle que src/theme.js) -->
+    <script>
+      try {
+        var t = localStorage.getItem('cap100-theme')
+        if (t !== 'clair' && t !== 'sombre') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair'
+        document.documentElement.dataset.theme = t
+      } catch (e) {
+        document.documentElement.dataset.theme = 'clair'
+      }
+    </script>
     <link rel="manifest" href="/manifest.json">
     <!-- Favicon : favicon.svg (source) ; PNG et ICO générés par scripts/favicons.ps1 -->
     <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -30,6 +41,8 @@
         background: linear-gradient(135deg, #1c3f7a 0%, #2f6db5 100%);
         transition: opacity .4s ease;
       }
+      [data-theme='sombre'] #cap-splash { background: linear-gradient(135deg, #0a1322 0%, #123a7c 100%); }
+      [data-theme='sombre'] body { background: #0a1322; }
       #cap-splash.sortie { opacity: 0; }
       .cap-splash-anneau {
         width: 3rem;
