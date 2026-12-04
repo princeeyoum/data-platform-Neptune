@@ -37,6 +37,7 @@ import {
 } from 'src/donnees/rapports'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
+import { INTEGRATION_SERVEUR } from 'src/auth/serveur'
 import './EspaceEntite.css'
 
 const chargerLecteur = () => import('src/composants/RapportPowerBI')
@@ -72,10 +73,22 @@ const EspaceEntite = () => {
     titreRef.current?.focus({ preventScroll: true })
   }, [pathname])
 
-  // Lecteur Power BI préchargé si cet espace a des rapports à afficher avec le jeton
-  // Microsoft (les liens d'intégration n'en ont pas besoin)
-  const aDesRapports =
-    utilisateur.mode !== MODE_DEMO && rapportsDe(cleEntite).some((r) => estRelie(r) && !parLien(r))
+  // Affichage d'un rapport relié : par le serveur (prototype : session de démonstration et
+  // compte technique), par lien d'intégration, ou avec le jeton Microsoft de la personne.
+  // null : non affichable (compte de démonstration sans serveur ni lien).
+  const enDemo = utilisateur.mode === MODE_DEMO
+  const modeAffichage = (r) => {
+    if (!estRelie(r)) return null
+    if (INTEGRATION_SERVEUR && enDemo && r.espace && r.rapport) return 'serveur'
+    if (parLien(r)) return 'lien'
+    return enDemo ? null : 'microsoft'
+  }
+
+  // Lecteur Power BI préchargé si cet espace a des rapports à afficher avec lui (les liens
+  // d'intégration n'en ont pas besoin)
+  const aDesRapports = rapportsDe(cleEntite).some((r) =>
+    ['serveur', 'microsoft'].includes(modeAffichage(r)),
+  )
   useEffect(() => {
     if (aDesRapports) auRepos(chargerLecteur)
   }, [aDesRapports])
@@ -108,8 +121,8 @@ const EspaceEntite = () => {
   const nombreTableaux = (r) =>
     r.rapports.length ? t('espace.nbTableaux', { count: r.rapports.length }) : t('espace.aVenir')
   // Un lien d'intégration s'affiche pour tous ; le jeton Microsoft exige la connexion Microsoft
-  const affichable =
-    Boolean(rapport) && estRelie(rapport) && (parLien(rapport) || utilisateur.mode !== MODE_DEMO)
+  const mode = rapport ? modeAffichage(rapport) : null
+  const affichable = Boolean(mode)
 
   // ---------- Étape 1 : les directions ----------
   const etapeDirections = () => {
@@ -226,7 +239,7 @@ const EspaceEntite = () => {
           texte={t('rapport.demoTexte')}
         />
       )
-    } else if (parLien(rapport)) {
+    } else if (mode === 'lien') {
       contenu = (
         <RapportLien
           key={rapport.lien}
@@ -248,6 +261,7 @@ const EspaceEntite = () => {
             key={`${i18n.language}-${essai}`}
             espace={rapport.espace}
             rapport={rapport.rapport}
+            parServeur={mode === 'serveur'}
             onReessayer={() => setEssai((n) => n + 1)}
           />
         </Suspense>

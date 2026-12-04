@@ -3,11 +3,15 @@
  *
  *   VITE_DEMO_IDENTIFIANT / VITE_DEMO_MOT_DE_PASSE (fichier .env)
  *
- * Laissés vides, ils retirent l'accès de démonstration de la page de connexion.
- * Ce n'est PAS une protection : la page de connexion les affiche en clair pour que l'on
- * puisse entrer. Le compte ne donne accès à aucune donnée ; il doit être retiré avant
- * toute mise en ligne.
+ * Renseignés, la page de connexion les affiche en clair pour que l'on puisse entrer : ce
+ * n'est PAS une protection (à réserver à une maquette sans données).
+ *
+ * Avec l'intégration par le serveur (VITE_POWERBI_SERVEUR=1, src/auth/serveur.js), c'est
+ * le Worker qui vérifie l'identifiant et le mot de passe (ses secrets DEMO_…) : les laisser
+ * vides ici, pour qu'ils n'apparaissent ni sur la page ni dans le code envoyé au navigateur.
  */
+import { INTEGRATION_SERVEUR, fermerSessionServeur, ouvrirSessionServeur } from './serveur'
+
 const env = import.meta.env
 const IDENTIFIANT = env.VITE_DEMO_IDENTIFIANT ?? ''
 const MOT_DE_PASSE = env.VITE_DEMO_MOT_DE_PASSE ?? ''
@@ -16,8 +20,11 @@ const MOT_DE_PASSE = env.VITE_DEMO_MOT_DE_PASSE ?? ''
 export const PARAMETRES_DEMO = { identifiant: IDENTIFIANT, motDePasse: MOT_DE_PASSE }
 const CLE_SESSION = 'cap100-session-demo'
 
+/** Paramètres affichés sur la page de connexion (maquette sans serveur) ? */
+export const PARAMETRES_AFFICHES = Boolean(IDENTIFIANT && MOT_DE_PASSE)
+
 /** Accès de démonstration proposé sur la page de connexion ? */
-export const DEMO_ACTIVE = Boolean(IDENTIFIANT && MOT_DE_PASSE)
+export const DEMO_ACTIVE = PARAMETRES_AFFICHES || INTEGRATION_SERVEUR
 
 /** Valeur de `utilisateur.mode` pour le compte de démonstration. */
 export const MODE_DEMO = 'demo'
@@ -36,13 +43,16 @@ export const sessionDemo = () => {
 }
 
 /**
- * Vérifie l'identifiant et le mot de passe de démonstration.
- * @returns {object|null} l'utilisateur de démonstration, ou null si refusé
+ * Vérifie l'identifiant et le mot de passe de démonstration (par le serveur avec
+ * l'intégration par le serveur, sinon dans le navigateur).
+ * @returns {Promise<object|null>} l'utilisateur de démonstration, ou null si refusé
  */
-export const connexionDemo = (identifiant, motDePasse) => {
+export const connexionDemo = async (identifiant, motDePasse) => {
   if (!DEMO_ACTIVE) return null
-  if (identifiant.trim().toLowerCase() !== IDENTIFIANT.toLowerCase() || motDePasse !== MOT_DE_PASSE)
-    return null
+  const accepte = INTEGRATION_SERVEUR
+    ? await ouvrirSessionServeur(identifiant, motDePasse)
+    : identifiant.trim().toLowerCase() === IDENTIFIANT.toLowerCase() && motDePasse === MOT_DE_PASSE
+  if (!accepte) return null
   try {
     sessionStorage.setItem(CLE_SESSION, '1')
   } catch {
@@ -52,6 +62,7 @@ export const connexionDemo = (identifiant, motDePasse) => {
 }
 
 export const deconnexionDemo = () => {
+  if (INTEGRATION_SERVEUR) fermerSessionServeur()
   try {
     sessionStorage.removeItem(CLE_SESSION)
   } catch {

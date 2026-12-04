@@ -28,6 +28,11 @@ export default [
     },
   },
   {
+    // Worker Cloudflare : API web standard (fetch, crypto…), sans DOM
+    files: ['worker/**/*.js'],
+    languageOptions: { globals: { ...globals.serviceworker }, sourceType: 'module' },
+  },
+  {
     files: ['*.{js,mjs,cjs}'],
     languageOptions: { globals: { ...globals.node } },
   },

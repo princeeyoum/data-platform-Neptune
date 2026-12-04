@@ -27,7 +27,11 @@ export default defineConfig(({ command, mode }) => {
     resolve: {
       alias: [{ find: 'src/', replacement: `${path.resolve(racine, 'src')}/` }],
     },
-    server: { port: 3100 },
+    server: {
+      port: 3100,
+      // Worker Cloudflare lancé à côté (npm run serveur) : /api/… lui est transmis
+      proxy: { '/api': 'http://localhost:8787' },
+    },
     preview: { port: 3100 },
   }
 })

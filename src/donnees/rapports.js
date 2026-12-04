@@ -49,7 +49,8 @@
  * Le catalogue ne donne aucun droit : chacun voit le rapport avec SES droits Power BI
  * (accès à l'espace ou à l'application, sécurité par ligne).
  */
-import { organisationDe } from 'src/donnees/organisation'
+// Import relatif : ce catalogue est aussi lu par le Worker Cloudflare (worker/index.js)
+import { organisationDe } from './organisation.js'
 
 /** Rubrique (et segment d'adresse) des tableaux de bord sans direction : toute l'entité. */
 export const VUE_ENSEMBLE = 'ensemble'

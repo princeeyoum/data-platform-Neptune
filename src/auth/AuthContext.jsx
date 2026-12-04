@@ -12,8 +12,9 @@ const AuthContext = createContext(null)
 export const AuthProvider = ({ utilisateurMicrosoft, children }) => {
   const [utilisateur, setUtilisateur] = useState(() => utilisateurMicrosoft ?? sessionDemo())
 
-  const seConnecterEnDemo = useCallback((identifiant, motDePasse) => {
-    const u = connexionDemo(identifiant, motDePasse)
+  // Promesse : false si refusé (une erreur si le serveur ne répond pas)
+  const seConnecterEnDemo = useCallback(async (identifiant, motDePasse) => {
+    const u = await connexionDemo(identifiant, motDePasse)
     if (u) setUtilisateur(u)
     return Boolean(u)
   }, [])

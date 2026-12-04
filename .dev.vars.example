@@ -1,0 +1,16 @@
+# ---------------------------------------------------------------------------
+# Worker Cloudflare en local (npm run serveur) : copier en « .dev.vars » (jamais publié).
+# En ligne, ces valeurs sont des secrets du Worker : npx wrangler secret put <NOM>
+# ---------------------------------------------------------------------------
+
+# Compte technique Power BI : inscription d'application Entra ID (avec secret client)
+PBI_TENANT_ID=
+PBI_CLIENT_ID=
+PBI_CLIENT_SECRET=
+
+# Accès de démonstration, vérifié par le Worker
+DEMO_IDENTIFIANT=
+DEMO_MOT_DE_PASSE=
+
+# Clé qui signe le cookie de session : une longue chaîne aléatoire
+SESSION_SECRET=

@@ -23,7 +23,8 @@ import SelecteurLangue from 'src/composants/SelecteurLangue'
 import { ENTITES } from 'src/donnees/entites'
 import { useAuth } from 'src/auth/AuthContext'
 import { MICROSOFT_CONFIGURE, erreurMicrosoft } from 'src/auth/microsoft'
-import { DEMO_ACTIVE, PARAMETRES_DEMO } from 'src/auth/demo'
+import { DEMO_ACTIVE, PARAMETRES_AFFICHES, PARAMETRES_DEMO } from 'src/auth/demo'
+import { INTEGRATION_SERVEUR } from 'src/auth/serveur'
 import './Connexion.css'
 
 /** Logo Microsoft (quatre carrés), tel que Microsoft le fournit pour ses boutons de connexion. */
@@ -42,11 +43,22 @@ const FormulaireDemo = () => {
   const [identifiant, setIdentifiant] = useState('')
   const [motDePasse, setMotDePasse] = useState('')
   const [voirMotDePasse, setVoirMotDePasse] = useState(false)
-  const [refus, setRefus] = useState(false)
+  const [refus, setRefus] = useState(null) // null | 'refus' | 'serveur'
+  const [envoi, setEnvoi] = useState(false)
 
-  const valider = (e) => {
+  const valider = async (e) => {
     e.preventDefault()
-    setRefus(!seConnecterEnDemo(identifiant, motDePasse))
+    if (envoi) return
+    setEnvoi(true)
+    setRefus(null)
+    try {
+      // Acceptée : la page de connexion est quittée aussitôt
+      if (!(await seConnecterEnDemo(identifiant, motDePasse))) setRefus('refus')
+    } catch {
+      setRefus('serveur')
+    } finally {
+      setEnvoi(false)
+    }
   }
 
   return (
@@ -97,11 +109,11 @@ const FormulaireDemo = () => {
       </label>
       {refus && (
         <p className="cnx-alerte" role="alert">
-          {t('connexion.demo.refus')}
+          {t(refus === 'serveur' ? 'connexion.demo.serveur' : 'connexion.demo.refus')}
         </p>
       )}
-      <button type="submit" className="cnx-bouton-demo">
-        {t('connexion.demo.entrer')}
+      <button type="submit" className="cnx-bouton-demo" disabled={envoi} aria-busy={envoi}>
+        {t(envoi ? 'connexion.demo.verification' : 'connexion.demo.entrer')}
       </button>
     </form>
   )
@@ -244,24 +256,30 @@ const Connexion = () => {
                 <span>{t('connexion.ou')}</span>
               </div>
               {/* Démonstration, repliée : la connexion Microsoft reste la seule évidente.
-                  Une fois dépliée, les paramètres du compte sont affichés. */}
-              <details className="cnx-demo-volet">
+                  Une fois dépliée, les paramètres du compte sont affichés (maquette). Dépliée
+                  d'emblée quand elle est le seul accès (prototype, Microsoft non configuré). */}
+              <details
+                className="cnx-demo-volet"
+                open={!MICROSOFT_CONFIGURE && INTEGRATION_SERVEUR}
+              >
                 <summary className="cnx-demo-titre">
                   <Icone nom="info" taille={16} />
                   <span>{t('connexion.demo.titre')}</span>
                   <Icone nom="chevron" taille={16} className="cnx-demo-chevron" />
                 </summary>
                 <div className="cnx-demo-contenu">
-                  <dl className="cnx-demo-parametres">
-                    <div>
-                      <dt>{t('connexion.demo.identifiant')}</dt>
-                      <dd translate="no">{PARAMETRES_DEMO.identifiant}</dd>
-                    </div>
-                    <div>
-                      <dt>{t('connexion.demo.motDePasse')}</dt>
-                      <dd translate="no">{PARAMETRES_DEMO.motDePasse}</dd>
-                    </div>
-                  </dl>
+                  {PARAMETRES_AFFICHES && (
+                    <dl className="cnx-demo-parametres">
+                      <div>
+                        <dt>{t('connexion.demo.identifiant')}</dt>
+                        <dd translate="no">{PARAMETRES_DEMO.identifiant}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('connexion.demo.motDePasse')}</dt>
+                        <dd translate="no">{PARAMETRES_DEMO.motDePasse}</dd>
+                      </div>
+                    </dl>
+                  )}
                   <FormulaireDemo />
                 </div>
               </details>

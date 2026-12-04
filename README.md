@@ -101,6 +101,66 @@ Power BI dans le cadre du rapport et le voit avec ses droits). Le lien « Publie
 web » marche aussi, mais rend le rapport public : jamais pour des données confidentielles.
 Un lien s'affiche pour tous, compte de démonstration compris.
 
+### Prototype Cloudflare : rapports affichés par le Worker (compte technique)
+
+Pour faire valider le prototype sans que chacun ait à se connecter à Power BI : le Worker
+Cloudflare (`worker/index.js`) affiche les rapports avec un **compte technique**
+(intégration « pour vos clients »). Les visiteurs n'ont besoin ni de compte Power BI ni de
+licence, les données ne sont pas publiques, et sur téléphone tenu en hauteur le rapport
+prend sa **disposition téléphone** (à concevoir dans Power BI Desktop : Affichage ›
+Disposition mobile, page par page).
+
+Fonctionnement :
+
+- la session de démonstration est vérifiée **par le Worker** (identifiant et mot de passe
+  en secrets, jamais dans le code envoyé au navigateur) ; il pose un cookie de session
+  signé, valable 12 heures ;
+- avec ce cookie, le portail demande au Worker un jeton d'intégration pour un rapport ; le
+  Worker n'en délivre que pour les rapports du catalogue (`rapports.js`, `espace` et
+  `rapport` renseignés) ;
+- `npm run deploiement` construit le portail en mode `prototype` : le fichier local
+  `.env.prototype` (non publié) active ce mode (`VITE_POWERBI_SERVEUR=1`) et vide les
+  paramètres de démonstration, qui ne s'affichent donc plus sur la page de connexion.
+
+**À mettre en place une fois** (DSI ou administrateur Power BI selon les droits) :
+
+1. **Inscription d'application** dans Entra ID (« Inscriptions d'applications › Nouvelle
+   inscription », sans URI de redirection), puis **Certificats et secrets › Nouveau secret
+   client**. Noter l'ID d'annuaire (locataire), l'ID d'application (client) et la valeur du
+   secret. Aucune autorisation d'API n'est à ajouter.
+2. **Groupe de sécurité** Entra ID contenant cette application.
+3. Portail d'administration Power BI (Fabric) › Paramètres du locataire › **« Les principaux
+   de service peuvent appeler les API publiques Fabric »** activé pour ce groupe (et
+   **« Intégrer du contenu dans des applications »** activé).
+4. Espace de travail des rapports › Gérer l'accès : ajouter l'application comme **Membre**
+   (ou Contributeur).
+5. **Capacité** : l'espace de travail doit être sur une capacité Fabric (F), Premium (P) ou
+   Embedded (A). Sans capacité, Power BI ne délivre que quelques jetons d'essai.
+6. Secrets du Worker, depuis ce dossier (chaque commande demande la valeur) :
+
+   ```powershell
+   npx wrangler@4 secret put PBI_TENANT_ID
+   npx wrangler@4 secret put PBI_CLIENT_ID
+   npx wrangler@4 secret put PBI_CLIENT_SECRET
+   npx wrangler@4 secret put DEMO_IDENTIFIANT
+   npx wrangler@4 secret put DEMO_MOT_DE_PASSE
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" | npx wrangler@4 secret put SESSION_SECRET
+   ```
+
+7. `npm run deploiement`.
+
+Le secret client expire (6 à 24 mois selon le choix) : le renouveler dans Entra ID, puis
+`npx wrangler@4 secret put PBI_CLIENT_SECRET`. Un rapport avec sécurité par ligne
+demanderait d'indiquer une identité dans le jeton (non prévu dans le prototype).
+
+En production, dans l'environnement Microsoft du Groupe, on revient à l'intégration « pour
+votre organisation » ci-dessus (chacun avec ses droits) : le lecteur Power BI du portail
+gère les deux, et la disposition téléphone dans les deux cas.
+
+Essai en local : `.dev.vars` (modèle `.dev.vars.example`), puis `npm run serveur` (portail
+et Worker sur <http://localhost:8787>). Sur ce poste, la stratégie de contrôle des
+applications bloque le serveur local de Cloudflare.
+
 ## Organisation du code
 
 ```text
@@ -124,10 +184,13 @@ src/
     organisation.js      référentiel des directions, Direction Générale et directions de chaque entité
     rapports.js          catalogue des tableaux de bord Power BI, par entité et direction
   auth/                  connexion : Microsoft (MSAL, jeton Power BI), démonstration,
-                         personne connectée
+                         personne connectée, session et jetons du Worker (serveur.js)
   hooks/                 logique React partagée : tiroir (menu de l'accueil) et défilement figé
   i18n/                  traductions : fr.js et en.js, avec exactement les mêmes clés
   assets/                logos du Groupe et des entités
+worker/
+  index.js               Worker Cloudflare du prototype : session de démonstration et jetons
+                         d'intégration Power BI (compte technique)
 ```
 
 Règles suivies :
@@ -169,12 +232,12 @@ chaque push sur `main` reconstruit et republie la maquette en une à deux minute
 des builds se trouve dans le tableau de bord Cloudflare : Workers & Pages › portail-cap100 ›
 Deployments. Réglages (Settings › Build) :
 
-| Réglage                 | Valeur                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------- |
-| Branche                 | `main`                                                                          |
-| Commande de build       | `npm run build`                                                                 |
-| Commande de déploiement | `npx wrangler deploy`                                                           |
-| Variables de build      | `VITE_DEMO_IDENTIFIANT`, `VITE_DEMO_MOT_DE_PASSE` (et plus tard `VITE_ENTRA_…`) |
+| Réglage                 | Valeur                                                |
+| ----------------------- | ----------------------------------------------------- |
+| Branche                 | `main`                                                |
+| Commande de build       | `npm run build`                                       |
+| Commande de déploiement | `npx wrangler deploy`                                 |
+| Variables de build      | `VITE_POWERBI_SERVEUR=1` (prototype ; voir plus haut) |
 
 Le `.env` n'étant pas dans le dépôt, les variables du build se renseignent dans ces
 réglages ; la version de Node vient de `.nvmrc`.

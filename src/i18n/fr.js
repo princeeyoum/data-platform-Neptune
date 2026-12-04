@@ -48,6 +48,8 @@ export default {
       afficher: 'Afficher le mot de passe',
       masquer: 'Masquer le mot de passe',
       refus: 'Identifiant ou mot de passe de démonstration incorrect.',
+      serveur: 'Le service de connexion ne répond pas. Réessayez dans un instant.',
+      verification: 'Vérification…',
       entrer: 'Se connecter',
     },
     reserve:
@@ -139,6 +141,11 @@ export default {
     erreurTexte: 'Vérifiez que vous avez accès à ce rapport dans Power BI, puis réessayez.',
     reessayer: 'Réessayer',
     lienInvalide: 'Le lien de ce tableau de bord n’est pas une adresse Power BI valide.',
+    erreurServeurTexte:
+      'Le service d’affichage des rapports n’a pas pu ouvrir ce tableau de bord. Réessayez dans un instant.',
+    sessionTitre: 'Votre session a expiré',
+    sessionTexte: 'Reconnectez-vous pour continuer à consulter les tableaux de bord.',
+    seReconnecter: 'Se reconnecter',
   },
   accueil: {
     ouvrirMenu: 'Ouvrir le menu',

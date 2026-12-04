@@ -1,11 +1,16 @@
-// Cloudflare : le portail est publié tel quel (fichiers du dossier build/), sans code serveur.
-// Déployer : npm run deploiement
+// Cloudflare : le portail (fichiers du dossier build/) et, sous /api/, le Worker qui affiche
+// les rapports Power BI avec le compte technique (worker/index.js).
+// Déployer : npm run deploiement ; secrets : npx wrangler secret put <NOM> (voir README).
 {
   "name": "portail-cap100",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-11-29",
   "assets": {
     "directory": "./build",
+    "binding": "ASSETS",
     // Application monopage : toute adresse inconnue (/rapport/…) sert index.html
     "not_found_handling": "single-page-application",
+    // Seules les adresses /api/… passent par le Worker ; le reste est servi directement
+    "run_worker_first": ["/api/*"],
   },
 }

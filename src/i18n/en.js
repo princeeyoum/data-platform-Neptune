@@ -46,6 +46,8 @@ export default {
       afficher: 'Show password',
       masquer: 'Hide password',
       refus: 'Incorrect demo username or password.',
+      serveur: 'The sign-in service is not responding. Please try again in a moment.',
+      verification: 'Checking…',
       entrer: 'Sign in',
     },
     reserve: 'Access restricted to authorised staff of Neptune Holding Co. and its subsidiaries.',
@@ -135,6 +137,11 @@ export default {
     erreurTexte: 'Check that you have access to this report in Power BI, then try again.',
     reessayer: 'Try again',
     lienInvalide: 'The link for this dashboard is not a valid Power BI address.',
+    erreurServeurTexte:
+      'The report service could not open this dashboard. Please try again in a moment.',
+    sessionTitre: 'Your session has expired',
+    sessionTexte: 'Sign in again to keep viewing the dashboards.',
+    seReconnecter: 'Sign in again',
   },
   accueil: {
     ouvrirMenu: 'Open menu',
