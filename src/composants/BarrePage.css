@@ -138,13 +138,15 @@
 }
 
 /* ---------- Fil d'Ariane ---------- */
+/* Aligné sur le contenu de la page : --page-max (largeur), --page-marge (marges) et
+   --ariane-haut (espace sous la barre), posés par la page */
 .barre-ariane ol {
   display: flex;
   flex-wrap: wrap;
   gap: 0.2rem 0.45rem;
   max-width: var(--page-max, 76rem);
   margin: 0 auto;
-  padding: 0.85rem clamp(0.75rem, 2.5vw, 2rem) 0;
+  padding: var(--ariane-haut, 0.85rem) var(--page-marge, clamp(0.75rem, 2.5vw, 2rem)) 0;
   font-size: 0.85rem;
   color: var(--gris);
   list-style: none;

@@ -202,6 +202,17 @@ export const rubriquesDe = (entite) => {
   ]
 }
 
+/**
+ * Entité sans directions mais avec des tableaux de bord : son espace les présente
+ * directement (pas d'étape « directions »).
+ */
+export const espaceDirect = (entite) =>
+  organisationDe(entite).directions.length === 0 && rapportsDe(entite).length > 0
+
+/** Adresse d'entrée dans l'espace d'une entité (directement ses tableaux de bord si besoin). */
+export const adresseEspace = (entite) =>
+  espaceDirect(entite) ? `/entite/${entite}/${VUE_ENSEMBLE}` : `/entite/${entite}`
+
 /** Une rubrique d'après sa clé (direction ou vue d'ensemble), ou undefined. */
 export const rubriqueParCle = (entite, cle) => rubriquesDe(entite).find((r) => r.cle === cle)
 

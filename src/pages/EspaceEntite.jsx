@@ -6,7 +6,12 @@
  *   /entite/no/dcg/principal     3. le tableau de bord, sur toute la page
  *
  * Les tableaux de bord sans direction sont rangés sous « Vue d'ensemble »
- * (/entite/no/ensemble/…). La barre ramène toujours à l'étape précédente, le fil d'Ariane
+ * (/entite/no/ensemble/…). Une entité sans directions (Maithé Food) n'a pas d'étape 1 :
+ * son espace s'ouvre sur ses tableaux de bord (/entite/mai/ensemble).
+ *
+ * Affichage d'un tableau de bord : lien d'intégration Power BI (prototype), jeton Microsoft
+ * de la personne connectée (production) ou jeton du Worker (src/auth/serveur.js).
+ * La barre ramène toujours à l'étape précédente, le fil d'Ariane
  * à n'importe quelle étape. Chaque étape apparaît en fondu ; le focus est placé sur son
  * titre (lecteurs d'écran, clavier).
  *
@@ -26,6 +31,8 @@ import { ENTITES } from 'src/donnees/entites'
 import { organisationDe } from 'src/donnees/organisation'
 import {
   VUE_ENSEMBLE,
+  adresseEspace,
+  espaceDirect,
   estRelie,
   parLien,
   publicRapport,
@@ -97,13 +104,12 @@ const EspaceEntite = () => {
   if (!entite) return <Navigate to="/" replace />
   const base = `/entite/${entite.cle}`
   // Entité sans directions : ses tableaux de bord (ceux de toute l'entité) sont présentés
-  // directement, sans l'étape « directions »
-  const directe =
-    organisationDe(entite.cle).directions.length === 0 && rapportsDe(entite.cle).length > 0
-  if (directe && !cleRubrique) return <Navigate to={`${base}/${VUE_ENSEMBLE}`} replace />
-  const lienEntite = directe ? `${base}/${VUE_ENSEMBLE}` : base
+  // directement, sans l'étape « directions » (les liens y mènent déjà : adresseEspace)
+  const directe = espaceDirect(entite.cle)
+  const lienEntite = adresseEspace(entite.cle)
+  if (directe && !cleRubrique) return <Navigate to={lienEntite} replace />
   const rubrique = cleRubrique && rubriqueParCle(entite.cle, cleRubrique)
-  if (cleRubrique && !rubrique) return <Navigate to={base} replace />
+  if (cleRubrique && !rubrique) return <Navigate to={lienEntite} replace />
   const rapport = cleRapport && rapportDe(entite.cle, rubrique.cle, cleRapport)
   if (cleRapport && !rapport) return <Navigate to={`${base}/${rubrique.cle}`} replace />
 

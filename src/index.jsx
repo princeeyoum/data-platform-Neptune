@@ -28,6 +28,13 @@ const routeur = creerRouteur()
 // que si la page écoute le toucher : c'est ce qui donne un retour immédiat sous le doigt
 document.addEventListener('touchstart', () => {}, { passive: true })
 
+// Fondu entre les pages : une navigation qui en interrompt une autre (double clic, retour
+// rapide) annule le fondu en cours. Le navigateur le signale comme une erreur, sans
+// conséquence : on ne l'affiche pas dans la console.
+window.addEventListener('unhandledrejection', (e) => {
+  if (e.reason?.name === 'AbortError' && /transition/i.test(e.reason.message)) e.preventDefault()
+})
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider utilisateurMicrosoft={utilisateurMicrosoft}>

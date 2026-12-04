@@ -18,7 +18,7 @@ import SelecteurLangue from 'src/composants/SelecteurLangue'
 import MenuCompte from 'src/composants/MenuCompte'
 import Signature from 'src/composants/Signature'
 import { ENTITES } from 'src/donnees/entites'
-import { rapportsDe } from 'src/donnees/rapports'
+import { adresseEspace, rapportsDe } from 'src/donnees/rapports'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
 import useHeureCameroun, { FUSEAU } from 'src/hooks/useHeureCameroun'
@@ -96,7 +96,7 @@ const AccesEspace = ({ entite }) => {
     )
   }
   return (
-    <Link to={`/entite/${entite.cle}`} className="acc-espace" viewTransition>
+    <Link to={adresseEspace(entite.cle)} className="acc-espace" viewTransition>
       <Icone nom="graphique" taille={18} />
       <span className="acc-espace-texte">
         <b>{t('accueil.ouvrirEspace')}</b>
@@ -187,7 +187,7 @@ const Accueil = () => {
 
         <p className="acc-menu-titre">{t('accueil.menu.entites')}</p>
         {ENTITES.map((e) => (
-          <Link key={e.cle} to={`/entite/${e.cle}`} className="acc-menu-lien" viewTransition>
+          <Link key={e.cle} to={adresseEspace(e.cle)} className="acc-menu-lien" viewTransition>
             <span className="acc-menu-logo">
               <img src={e.logo} alt="" />
             </span>

@@ -25,7 +25,7 @@ import Icone from 'src/composants/Icone'
 import BarrePage from 'src/composants/BarrePage'
 import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
 import { organisationDe } from 'src/donnees/organisation'
-import { rapportsDe, rubriqueParCle } from 'src/donnees/rapports'
+import { adresseEspace, rapportsDe, rubriqueParCle } from 'src/donnees/rapports'
 import './Organisation.css'
 
 const mouvementReduit = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -212,7 +212,7 @@ const Organisation = () => {
               <p>{t('organisation.aVenirTexte', { entite: entite.nom })}</p>
               {/* Ses tableaux de bord, en attendant les directions */}
               {rapportsDe(entite.cle).length > 0 && (
-                <Link to={`/entite/${entite.cle}`} className="org-a-venir-lien" viewTransition>
+                <Link to={adresseEspace(entite.cle)} className="org-a-venir-lien" viewTransition>
                   <Icone nom="graphique" taille={17} />
                   {t('organisation.voirTableaux', { entite: entite.nom })}
                   <Icone nom="chevron" taille={16} />

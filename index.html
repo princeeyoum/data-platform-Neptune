@@ -1,30 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr" translate="no" class="notranslate">
   <head>
-    <meta charset="utf-8">
-    <meta name="google" content="notranslate">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portail CAP100 de Neptune Holding Co. : tous les tableaux de bord du Groupe, au même endroit.">
-    <meta name="application-name" content="Portail CAP100">
-    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portail CAP100 de Neptune Holding Co. : tous les tableaux de bord du Groupe, au même endroit."
+    />
+    <meta name="application-name" content="Portail CAP100" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Portail CAP100 | Neptune Holding Co.</title>
-    <meta name="theme-color" content="#1c3f7a">
+    <meta name="theme-color" content="#1c3f7a" />
     <!-- Thème clair / sombre, posé avant le premier affichage : le choix mémorisé, sinon
          celui du système (même règle que src/theme.js) -->
     <script>
       try {
         var t = localStorage.getItem('cap100-theme')
-        if (t !== 'clair' && t !== 'sombre') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair'
+        if (t !== 'clair' && t !== 'sombre')
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair'
         document.documentElement.dataset.theme = t
       } catch (e) {
         document.documentElement.dataset.theme = 'clair'
       }
     </script>
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="/manifest.json" />
     <!-- Favicon : favicon.svg (source) ; PNG et ICO générés par scripts/favicons.ps1 -->
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <style>
       /* Écran de démarrage, retiré en fondu au premier affichage (src/index.jsx) */
       #cap-splash {
@@ -36,25 +40,49 @@
         gap: 1rem;
         align-items: center;
         justify-content: center;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
         color: #fff;
         background: linear-gradient(135deg, #1c3f7a 0%, #2f6db5 100%);
-        transition: opacity .4s ease;
+        transition: opacity 0.4s ease;
       }
-      [data-theme='sombre'] #cap-splash { background: linear-gradient(135deg, #0a1322 0%, #123a7c 100%); }
-      [data-theme='sombre'] body { background: #0a1322; }
-      #cap-splash.sortie { opacity: 0; }
+      [data-theme='sombre'] #cap-splash {
+        background: linear-gradient(135deg, #0a1322 0%, #123a7c 100%);
+      }
+      [data-theme='sombre'] body {
+        background: #0a1322;
+      }
+      #cap-splash.sortie {
+        opacity: 0;
+      }
       .cap-splash-anneau {
         width: 3rem;
         height: 3rem;
-        border: 4px solid rgba(255, 255, 255, .25);
+        border: 4px solid rgba(255, 255, 255, 0.25);
         border-top-color: #fff;
         border-radius: 50%;
         animation: cap-splash-tour 1s linear infinite;
       }
-      .cap-splash-titre { font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-      @keyframes cap-splash-tour { to { transform: rotate(360deg); } }
-      @media (prefers-reduced-motion: reduce) { .cap-splash-anneau { animation: none; } }
+      .cap-splash-titre {
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      @keyframes cap-splash-tour {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cap-splash-anneau {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body class="notranslate" translate="no">
