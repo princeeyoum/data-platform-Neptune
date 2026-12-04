@@ -28,6 +28,7 @@ import {
   VUE_ENSEMBLE,
   estRelie,
   parLien,
+  publicRapport,
   rapportDe,
   rapportsDe,
   rubriqueParCle,
@@ -82,13 +83,26 @@ const EspaceEntite = () => {
   const entite = ENTITES.find((e) => e.cle === cleEntite)
   if (!entite) return <Navigate to="/" replace />
   const base = `/entite/${entite.cle}`
+  // Entité sans directions : ses tableaux de bord (ceux de toute l'entité) sont présentés
+  // directement, sans l'étape « directions »
+  const directe =
+    organisationDe(entite.cle).directions.length === 0 && rapportsDe(entite.cle).length > 0
+  if (directe && !cleRubrique) return <Navigate to={`${base}/${VUE_ENSEMBLE}`} replace />
+  const lienEntite = directe ? `${base}/${VUE_ENSEMBLE}` : base
   const rubrique = cleRubrique && rubriqueParCle(entite.cle, cleRubrique)
   if (cleRubrique && !rubrique) return <Navigate to={base} replace />
   const rapport = cleRapport && rapportDe(entite.cle, rubrique.cle, cleRapport)
   if (cleRapport && !rapport) return <Navigate to={`${base}/${rubrique.cle}`} replace />
 
   const etape = rapport ? 'rapport' : rubrique ? 'tableaux' : 'directions'
-  const precedente = { directions: '/', tableaux: base, rapport: `${base}/${cleRubrique}` }[etape]
+  const precedente = {
+    directions: '/',
+    tableaux: directe ? '/' : base,
+    rapport: `${base}/${cleRubrique}`,
+  }[etape]
+  const libelleRetour = t(
+    `espace.retourVers.${directe && etape === 'tableaux' ? 'directions' : etape}`,
+  )
   const nomRubrique = (r) =>
     r.cle === VUE_ENSEMBLE ? t('espace.vueEnsemble') : t(`organisation.directions.${r.cle}`)
   const nombreTableaux = (r) =>
@@ -136,15 +150,24 @@ const EspaceEntite = () => {
   // ---------- Étape 2 : les tableaux de bord de la direction ----------
   const etapeTableaux = () => (
     <>
-      <header className="esp-entete esp-entete-rubrique" style={{ '--d': rubrique.couleur }}>
-        <Pastille rubrique={rubrique} />
-        <div>
+      {directe ? (
+        <header className="esp-entete">
           <h2 ref={titreRef} tabIndex={-1}>
-            {nomRubrique(rubrique)}
+            {t('espace.tableauxTitre', { entite: entite.nom })}
           </h2>
           <p>{nombreTableaux(rubrique)}</p>
-        </div>
-      </header>
+        </header>
+      ) : (
+        <header className="esp-entete esp-entete-rubrique" style={{ '--d': rubrique.couleur }}>
+          <Pastille rubrique={rubrique} />
+          <div>
+            <h2 ref={titreRef} tabIndex={-1}>
+              {nomRubrique(rubrique)}
+            </h2>
+            <p>{nombreTableaux(rubrique)}</p>
+          </div>
+        </header>
+      )}
       {rubrique.rapports.length > 0 ? (
         <ul className="esp-grille esp-grille-tableaux">
           {rubrique.rapports.map((r, i) => (
@@ -157,7 +180,15 @@ const EspaceEntite = () => {
                   ))}
                 </span>
                 <span className="esp-carte-corps">
-                  <b>{titreRapport(r, i18n.language)}</b>
+                  <span className="esp-carte-titre">
+                    <b>{titreRapport(r, i18n.language)}</b>
+                    {r.public && (
+                      <span className="esp-carte-public">
+                        <Icone nom="utilisateur" taille={14} />
+                        {publicRapport(r, i18n.language)}
+                      </span>
+                    )}
+                  </span>
                   <span className={`esp-statut${estRelie(r) ? ' esp-statut-pret' : ''}`}>
                     {estRelie(r) ? t('espace.ouvrir') : t('espace.aVenir')}
                     <Icone nom="chevron" taille={16} />
@@ -244,7 +275,7 @@ const EspaceEntite = () => {
       {/* ---------- Barre (retour à l'étape précédente, entité, langue, thème, compte),
           puis fil d'Ariane : chaque étape passée reste à un clic ---------- */}
       <BarrePage
-        retour={{ vers: precedente, libelle: t(`espace.retourVers.${etape}`) }}
+        retour={{ vers: precedente, libelle: libelleRetour }}
         visuel={{ logo: entite.logo }}
         titre={entite.nom}
         sousTitre={t(`activites.${entite.cle}`)}
@@ -263,11 +294,13 @@ const EspaceEntite = () => {
         }
         ariane={[
           { libelle: t('navigation.accueil'), vers: '/' },
-          { libelle: entite.nom, vers: rubrique ? base : null },
-          rubrique && {
-            libelle: nomRubrique(rubrique),
-            vers: rapport ? `${base}/${rubrique.cle}` : null,
-          },
+          // Entité sans directions : pas d'étape « Vue d'ensemble » dans le fil
+          { libelle: entite.nom, vers: (directe ? rapport : rubrique) ? lienEntite : null },
+          rubrique &&
+            !directe && {
+              libelle: nomRubrique(rubrique),
+              vers: rapport ? `${base}/${rubrique.cle}` : null,
+            },
           rapport && { libelle: titreRapport(rapport, i18n.language) },
         ].filter(Boolean)}
       />

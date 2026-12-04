@@ -71,9 +71,14 @@ n'est à modifier :
 | Identifiants Entra ID (annuaire, application)                       | `.env` : `VITE_ENTRA_TENANT_ID`, `VITE_ENTRA_CLIENT_ID`                     |
 | Identifiants de chaque tableau de bord (espace de travail, rapport) | `src/donnees/rapports.js` : `espace`, `rapport` (et le titre, la direction) |
 
-**Maquette :** en attendant les vraies informations, les directions des entités autres que
-Neptune Oil sont fictives (`organisation.js`), et chaque direction a un tableau de bord
-fictif (`fictif(…)` dans `rapports.js`), en plus d'une « Synthèse » par entité. Aucun n'a
+**Rapports réels :** Maithé Food (quatre tableaux de bord). L'entité n'a pas encore de
+directions : son espace présente directement ses tableaux de bord, avec sous chaque titre
+le public visé (champ `public`).
+
+**Maquette :** en attendant les vraies informations, les directions des autres entités que
+Neptune Oil et Maithé Food sont fictives (`organisation.js`), et chaque direction a un
+tableau de bord fictif (`fictif(…)` dans `rapports.js`), en plus d'une « Synthèse » par
+entité. Aucun n'a
 d'identifiants : le portail les affiche « Bientôt disponible ». Les identifiants se lisent dans l'adresse du rapport ouvert dans Power BI :
 `app.powerbi.com/groups/<espace>/reports/<rapport>`.
 

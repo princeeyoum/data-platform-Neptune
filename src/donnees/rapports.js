@@ -12,6 +12,8 @@
  *     cle: 'budget',             // unique dans sa direction ; adresse :
  *                                // /entite/no/dcg/budget
  *     titre: { fr: 'Suivi budgétaire', en: 'Budget tracking' },
+ *     public: { fr: 'Contrôle de gestion', en: '…' },  // facultatif : à qui il s'adresse,
+ *                                                      // affiché sous le titre
  *     espace: '',                // identifiant de l'espace de travail Power BI
  *     rapport: '',               // identifiant du rapport
  *     lien: '',                  // OU lien d'intégration (prototype, voir plus bas)
@@ -36,6 +38,9 @@
  *
  * Sans `lien` ni identifiants, le portail affiche le tableau de bord « Bientôt disponible ».
  *
+ * RÉELS : les rapports de Maithé Food (entité sans directions : son espace les présente
+ * directement, avec le public visé sous le titre).
+ *
  * MAQUETTE : une « Synthèse » par entité et un tableau de bord FICTIF par direction
  * (`fictif(entite, direction)`, titre selon la direction), tous sans identifiants. Pour un
  * vrai rapport, remplacer la ligne `fictif(…)` par un objet complet comme ci-dessus.
@@ -48,6 +53,28 @@ import { organisationDe } from 'src/donnees/organisation'
 
 /** Rubrique (et segment d'adresse) des tableaux de bord sans direction : toute l'entité. */
 export const VUE_ENSEMBLE = 'ensemble'
+
+// ---------- Rapports réels ----------
+/** Annuaire Microsoft (Entra ID) du Groupe, qui héberge les rapports Power BI. */
+const ANNUAIRE = '41f703ef-5d36-43ba-901e-d9d6c90a5abd'
+
+/** Lien « Site web ou portail » d'un rapport (prototype, en attendant l'inscription Entra ID). */
+const lienSecurise = (rapport) =>
+  `https://app.powerbi.com/reportEmbed?reportId=${rapport}&autoAuth=true&ctid=${ANNUAIRE}`
+
+/** Espace de travail Power BI de Maithé Food. */
+const ESPACE_MAITHE = '7dc3c816-fadd-4671-9e50-7928d087c056'
+
+/** Rapport de Maithé Food (toute l'entité : elle n'a pas encore de directions). */
+const maithe = (cle, rapport, titre, publicVise) => ({
+  entite: 'mai',
+  cle,
+  titre,
+  public: publicVise,
+  espace: ESPACE_MAITHE,
+  rapport,
+  lien: lienSecurise(rapport),
+})
 
 // ---------- Maquette : tableaux de bord fictifs, sans identifiants Power BI ----------
 const A_RELIER = { espace: '', rapport: '' }
@@ -124,20 +151,30 @@ export const RAPPORTS = [
   fictif('tit', 'df'),
 
   // ---------- Maithé Food ----------
-  synthese('mai'),
-  {
-    entite: 'mai',
-    direction: 'dg',
-    cle: 'ventes',
-    titre: { fr: 'Statistique des ventes', en: 'Sales statistics' },
-    espace: '7dc3c816-fadd-4671-9e50-7928d087c056',
-    rapport: '4241958e-7bee-4129-aebe-727e547901c6',
-    // Prototype : lien « Site web ou portail » (à retirer une fois l'inscription Entra ID faite)
-    lien: 'https://app.powerbi.com/reportEmbed?reportId=4241958e-7bee-4129-aebe-727e547901c6&autoAuth=true&ctid=41f703ef-5d36-43ba-901e-d9d6c90a5abd',
-  },
-  fictif('mai', 'dco'),
-  fictif('mai', 'df'),
-  fictif('mai', 'drh'),
+  maithe(
+    'ventes',
+    '4241958e-7bee-4129-aebe-727e547901c6',
+    { fr: 'Pilotage des ventes', en: 'Sales management' },
+    { fr: 'Direction générale', en: 'General management' },
+  ),
+  maithe(
+    'marges',
+    '20c7f887-5c02-450e-8b8b-8767390f5f70',
+    { fr: 'Marges et facturation', en: 'Margins and invoicing' },
+    { fr: 'Contrôle de gestion', en: 'Management control' },
+  ),
+  maithe(
+    'reseau',
+    'a7a5a6da-2de2-470c-90c2-c8f0d2c6b13c',
+    { fr: 'Performance du réseau', en: 'Network performance' },
+    { fr: 'Développement réseau', en: 'Network development' },
+  ),
+  maithe(
+    'suivi-quotidien',
+    '907ca62c-76ee-4d55-8cd4-f87fb6e9ee4b',
+    { fr: 'Suivi quotidien et anomalies', en: 'Daily monitoring and anomalies' },
+    { fr: 'Contrôleurs de gestion', en: 'Management controllers' },
+  ),
 ]
 
 /** Rubrique d'un tableau de bord : sa direction, ou la vue d'ensemble. */
@@ -179,3 +216,7 @@ export const estRelie = (rapport) => parLien(rapport) || Boolean(rapport.espace 
 
 /** Titre du tableau de bord dans la langue demandée (français à défaut). */
 export const titreRapport = (rapport, langue) => rapport.titre[langue] ?? rapport.titre.fr
+
+/** À qui s'adresse le tableau de bord, dans la langue demandée (facultatif). */
+export const publicRapport = (rapport, langue) =>
+  rapport.public && (rapport.public[langue] ?? rapport.public.fr)

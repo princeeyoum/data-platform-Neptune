@@ -72,6 +72,7 @@ export default {
     aVenirTitre: 'Organisation bientôt disponible',
     aVenirTexte:
       'Les directions {{entite, de}} seront présentées ici dès qu’elles nous seront communiquées.',
+    voirTableaux: 'Voir les tableaux de bord {{entite, de}}',
     directionGenerale: 'Direction Générale',
     dgParPdg: 'Assurée par le Président-Directeur Général du Groupe',
     rattaches: {
@@ -80,7 +81,6 @@ export default {
     },
     directionsTitre: 'Directions',
     directions: {
-      dg: 'Direction Générale',
       dag: 'Direction des Affaires Générales',
       daj: 'Direction des Affaires Juridiques',
       dai: 'Direction de l’Audit Interne',
@@ -107,7 +107,7 @@ export default {
     demo: 'Compte de démonstration',
     modeDemo: 'Mode démonstration',
     accesMicrosoft: 'Connexion sécurisée Microsoft',
-    accesDemo: 'Session de démonstration, sans données',
+    accesDemo: 'Accès de démonstration, sans compte Microsoft',
     seDeconnecter: 'Se déconnecter',
     deconnexion: 'Déconnexion…',
   },
@@ -115,11 +115,12 @@ export default {
     retourVers: {
       directions: 'Retour à l’accueil',
       tableaux: 'Retour aux directions',
-      rapport: 'Retour aux tableaux de bord de la direction',
+      rapport: 'Retour aux tableaux de bord',
     },
     vueEnsemble: 'Vue d’ensemble',
     directionsTitre: 'Les directions {{entite, de}}',
     directionsTexte: 'Choisissez une direction pour afficher ses tableaux de bord.',
+    tableauxTitre: 'Les tableaux de bord {{entite, de}}',
     nbTableaux_one: '{{count}} tableau de bord',
     nbTableaux_other: '{{count}} tableaux de bord',
     aVenir: 'Bientôt disponible',
@@ -179,7 +180,7 @@ export default {
     recents: 'Récemment consultés',
     recentsVide: 'Les derniers tableaux de bord ouverts s’afficheront ici.',
     acces: 'Votre accès',
-    accesDemo: 'Compte de démonstration : aucun tableau de bord n’est relié.',
+    accesDemo: 'Accès de démonstration, sans compte Microsoft.',
     accesMicrosoft: 'Connecté avec votre compte professionnel Microsoft.',
     perimetre: 'Chacun ne voit que les données qui le concernent.',
   },

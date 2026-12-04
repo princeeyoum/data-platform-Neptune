@@ -23,7 +23,6 @@
  */
 
 export const DIRECTIONS = {
-  dg: { sigle: 'DG', couleur: '#22529A' },
   dag: { sigle: 'DAG', couleur: '#2563EB' },
   daj: { sigle: 'DAJ', couleur: '#7C3AED' },
   dai: { sigle: 'DAI', couleur: '#DB2777' },
@@ -44,8 +43,9 @@ export const ORGANISATION = {
     directions: ['dag', 'daj', 'dai', 'dco', 'dcg', 'ddr', 'df', 'dit', 'drh', 'dsp', 'dt', 'pe'],
   },
 
-  // Maithé Food : la Direction Générale (premier rapport réel) ; les autres sont fictives
-  mai: { directions: ['dg', 'dco', 'df', 'drh'] },
+  // Maithé Food : pas encore de directions. Ses tableaux de bord sont ceux de toute l'entité
+  // (sans direction dans rapports.js) : son espace les présente directement.
+  mai: { directions: [] },
 
   // ---------- Maquette : directions fictives, à remplacer par les vraies ----------
   psl: { directions: ['dco', 'dt', 'df'] },

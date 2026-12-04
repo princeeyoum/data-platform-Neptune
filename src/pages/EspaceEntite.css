@@ -293,6 +293,27 @@
   }
 }
 
+/* Titre du tableau de bord, puis à qui il s'adresse */
+.esp-carte-titre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.esp-carte-public {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--gris);
+
+  .icone {
+    flex-shrink: 0;
+    color: var(--c-texte);
+  }
+}
+
 .esp-statut {
   display: inline-flex;
   gap: 0.3rem;

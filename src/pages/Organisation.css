@@ -507,6 +507,39 @@
   }
 }
 
+/* Entité sans directions : accès direct à ses tableaux de bord */
+.org-a-venir-lien {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.9rem 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  /* Couleur de l'entité, foncée : texte blanc lisible même sur les couleurs claires */
+  background: color-mix(in srgb, var(--c), #0b1220 30%);
+  border-radius: 999px;
+  box-shadow: 0 8px 18px -12px var(--c);
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: 0 12px 22px -12px var(--c);
+      transform: translateY(-1px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+  }
+}
+
 .org-a-venir-icone {
   display: grid;
   place-items: center;
