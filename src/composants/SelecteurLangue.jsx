@@ -3,7 +3,7 @@
  *
  * - Deux boutons dans une pastille, avec un indicateur qui glisse vers la langue active.
  * - Le choix est immédiat (aucun rechargement : une saisie en cours est conservée) et
- *   mémorisé sur l'appareil (voir src/i18n/index.js).
+ *   valable pour la session : chaque nouvelle visite s'ouvre en français (src/i18n/index.js).
  * - Accessibilité : groupe de boutons à bascule (aria-pressed), attribut `lang` sur chaque
  *   libellé pour une prononciation correcte par les lecteurs d'écran.
  * - `translate="no"` : les traducteurs automatiques ne doivent jamais toucher ce contrôle.

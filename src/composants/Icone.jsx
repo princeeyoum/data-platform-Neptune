@@ -28,11 +28,10 @@ const TRACES = {
       <path d="m9 12 2 2 4-4" />
     </>
   ),
-  etoile: <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z" />,
-  horloge: (
+  loupe: (
     <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
     </>
   ),
   sortie: (

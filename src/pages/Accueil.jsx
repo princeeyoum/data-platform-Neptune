@@ -3,8 +3,7 @@
  * En-tête (logo, portail, langue, clair / sombre, menu du compte avec la déconnexion),
  * menu latéral marine (chaque entité y ouvre son espace, comme « Ouvrir l'espace » sur sa
  * carte ; « Organisation du Groupe » ouvre sa page),
- * bandeau d'accueil, les entités du Groupe (chacune ouvre son espace de tableaux de bord),
- * puis les espaces personnels (favoris, récemment consultés), vides pour l'instant.
+ * bandeau d'accueil, puis les entités du Groupe (chacune ouvre son espace de tableaux de bord).
  */
 import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -195,16 +194,6 @@ const Accueil = () => {
           </Link>
         ))}
 
-        <p className="acc-menu-titre">{t('accueil.menu.monEspace')}</p>
-        <a href="#favoris" className="acc-menu-lien" onClick={allerA('favoris')}>
-          <Icone nom="etoile" />
-          {t('accueil.menu.favoris')}
-        </a>
-        <a href="#recents" className="acc-menu-lien" onClick={allerA('recents')}>
-          <Icone nom="horloge" />
-          {t('accueil.menu.recents')}
-        </a>
-
         <div className="acc-menu-pied">
           {enDemo ? (
             <span>
@@ -229,68 +218,36 @@ const Accueil = () => {
       <main className="acc-contenu" id="haut">
         <Bienvenue />
 
-        <div className="acc-grille">
-          <section aria-labelledby="acc-entites-titre">
-            <div className="acc-section-entete">
-              <h2 id="acc-entites-titre">{t('accueil.entitesTitre')}</h2>
-              <Link to="/organisation" className="acc-bouton-organisation" viewTransition>
-                <Icone nom="organigramme" taille={18} />
-                {t('organisation.ouvrir')}
-              </Link>
-            </div>
-            <ul className="acc-entites">
-              {ENTITES.map((e) => (
-                <li key={e.cle} className="acc-entite" style={{ '--c': e.couleur }}>
-                  <div className="acc-entite-logo">
-                    <img src={e.logo} alt={e.nom} />
-                    <Link
-                      to={`/organisation/${e.cle}`}
-                      className="acc-entite-organisation"
-                      title={t('organisation.voirEntite', { entite: e.nom })}
-                      aria-label={t('organisation.voirEntite', { entite: e.nom })}
-                      viewTransition
-                    >
-                      <Icone nom="organigramme" taille={18} />
-                    </Link>
-                  </div>
-                  <h3>{e.nom}</h3>
-                  <p>{t(`activites.${e.cle}`)}</p>
-                  <AccesEspace entite={e} />
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <aside className="acc-colonne">
-            <section className="acc-carte" id="favoris" aria-labelledby="acc-favoris-titre">
-              <h2 id="acc-favoris-titre">{t('accueil.favoris')}</h2>
-              <div className="acc-vide">
-                <Icone nom="etoile" taille={26} />
-                <p>{t('accueil.favorisVide')}</p>
-              </div>
-            </section>
-
-            <section className="acc-carte" id="recents" aria-labelledby="acc-recents-titre">
-              <h2 id="acc-recents-titre">{t('accueil.recents')}</h2>
-              <div className="acc-vide">
-                <Icone nom="horloge" taille={26} />
-                <p>{t('accueil.recentsVide')}</p>
-              </div>
-            </section>
-
-            <section className="acc-carte acc-acces" aria-labelledby="acc-acces-titre">
-              <h2 id="acc-acces-titre">{t('accueil.acces')}</h2>
-              <p>
-                <Icone nom="bouclier" taille={18} />
-                {enDemo ? t('accueil.accesDemo') : t('accueil.accesMicrosoft')}
-              </p>
-              <p>
-                <Icone nom="cadenas" taille={18} />
-                {t('accueil.perimetre')}
-              </p>
-            </section>
-          </aside>
-        </div>
+        <section className="acc-section" aria-labelledby="acc-entites-titre">
+          <div className="acc-section-entete">
+            <h2 id="acc-entites-titre">{t('accueil.entitesTitre')}</h2>
+            <Link to="/organisation" className="acc-bouton-organisation" viewTransition>
+              <Icone nom="organigramme" taille={18} />
+              {t('organisation.ouvrir')}
+            </Link>
+          </div>
+          <ul className="acc-entites">
+            {ENTITES.map((e) => (
+              <li key={e.cle} className="acc-entite" style={{ '--c': e.couleur }}>
+                <div className="acc-entite-logo">
+                  <img src={e.logo} alt={e.nom} />
+                  <Link
+                    to={`/organisation/${e.cle}`}
+                    className="acc-entite-organisation"
+                    title={t('organisation.voirEntite', { entite: e.nom })}
+                    aria-label={t('organisation.voirEntite', { entite: e.nom })}
+                    viewTransition
+                  >
+                    <Icone nom="organigramme" taille={18} />
+                  </Link>
+                </div>
+                <h3>{e.nom}</h3>
+                <p>{t(`activites.${e.cle}`)}</p>
+                <AccesEspace entite={e} />
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <footer className="acc-pied">
           <Signature />

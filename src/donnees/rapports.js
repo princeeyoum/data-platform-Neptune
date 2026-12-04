@@ -44,7 +44,8 @@
  * MAQUETTE : une « Synthèse » par entité et un tableau de bord FICTIF par direction
  * (`fictif(entite, direction)`, titre selon la direction), tous sans identifiants. Pour un
  * vrai rapport, remplacer la ligne `fictif(…)` par un objet complet comme ci-dessus.
- * Ajouter un tableau de bord = ajouter une ligne.
+ * Ajouter un tableau de bord = ajouter une ligne. L'ordre des lignes est libre : le portail
+ * présente les tableaux de bord par ordre alphabétique, dans la langue choisie.
  *
  * Le catalogue ne donne aucun droit : chacun voit le rapport avec SES droits Power BI
  * (accès à l'espace ou à l'application, sécurité par ligne).
@@ -228,6 +229,15 @@ export const estRelie = (rapport) => parLien(rapport) || Boolean(rapport.espace 
 
 /** Titre du tableau de bord dans la langue demandée (français à défaut). */
 export const titreRapport = (rapport, langue) => rapport.titre[langue] ?? rapport.titre.fr
+
+/**
+ * Tableaux de bord par ordre alphabétique de leur titre dans la langue demandée (ordre de
+ * cette langue : accents et majuscules ne déplacent pas un titre, « 2 » vient avant « 10 »).
+ */
+export const parOrdreAlphabetique = (rapports, langue) => {
+  const { compare } = new Intl.Collator(langue, { sensitivity: 'base', numeric: true })
+  return [...rapports].sort((a, b) => compare(titreRapport(a, langue), titreRapport(b, langue)))
+}
 
 /** À qui s'adresse le tableau de bord, dans la langue demandée (facultatif). */
 export const publicRapport = (rapport, langue) =>

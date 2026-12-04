@@ -300,11 +300,8 @@
   }
 }
 
-/* Grille : entités à gauche, colonne personnelle à droite */
-.acc-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
-  gap: 1.5rem;
+/* Les entités du Groupe, sous le bandeau */
+.acc-section {
   margin-top: 2rem;
 }
 
@@ -529,64 +526,6 @@
   transition: transform 0.15s;
 }
 
-/* Colonne personnelle */
-.acc-colonne {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding-top: 2.4rem;
-}
-
-.acc-carte {
-  padding: 1.15rem 1.25rem;
-  background: var(--surface);
-  border: 1px solid var(--bord-carte);
-  border-radius: 14px;
-  box-shadow: var(--ombre-carte);
-  scroll-margin-top: calc(var(--entete) + 1rem);
-
-  h2 {
-    margin-bottom: 0.75rem;
-    font-size: 1.05rem;
-    font-weight: 650;
-  }
-}
-
-.acc-vide {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 1.1rem 0.75rem;
-  font-size: 0.9rem;
-  color: var(--gris);
-  text-align: center;
-  background: linear-gradient(180deg, rgba(53, 137, 203, 0.05), rgba(53, 137, 203, 0.02));
-  border: 1px dashed rgba(53, 137, 203, 0.25);
-  border-radius: 10px;
-
-  .icone {
-    color: var(--ciel);
-  }
-}
-
-.acc-acces p {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  font-size: 0.9rem;
-  color: var(--gris);
-
-  & + p {
-    margin-top: 0.6rem;
-  }
-
-  .icone {
-    margin-top: 0.1rem;
-    color: var(--lien);
-  }
-}
-
 /* ---------- Pied de page : signature du service, à droite ---------- */
 .acc-pied {
   display: flex;
@@ -630,19 +569,6 @@
     .acc-contenu {
       margin-left: max(0px, (100% - var(--contenu-max)) / 2);
     }
-  }
-}
-
-/* ---------- Écrans moyens : la colonne personnelle passe dessous ---------- */
-@media (max-width: 1280px) {
-  .acc-grille {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .acc-colonne {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-    padding-top: 0;
   }
 }
 
@@ -858,15 +784,6 @@
 
   .acc-bouton-organisation {
     box-shadow: none;
-
-    .icone {
-      color: var(--lien);
-    }
-  }
-
-  .acc-vide {
-    background: linear-gradient(180deg, rgba(90, 168, 236, 0.07), rgba(90, 168, 236, 0.02));
-    border-color: rgba(90, 168, 236, 0.25);
 
     .icone {
       color: var(--lien);

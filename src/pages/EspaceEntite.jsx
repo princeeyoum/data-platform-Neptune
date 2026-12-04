@@ -2,7 +2,9 @@
  * ESPACE D'UNE ENTITÉ : un parcours en trois étapes, chacune à sa propre adresse.
  *
  *   /entite/no                   1. les directions de l'entité (comme dans l'organigramme)
- *   /entite/no/dcg               2. les tableaux de bord de la direction choisie
+ *   /entite/no/dcg               2. les tableaux de bord de la direction choisie, par ordre
+ *                                   alphabétique, avec une recherche sur leur nom (français
+ *                                   ou anglais, quelle que soit la langue affichée)
  *   /entite/no/dcg/principal     3. le tableau de bord, sur toute la page
  *
  * Les tableaux de bord sans direction sont rangés sous « Vue d'ensemble »
@@ -25,6 +27,7 @@ import { useTranslation } from 'react-i18next'
 
 import Icone from 'src/composants/Icone'
 import BarrePage from 'src/composants/BarrePage'
+import ChampRecherche, { Surligne } from 'src/composants/ChampRecherche'
 import { ChargementRapport, MessageRapport } from 'src/composants/EtatsRapport'
 import RapportLien from 'src/composants/RapportLien'
 import { ENTITES } from 'src/donnees/entites'
@@ -35,6 +38,7 @@ import {
   espaceDirect,
   estRelie,
   parLien,
+  parOrdreAlphabetique,
   publicRapport,
   rapportDe,
   rapportsDe,
@@ -42,9 +46,11 @@ import {
   rubriquesDe,
   titreRapport,
 } from 'src/donnees/rapports'
+import { contientTout, motsDe } from 'src/donnees/recherche'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
 import { INTEGRATION_SERVEUR } from 'src/auth/serveur'
+import { autreLangue } from 'src/i18n'
 import './EspaceEntite.css'
 
 const chargerLecteur = () => import('src/composants/RapportPowerBI')
@@ -53,6 +59,16 @@ const RapportPowerBI = lazy(chargerLecteur)
 /** Quand le navigateur n'a rien de plus urgent (Safari : après un court délai). */
 const auRepos = (fonction) =>
   window.requestIdleCallback ? window.requestIdleCallback(fonction) : setTimeout(fonction, 1200)
+
+/** La recherche apparaît à partir de ce nombre de tableaux de bord dans la liste. */
+const RECHERCHE_A_PARTIR_DE = 2
+
+/** Flèche ronde des tuiles et des cartes : elle se colore au survol. */
+const Fleche = () => (
+  <span className="esp-fleche" aria-hidden="true">
+    <Icone nom="chevron" taille={16} />
+  </span>
+)
 
 /** Pastille d'une rubrique : le sigle de la direction, ou un pictogramme pour la vue d'ensemble. */
 const Pastille = ({ rubrique }) =>
@@ -72,8 +88,12 @@ const EspaceEntite = () => {
   const { t, i18n } = useTranslation()
   const { utilisateur } = useAuth()
   const [essai, setEssai] = useState(0) // « Réessayer » recharge le rapport
+  // Recherche dans la liste des tableaux de bord : retrouvée au retour d'un tableau de bord,
+  // oubliée en changeant de liste (`ou` : la liste où elle a été saisie)
+  const [recherche, setRecherche] = useState({ ou: '', texte: '' })
   const titreRef = useRef(null)
   const cadreRef = useRef(null)
+  const champRef = useRef(null)
 
   // Nouvelle étape : le focus va sur son titre (sans faire défiler)
   useEffect(() => {
@@ -137,10 +157,12 @@ const EspaceEntite = () => {
     return (
       <>
         <header className="esp-entete">
-          <h2 ref={titreRef} tabIndex={-1}>
-            {t('espace.directionsTitre', { entite: entite.nom })}
-          </h2>
-          <p>{t('espace.directionsTexte')}</p>
+          <div className="esp-entete-texte">
+            <h2 ref={titreRef} tabIndex={-1}>
+              {t('espace.directionsTitre', { entite: entite.nom })}
+            </h2>
+            <p>{t('espace.directionsTexte')}</p>
+          </div>
         </header>
         <ul className="esp-grille">
           {rubriques.map((r, i) => (
@@ -149,9 +171,11 @@ const EspaceEntite = () => {
                 <Pastille rubrique={r} />
                 <span className="esp-tuile-texte">
                   <b>{nomRubrique(r)}</b>
-                  <span>{nombreTableaux(r)}</span>
+                  <span className={r.rapports.length ? 'esp-compte' : 'esp-compte-vide'}>
+                    {nombreTableaux(r)}
+                  </span>
                 </span>
-                <Icone nom="chevron" taille={18} className="esp-tuile-fleche" />
+                <Fleche />
               </Link>
             </li>
           ))}
@@ -167,64 +191,127 @@ const EspaceEntite = () => {
   }
 
   // ---------- Étape 2 : les tableaux de bord de la direction ----------
-  const etapeTableaux = () => (
-    <>
-      {directe ? (
-        <header className="esp-entete">
-          <h2 ref={titreRef} tabIndex={-1}>
-            {t('espace.tableauxTitre', { entite: entite.nom })}
-          </h2>
-          <p>{nombreTableaux(rubrique)}</p>
-        </header>
-      ) : (
-        <header className="esp-entete esp-entete-rubrique" style={{ '--d': rubrique.couleur }}>
-          <Pastille rubrique={rubrique} />
-          <div>
+  const etapeTableaux = () => {
+    const langue = i18n.language
+    const autre = autreLangue(langue)
+    const tous = parOrdreAlphabetique(rubrique.rapports, langue)
+
+    // Recherche sur le nom, dans les deux langues : un tableau de bord trouvé par son titre
+    // dans l'autre langue montre aussi ce titre, sous le sien
+    const ici = `${entite.cle}/${rubrique.cle}`
+    const texte = recherche.ou === ici ? recherche.texte : ''
+    const chercher = (valeur) => setRecherche({ ou: ici, texte: valeur })
+    const mots = motsDe(texte)
+    const resultats = tous.flatMap((r) => {
+      const titre = titreRapport(r, langue)
+      if (contientTout(titre, mots)) return [{ r, titre }]
+      const titreAutre = titreRapport(r, autre)
+      return contientTout(titreAutre, mots) ? [{ r, titre, titreAutre }] : []
+    })
+
+    const avecRecherche = tous.length >= RECHERCHE_A_PARTIR_DE
+    const enRecherche = mots.length > 0
+    let resume = nombreTableaux(rubrique)
+    if (enRecherche) {
+      resume = resultats.length
+        ? t('espace.resultats', { count: resultats.length, total: tous.length })
+        : t('espace.aucunResultat')
+    }
+    const couleur = rubrique.couleur ?? entite.couleur
+
+    return (
+      <>
+        <header
+          className={`esp-entete${directe ? '' : ' esp-entete-rubrique'}`}
+          style={directe ? undefined : { '--d': couleur }}
+        >
+          {!directe && <Pastille rubrique={rubrique} />}
+          <div className="esp-entete-texte">
             <h2 ref={titreRef} tabIndex={-1}>
-              {nomRubrique(rubrique)}
+              {directe ? t('espace.tableauxTitre', { entite: entite.nom }) : nomRubrique(rubrique)}
             </h2>
-            <p>{nombreTableaux(rubrique)}</p>
+            <p aria-live="polite">{resume}</p>
           </div>
+          {avecRecherche && (
+            <ChampRecherche
+              ref={champRef}
+              className="esp-recherche"
+              valeur={texte}
+              onChange={chercher}
+              libelle={t('espace.recherche')}
+              indication={t('espace.rechercheIndication')}
+              libelleEffacer={t('espace.effacerRecherche')}
+              controle={resultats.length ? 'esp-tableaux' : undefined}
+            />
+          )}
         </header>
-      )}
-      {rubrique.rapports.length > 0 ? (
-        <ul className="esp-grille esp-grille-tableaux">
-          {rubrique.rapports.map((r, i) => (
-            <li key={r.cle} style={{ '--d': rubrique.couleur ?? entite.couleur, '--i': i }}>
-              <Link to={`${base}/${rubrique.cle}/${r.cle}`} className="esp-carte" viewTransition>
-                {/* Aperçu stylisé (décoratif), aux couleurs de la direction */}
-                <span className="esp-apercu" aria-hidden="true">
-                  {[0, 1, 2, 3, 4, 5].map((n) => (
-                    <i key={n} />
-                  ))}
-                </span>
-                <span className="esp-carte-corps">
-                  <span className="esp-carte-titre">
-                    <b>{titreRapport(r, i18n.language)}</b>
+
+        {tous.length === 0 && (
+          <div className="esp-a-venir">
+            <Icone nom="graphique" taille={22} />
+            <p>{t('espace.aucunTableau')}</p>
+          </div>
+        )}
+
+        {tous.length > 0 && resultats.length === 0 && (
+          <div className="esp-a-venir esp-sans-resultat">
+            <Icone nom="loupe" taille={22} />
+            <p>{t('espace.aucunResultatTexte', { recherche: texte.trim() })}</p>
+            <button
+              type="button"
+              className="esp-bouton"
+              onClick={() => {
+                chercher('')
+                champRef.current?.focus()
+              }}
+            >
+              {t('espace.effacerRecherche')}
+            </button>
+          </div>
+        )}
+
+        {resultats.length > 0 && (
+          <ul id="esp-tableaux" className="esp-grille esp-grille-tableaux">
+            {resultats.map(({ r, titre, titreAutre }, i) => (
+              <li key={r.cle} style={{ '--d': couleur, '--i': i }}>
+                <Link to={`${base}/${rubrique.cle}/${r.cle}`} className="esp-carte" viewTransition>
+                  <span className="esp-carte-icone" aria-hidden="true">
+                    <Icone nom="graphique" taille={20} />
+                  </span>
+                  <span className="esp-carte-texte">
+                    <b className="esp-carte-nom">
+                      <Surligne texte={titre} mots={mots} />
+                    </b>
+                    {titreAutre && (
+                      <span className="esp-carte-autre">
+                        <abbr title={t(`espace.titreAutreLangue.${autre}`)}>
+                          {autre.toUpperCase()}
+                        </abbr>
+                        <span lang={autre}>
+                          <Surligne texte={titreAutre} mots={mots} />
+                        </span>
+                      </span>
+                    )}
                     {r.public && (
                       <span className="esp-carte-public">
                         <Icone nom="utilisateur" taille={14} />
-                        {publicRapport(r, i18n.language)}
+                        {publicRapport(r, langue)}
                       </span>
                     )}
                   </span>
-                  <span className={`esp-statut${estRelie(r) ? ' esp-statut-pret' : ''}`}>
-                    {estRelie(r) ? t('espace.ouvrir') : t('espace.aVenir')}
-                    <Icone nom="chevron" taille={16} />
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="esp-a-venir">
-          <Icone nom="graphique" taille={22} />
-          <p>{t('espace.aucunTableau')}</p>
-        </div>
-      )}
-    </>
-  )
+                  {estRelie(r) ? (
+                    <Fleche />
+                  ) : (
+                    <span className="esp-carte-bientot">{t('espace.aVenir')}</span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
+    )
+  }
 
   // ---------- Étape 3 : le tableau de bord ----------
   const etapeRapport = () => {

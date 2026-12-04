@@ -1,0 +1,96 @@
+/* ---------- Champ de recherche (src/composants/ChampRecherche.jsx) ---------- */
+.recherche {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 100%;
+    height: 2.6rem;
+    padding: 0 2.5rem 0 2.55rem;
+    /* 16 px au moins : Safari (iPhone) ne zoome pas sur le champ */
+    font-size: 1rem;
+    color: var(--encre);
+    background: var(--surface);
+    border: 1px solid var(--trait);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(28, 63, 122, 0.05);
+    -webkit-appearance: none;
+    appearance: none;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+
+    &::placeholder {
+      color: var(--gris-clair);
+      opacity: 1;
+    }
+
+    /* La croix du navigateur est remplacée par la nôtre, identique partout */
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: color-mix(in srgb, var(--ciel) 45%, var(--trait));
+      }
+    }
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--ciel);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ciel) 22%, transparent);
+    }
+  }
+}
+
+.recherche-loupe {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--gris-clair);
+  pointer-events: none;
+}
+
+.recherche:focus-within .recherche-loupe {
+  color: var(--lien);
+}
+
+.recherche-effacer {
+  position: absolute;
+  right: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--gris);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--encre);
+      background: var(--fond);
+    }
+  }
+
+  &:active {
+    background: var(--fond);
+  }
+}
+
+/* Les mots trouvés, dans les résultats */
+.surligne {
+  padding: 0 0.05em;
+  color: inherit;
+  background: color-mix(in srgb, var(--d, var(--ciel)) 24%, transparent);
+  border-radius: 3px;
+}

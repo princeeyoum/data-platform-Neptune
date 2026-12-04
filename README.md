@@ -3,14 +3,14 @@
 Point d'entrée unique vers les tableaux de bord du Groupe (Neptune Oil, PSL, ABC Finance,
 CTF, TITIMA SA, Maithé Food), aux couleurs de Neptune Holding Co.
 
-| Page                | Adresse                                  | Contenu                                                                                                     |
-| ------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Connexion           | `/connexion`                             | Compte professionnel Microsoft (Entra ID) ; accès de démonstration                                          |
-| Accueil             | `/`                                      | Bandeau d'accueil, les entités (accès à leur espace), favoris et récemment consultés (vides pour l'instant) |
-| Organisation        | `/organisation/<entite>`                 | Le PDG, les entités, les directions de l'entité choisie (chacune ouvre ses tableaux de bord)                |
-| Espace d'une entité | `/entite/<entite>`                       | 1. Les directions de l'entité                                                                               |
-|                     | `/entite/<entite>/<direction>`           | 2. Les tableaux de bord de la direction (`ensemble` : vue d'ensemble de l'entité)                           |
-|                     | `/entite/<entite>/<direction>/<tableau>` | 3. Le tableau de bord Power BI sur toute la page (plein écran possible)                                     |
+| Page                | Adresse                                  | Contenu                                                                                                                                                              |
+| ------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Connexion           | `/connexion`                             | Compte professionnel Microsoft (Entra ID) ; accès de démonstration                                                                                                   |
+| Accueil             | `/`                                      | Bandeau d'accueil, puis les entités du Groupe (accès à leur espace)                                                                                                  |
+| Organisation        | `/organisation/<entite>`                 | Le PDG, les entités, les directions de l'entité choisie (chacune ouvre ses tableaux de bord)                                                                         |
+| Espace d'une entité | `/entite/<entite>`                       | 1. Les directions de l'entité                                                                                                                                        |
+|                     | `/entite/<entite>/<direction>`           | 2. Les tableaux de bord de la direction, par ordre alphabétique, avec une recherche sur leur nom en français ou en anglais (`ensemble` : vue d'ensemble de l'entité) |
+|                     | `/entite/<entite>/<direction>/<tableau>` | 3. Le tableau de bord Power BI sur toute la page (plein écran possible)                                                                                              |
 
 L'organisation et l'espace d'une entité ont la même barre : « Retour » (à l'étape
 précédente), langue, clair / sombre et menu du compte ; le fil d'Ariane, dessous, mène à
@@ -49,8 +49,10 @@ portail>/` et `http://localhost:3100/` pour le poste de développement).
   La page de connexion les affiche en clair dans le volet « Compte de démonstration », replié
   sous la connexion Microsoft : **videz-les avant toute mise en ligne** (le volet disparaît
   alors).
-- **Langue** : bouton FR | EN en haut à droite de chaque page, mémorisé dans le
-  navigateur. Textes dans `src/i18n/fr.js` et `src/i18n/en.js` (mêmes clés).
+- **Langue** : le portail s'ouvre toujours en français. Le bouton FR | EN, en haut à droite
+  de chaque page, passe en anglais pour la session (le choix tient au rechargement de la
+  page, pas à une nouvelle visite). Textes dans `src/i18n/fr.js` et `src/i18n/en.js`
+  (mêmes clés).
 
 ## Tableaux de bord Power BI
 
