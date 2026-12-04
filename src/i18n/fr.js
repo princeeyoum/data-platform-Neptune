@@ -80,6 +80,7 @@ export default {
     },
     directionsTitre: 'Directions',
     directions: {
+      dg: 'Direction Générale',
       dag: 'Direction des Affaires Générales',
       daj: 'Direction des Affaires Juridiques',
       dai: 'Direction de l’Audit Interne',
@@ -136,6 +137,7 @@ export default {
     erreurTitre: 'Le rapport n’a pas pu être affiché',
     erreurTexte: 'Vérifiez que vous avez accès à ce rapport dans Power BI, puis réessayez.',
     reessayer: 'Réessayer',
+    lienInvalide: 'Le lien de ce tableau de bord n’est pas une adresse Power BI valide.',
   },
   accueil: {
     ouvrirMenu: 'Ouvrir le menu',

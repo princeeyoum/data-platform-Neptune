@@ -14,11 +14,27 @@
  *     titre: { fr: 'Suivi budgétaire', en: 'Budget tracking' },
  *     espace: '',                // identifiant de l'espace de travail Power BI
  *     rapport: '',               // identifiant du rapport
+ *     lien: '',                  // OU lien d'intégration (prototype, voir plus bas)
  *   }
  *
- * Les deux identifiants se lisent dans l'adresse du rapport ouvert dans Power BI :
- *   https://app.powerbi.com/groups/<espace>/reports/<rapport>/…
- * Tant qu'ils sont vides, le portail affiche le tableau de bord « Bientôt disponible ».
+ * Deux façons de relier un tableau de bord à Power BI :
+ *
+ * 1. Intégration « pour votre organisation » (production) : `espace` et `rapport`, lus dans
+ *    l'adresse du rapport ouvert dans Power BI :
+ *      https://app.powerbi.com/groups/<espace>/reports/<rapport>/…
+ *    Le portail affiche le rapport avec le jeton de la personne connectée avec Microsoft
+ *    (inscription d'application Entra ID nécessaire, voir README).
+ *
+ * 2. Lien d'intégration (prototype, sans inscription d'application) : `lien`, l'adresse
+ *    donnée par Power BI dans Fichier › Incorporer le rapport :
+ *    - « Site web ou portail » (https://app.powerbi.com/reportEmbed?reportId=…&autoAuth=true
+ *      &ctid=…) : chaque personne se connecte à Power BI dans le cadre du rapport et le voit
+ *      avec ses droits ; c'est le lien à privilégier ;
+ *    - « Publier sur le web » (https://app.powerbi.com/view?r=…) : rapport PUBLIC, visible
+ *      par quiconque a le lien, sans connexion ; jamais pour des données confidentielles.
+ *    Le lien est affiché pour tous, compte de démonstration compris.
+ *
+ * Sans `lien` ni identifiants, le portail affiche le tableau de bord « Bientôt disponible ».
  *
  * MAQUETTE : une « Synthèse » par entité et un tableau de bord FICTIF par direction
  * (`fictif(entite, direction)`, titre selon la direction), tous sans identifiants. Pour un
@@ -109,6 +125,16 @@ export const RAPPORTS = [
 
   // ---------- Maithé Food ----------
   synthese('mai'),
+  {
+    entite: 'mai',
+    direction: 'dg',
+    cle: 'ventes',
+    titre: { fr: 'Statistique des ventes', en: 'Sales statistics' },
+    espace: '7dc3c816-fadd-4671-9e50-7928d087c056',
+    rapport: '4241958e-7bee-4129-aebe-727e547901c6',
+    // Prototype : lien « Site web ou portail » (à retirer une fois l'inscription Entra ID faite)
+    lien: 'https://app.powerbi.com/reportEmbed?reportId=4241958e-7bee-4129-aebe-727e547901c6&autoAuth=true&ctid=41f703ef-5d36-43ba-901e-d9d6c90a5abd',
+  },
   fictif('mai', 'dco'),
   fictif('mai', 'df'),
   fictif('mai', 'drh'),
@@ -145,8 +171,11 @@ export const rubriqueParCle = (entite, cle) => rubriquesDe(entite).find((r) => r
 export const rapportDe = (entite, rubrique, cle) =>
   RAPPORTS.find((r) => r.entite === entite && rubriqueDe(r) === rubrique && r.cle === cle)
 
-/** Le tableau de bord est-il relié à Power BI (ses deux identifiants sont renseignés) ? */
-export const estRelie = (rapport) => Boolean(rapport.espace && rapport.rapport)
+/** Le tableau de bord s'affiche-t-il par un lien d'intégration (prototype) ? */
+export const parLien = (rapport) => Boolean(rapport.lien)
+
+/** Le tableau de bord est-il relié à Power BI (lien d'intégration ou identifiants) ? */
+export const estRelie = (rapport) => parLien(rapport) || Boolean(rapport.espace && rapport.rapport)
 
 /** Titre du tableau de bord dans la langue demandée (français à défaut). */
 export const titreRapport = (rapport, langue) => rapport.titre[langue] ?? rapport.titre.fr

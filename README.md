@@ -89,6 +89,13 @@ d'identifiants : le portail les affiche « Bientôt disponible ». Les identifia
 Le compte de démonstration n'a pas de jeton Power BI : il voit les tableaux de bord listés,
 avec une invitation à se connecter avec Microsoft.
 
+**Prototype : liens d'intégration.** En attendant l'inscription d'application, un tableau
+de bord peut être relié par le champ `lien` de `rapports.js` : l'adresse que donne Power BI
+dans Fichier › Incorporer le rapport › **Site web ou portail** (chaque personne se connecte à
+Power BI dans le cadre du rapport et le voit avec ses droits). Le lien « Publier sur le
+web » marche aussi, mais rend le rapport public : jamais pour des données confidentielles.
+Un lien s'affiche pour tous, compte de démonstration compris.
+
 ## Organisation du code
 
 ```text
@@ -104,7 +111,8 @@ src/
   composants/            éléments réutilisés : BarrePage (barre et fil d'Ariane des pages du
                          parcours), MenuCompte (identité, déconnexion), Icone,
                          SelecteurLangue, BasculeTheme, Signature, RapportPowerBI (chargé à
-                         la demande) et EtatsRapport (chargement, messages), MosaiqueGroupe
+                         la demande), RapportLien (lien d'intégration, prototype) et
+                         EtatsRapport (chargement, messages), MosaiqueGroupe
                          (vitrine de la page de connexion), LignesDeFlux (lignes du fond)
   donnees/               le contenu métier, sans affichage
     entites.js           les entités du Groupe : nom, logo, couleur (dans l'ordre d'affichage)

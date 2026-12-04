@@ -21,11 +21,13 @@ import { useTranslation } from 'react-i18next'
 import Icone from 'src/composants/Icone'
 import BarrePage from 'src/composants/BarrePage'
 import { ChargementRapport, MessageRapport } from 'src/composants/EtatsRapport'
+import RapportLien from 'src/composants/RapportLien'
 import { ENTITES } from 'src/donnees/entites'
 import { organisationDe } from 'src/donnees/organisation'
 import {
   VUE_ENSEMBLE,
   estRelie,
+  parLien,
   rapportDe,
   rapportsDe,
   rubriqueParCle,
@@ -69,9 +71,10 @@ const EspaceEntite = () => {
     titreRef.current?.focus({ preventScroll: true })
   }, [pathname])
 
-  // Lecteur Power BI préchargé si cet espace a des rapports à afficher
+  // Lecteur Power BI préchargé si cet espace a des rapports à afficher avec le jeton
+  // Microsoft (les liens d'intégration n'en ont pas besoin)
   const aDesRapports =
-    utilisateur.mode !== MODE_DEMO && rapportsDe(cleEntite).some((r) => estRelie(r))
+    utilisateur.mode !== MODE_DEMO && rapportsDe(cleEntite).some((r) => estRelie(r) && !parLien(r))
   useEffect(() => {
     if (aDesRapports) auRepos(chargerLecteur)
   }, [aDesRapports])
@@ -90,7 +93,9 @@ const EspaceEntite = () => {
     r.cle === VUE_ENSEMBLE ? t('espace.vueEnsemble') : t(`organisation.directions.${r.cle}`)
   const nombreTableaux = (r) =>
     r.rapports.length ? t('espace.nbTableaux', { count: r.rapports.length }) : t('espace.aVenir')
-  const affichable = Boolean(rapport) && estRelie(rapport) && utilisateur.mode !== MODE_DEMO
+  // Un lien d'intégration s'affiche pour tous ; le jeton Microsoft exige la connexion Microsoft
+  const affichable =
+    Boolean(rapport) && estRelie(rapport) && (parLien(rapport) || utilisateur.mode !== MODE_DEMO)
 
   // ---------- Étape 1 : les directions ----------
   const etapeDirections = () => {
@@ -188,6 +193,14 @@ const EspaceEntite = () => {
           icone="cadenas"
           titre={t('rapport.demoTitre')}
           texte={t('rapport.demoTexte')}
+        />
+      )
+    } else if (parLien(rapport)) {
+      contenu = (
+        <RapportLien
+          key={rapport.lien}
+          lien={rapport.lien}
+          titre={titreRapport(rapport, i18n.language)}
         />
       )
     } else {

@@ -76,6 +76,7 @@ export default {
     },
     directionsTitre: 'Departments',
     directions: {
+      dg: 'General Management',
       dag: 'General Affairs Department',
       daj: 'Legal Affairs Department',
       dai: 'Internal Audit Department',
@@ -132,6 +133,7 @@ export default {
     erreurTitre: 'The report could not be displayed',
     erreurTexte: 'Check that you have access to this report in Power BI, then try again.',
     reessayer: 'Try again',
+    lienInvalide: 'The link for this dashboard is not a valid Power BI address.',
   },
   accueil: {
     ouvrirMenu: 'Open menu',
