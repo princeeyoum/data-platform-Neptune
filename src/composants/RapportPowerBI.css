@@ -1,8 +1,19 @@
 /* ---------- Rapport Power BI : cadre, chargement, messages ---------- */
+/* Le rapport s'affiche toujours sur blanc, quel que soit le thème du portail : les rapports
+   sont conçus sur fond clair, et leurs pages transparentes (BackgroundType.Transparent)
+   laissent voir ce fond. Le chargement reste clair aussi, sans changement de fond à
+   l'apparition du rapport. Les messages (bientôt disponible, erreur) suivent le thème. */
 .pbi {
+  --surface: #fff;
+  --gris: #56637d;
+  --trait: #d8dfea;
+  --marine-logo: #22529a;
+
   position: relative;
   width: 100%;
   height: 100%;
+  background: #fff;
+  color-scheme: light;
 }
 
 .pbi-cadre {

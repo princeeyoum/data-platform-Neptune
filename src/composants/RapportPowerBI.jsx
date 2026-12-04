@@ -79,6 +79,7 @@ const RapportPowerBI = ({ espace, rapport, onReessayer }) => {
         tokenType: models.TokenType.Aad,
         settings: {
           panes: { filters: { visible: false }, pageNavigation: { visible: true } },
+          // Pages transparentes sur le fond blanc du cadre (RapportPowerBI.css), même en sombre
           background: models.BackgroundType.Transparent,
           localeSettings: { language: i18n.language, formatLocale: locale() },
         },
