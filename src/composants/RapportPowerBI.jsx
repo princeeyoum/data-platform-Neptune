@@ -9,33 +9,21 @@
  * - La langue du rapport est celle du portail au chargement (la page recharge le
  *   composant quand la langue change).
  *
- * Exporte aussi <MessageRapport>, le panneau utilisé pour tous les messages à la place
- * d'un rapport (bientôt disponible, démonstration, erreur).
+ * Ce module (et la bibliothèque Power BI) est chargé à la demande par la page de l'espace ;
+ * l'indicateur de chargement et les messages sont dans EtatsRapport.jsx.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PowerBIEmbed } from 'powerbi-client-react'
 import { models } from 'powerbi-client'
 
-import Icone from 'src/composants/Icone'
+import { ChargementRapport, MessageRapport } from 'src/composants/EtatsRapport'
 import { jetonPowerBI } from 'src/auth/microsoft'
 import { locale } from 'src/i18n'
 import './RapportPowerBI.css'
 
 /** Le jeton est renouvelé 5 minutes avant son expiration. */
 const MARGE_RENOUVELLEMENT = 5 * 60 * 1000
-
-/** Panneau affiché à la place d'un rapport. */
-export const MessageRapport = ({ icone, titre, texte, ton = 'info', children }) => (
-  <div className={`pbi-message pbi-message-${ton}`}>
-    <span className="pbi-message-icone" aria-hidden="true">
-      <Icone nom={icone} taille={28} />
-    </span>
-    <b>{titre}</b>
-    {texte && <p>{texte}</p>}
-    {children}
-  </div>
-)
 
 const RapportPowerBI = ({ espace, rapport, onReessayer }) => {
   const { t, i18n } = useTranslation()
@@ -131,12 +119,7 @@ const RapportPowerBI = ({ espace, rapport, onReessayer }) => {
           }}
         />
       )}
-      {etat === 'chargement' && (
-        <div className="pbi-chargement" role="status">
-          <span className="pbi-roue" aria-hidden="true" />
-          {t('rapport.chargement')}
-        </div>
-      )}
+      {etat === 'chargement' && <ChargementRapport />}
     </div>
   )
 }

@@ -54,7 +54,7 @@ export default {
   organisation: {
     titre: 'Group organisation',
     sousTitre: 'Neptune Holding Co., its companies and their departments',
-    fermer: 'Close Group organisation',
+    retour: 'Back to home',
     ouvrir: 'Group organisation',
     voirEntite: 'View {{entite}} organisation',
     pdg: {
@@ -90,15 +90,28 @@ export default {
       pe: 'Petro Express',
     },
   },
-  espace: {
+  // Bar of the journey pages (src/composants/BarrePage.jsx)
+  navigation: {
     accueil: 'Home',
     retour: 'Back',
+    ariane: 'Breadcrumb',
+  },
+  // Account menu, top right of every page (src/composants/MenuCompte.jsx)
+  compte: {
+    ouvrir: 'My account: {{nom}}',
+    demo: 'Demo account',
+    modeDemo: 'Demo mode',
+    accesMicrosoft: 'Secure Microsoft sign-in',
+    accesDemo: 'Demo session, no data',
+    seDeconnecter: 'Sign out',
+    deconnexion: 'Signing out…',
+  },
+  espace: {
     retourVers: {
       directions: 'Back to home',
       tableaux: 'Back to departments',
       rapport: 'Back to the department’s dashboards',
     },
-    ariane: 'Breadcrumb',
     vueEnsemble: 'Overview',
     directionsTitre: '{{entite}} departments',
     directionsTexte: 'Choose a department to see its dashboards.',
@@ -125,9 +138,6 @@ export default {
     fermerMenu: 'Close menu',
     masquerMenu: 'Hide menu',
     afficherMenu: 'Show menu',
-    seDeconnecter: 'Sign out',
-    compteDemo: 'Demo account',
-    modeDemo: 'Demo mode',
     menu: {
       principal: 'Main menu',
       navigation: 'Navigation',

@@ -11,22 +11,23 @@
  * titre (lecteurs d'écran, clavier).
  *
  * Données : src/donnees/rapports.js (catalogue) et organisation.js (directions).
- * Page chargée à la demande : la bibliothèque Power BI n'alourdit pas l'accueil.
+ * La bibliothèque Power BI, lourde, est chargée à part : téléchargée en arrière-plan dès
+ * l'ouverture d'un espace qui a des rapports reliés, elle est prête quand on en ouvre un.
  */
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
 import Icone from 'src/composants/Icone'
-import BasculeTheme from 'src/composants/BasculeTheme'
-import SelecteurLangue from 'src/composants/SelecteurLangue'
-import RapportPowerBI, { MessageRapport } from 'src/composants/RapportPowerBI'
+import BarrePage from 'src/composants/BarrePage'
+import { ChargementRapport, MessageRapport } from 'src/composants/EtatsRapport'
 import { ENTITES } from 'src/donnees/entites'
 import { organisationDe } from 'src/donnees/organisation'
 import {
   VUE_ENSEMBLE,
   estRelie,
   rapportDe,
+  rapportsDe,
   rubriqueParCle,
   rubriquesDe,
   titreRapport,
@@ -34,6 +35,13 @@ import {
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
 import './EspaceEntite.css'
+
+const chargerLecteur = () => import('src/composants/RapportPowerBI')
+const RapportPowerBI = lazy(chargerLecteur)
+
+/** Quand le navigateur n'a rien de plus urgent (Safari : après un court délai). */
+const auRepos = (fonction) =>
+  window.requestIdleCallback ? window.requestIdleCallback(fonction) : setTimeout(fonction, 1200)
 
 /** Pastille d'une rubrique : le sigle de la direction, ou un pictogramme pour la vue d'ensemble. */
 const Pastille = ({ rubrique }) =>
@@ -60,6 +68,13 @@ const EspaceEntite = () => {
   useEffect(() => {
     titreRef.current?.focus({ preventScroll: true })
   }, [pathname])
+
+  // Lecteur Power BI préchargé si cet espace a des rapports à afficher
+  const aDesRapports =
+    utilisateur.mode !== MODE_DEMO && rapportsDe(cleEntite).some((r) => estRelie(r))
+  useEffect(() => {
+    if (aDesRapports) auRepos(chargerLecteur)
+  }, [aDesRapports])
 
   const entite = ENTITES.find((e) => e.cle === cleEntite)
   if (!entite) return <Navigate to="/" replace />
@@ -92,7 +107,7 @@ const EspaceEntite = () => {
         <ul className="esp-grille">
           {rubriques.map((r, i) => (
             <li key={r.cle} style={{ '--d': r.couleur ?? entite.couleur, '--i': i }}>
-              <Link to={`${base}/${r.cle}`} className="esp-tuile">
+              <Link to={`${base}/${r.cle}`} className="esp-tuile" viewTransition>
                 <Pastille rubrique={r} />
                 <span className="esp-tuile-texte">
                   <b>{nomRubrique(r)}</b>
@@ -129,7 +144,7 @@ const EspaceEntite = () => {
         <ul className="esp-grille esp-grille-tableaux">
           {rubrique.rapports.map((r, i) => (
             <li key={r.cle} style={{ '--d': rubrique.couleur ?? entite.couleur, '--i': i }}>
-              <Link to={`${base}/${rubrique.cle}/${r.cle}`} className="esp-carte">
+              <Link to={`${base}/${rubrique.cle}/${r.cle}`} className="esp-carte" viewTransition>
                 {/* Aperçu stylisé (décoratif), aux couleurs de la direction */}
                 <span className="esp-apercu" aria-hidden="true">
                   {[0, 1, 2, 3, 4, 5].map((n) => (
@@ -177,13 +192,21 @@ const EspaceEntite = () => {
       )
     } else {
       contenu = (
-        <RapportPowerBI
-          // Nouvelle langue ou « Réessayer » : le rapport est rechargé
-          key={`${i18n.language}-${essai}`}
-          espace={rapport.espace}
-          rapport={rapport.rapport}
-          onReessayer={() => setEssai((n) => n + 1)}
-        />
+        <Suspense
+          fallback={
+            <div className="pbi">
+              <ChargementRapport />
+            </div>
+          }
+        >
+          <RapportPowerBI
+            // Nouvelle langue ou « Réessayer » : le rapport est rechargé
+            key={`${i18n.language}-${essai}`}
+            espace={rapport.espace}
+            rapport={rapport.rapport}
+            onReessayer={() => setEssai((n) => n + 1)}
+          />
+        </Suspense>
       )
     }
     return (
@@ -200,75 +223,41 @@ const EspaceEntite = () => {
 
   const etapes = { directions: etapeDirections, tableaux: etapeTableaux, rapport: etapeRapport }
 
+  // Plein écran : seulement là où le navigateur le permet (pas sur iPhone)
+  const pleinEcranPossible = affichable && Boolean(document.fullscreenEnabled)
+
   return (
     <div className={`esp fond-portail esp-etape-${etape}`} style={{ '--c': entite.couleur }}>
-      {/* ---------- Barre : retour à l'étape précédente, entité, langue ---------- */}
-      <header className="esp-barre">
-        <Link
-          to={precedente}
-          className="esp-retour"
-          title={t(`espace.retourVers.${etape}`)}
-          aria-label={t(`espace.retourVers.${etape}`)}
-        >
-          <Icone nom="retour" taille={18} />
-          <span>{t('espace.retour')}</span>
-        </Link>
-
-        <div className="esp-entite">
-          <span className="esp-logo">
-            <img src={entite.logo} alt="" />
-          </span>
-          <div className="esp-entite-texte">
-            <h1>{entite.nom}</h1>
-            <span>{t(`activites.${entite.cle}`)}</span>
-          </div>
-        </div>
-
-        <SelecteurLangue className="esp-langue" />
-        <BasculeTheme />
-
-        {affichable && (
-          <button
-            type="button"
-            className="esp-plein-ecran"
-            onClick={() => cadreRef.current?.requestFullscreen?.()}
-            title={t('rapport.pleinEcran')}
-            aria-label={t('rapport.pleinEcran')}
-          >
-            <Icone nom="pleinEcran" taille={18} />
-          </button>
-        )}
-      </header>
-
-      {/* ---------- Fil d'Ariane : chaque étape passée reste à un clic ---------- */}
-      <nav className="esp-ariane" aria-label={t('espace.ariane')}>
-        <ol>
-          <li>
-            <Link to="/">{t('espace.accueil')}</Link>
-          </li>
-          <li>
-            {rubrique ? (
-              <Link to={base}>{entite.nom}</Link>
-            ) : (
-              <span aria-current="page">{entite.nom}</span>
-            )}
-          </li>
-          {rubrique && (
-            <li>
-              {rapport ? (
-                <Link to={`${base}/${rubrique.cle}`}>{nomRubrique(rubrique)}</Link>
-              ) : (
-                <span aria-current="page">{nomRubrique(rubrique)}</span>
-              )}
-            </li>
-          )}
-          {rapport && (
-            <li>
-              <span aria-current="page">{titreRapport(rapport, i18n.language)}</span>
-            </li>
-          )}
-        </ol>
-      </nav>
+      {/* ---------- Barre (retour à l'étape précédente, entité, langue, thème, compte),
+          puis fil d'Ariane : chaque étape passée reste à un clic ---------- */}
+      <BarrePage
+        retour={{ vers: precedente, libelle: t(`espace.retourVers.${etape}`) }}
+        visuel={{ logo: entite.logo }}
+        titre={entite.nom}
+        sousTitre={t(`activites.${entite.cle}`)}
+        actions={
+          pleinEcranPossible && (
+            <button
+              type="button"
+              className="barre-bouton"
+              onClick={() => cadreRef.current?.requestFullscreen?.()}
+              title={t('rapport.pleinEcran')}
+              aria-label={t('rapport.pleinEcran')}
+            >
+              <Icone nom="pleinEcran" taille={18} />
+            </button>
+          )
+        }
+        ariane={[
+          { libelle: t('navigation.accueil'), vers: '/' },
+          { libelle: entite.nom, vers: rubrique ? base : null },
+          rubrique && {
+            libelle: nomRubrique(rubrique),
+            vers: rapport ? `${base}/${rubrique.cle}` : null,
+          },
+          rapport && { libelle: titreRapport(rapport, i18n.language) },
+        ].filter(Boolean)}
+      />
 
       {/* Une nouvelle adresse = un nouveau contenu, qui apparaît en fondu */}
       <main key={pathname} className="esp-contenu">

@@ -3,16 +3,23 @@
 Point d'entrée unique vers les tableaux de bord du Groupe (Neptune Oil, PSL, ABC Finance,
 CTF, TITIMA SA, Maithé Food), aux couleurs de Neptune Holding Co.
 
-| Page                | Adresse                                  | Contenu                                                                                                                             |
-| ------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Connexion           | `/connexion`                             | Compte professionnel Microsoft (Entra ID) ; accès de démonstration                                                                  |
-| Accueil             | `/`                                      | Bandeau d'accueil, les entités (accès à leur espace), organisation du Groupe, favoris et récemment consultés (vides pour l'instant) |
-| Espace d'une entité | `/entite/<entite>`                       | 1. Les directions de l'entité                                                                                                       |
-|                     | `/entite/<entite>/<direction>`           | 2. Les tableaux de bord de la direction (`ensemble` : vue d'ensemble de l'entité)                                                   |
-|                     | `/entite/<entite>/<direction>/<tableau>` | 3. Le tableau de bord Power BI sur toute la page (plein écran possible)                                                             |
+| Page                | Adresse                                  | Contenu                                                                                                     |
+| ------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Connexion           | `/connexion`                             | Compte professionnel Microsoft (Entra ID) ; accès de démonstration                                          |
+| Accueil             | `/`                                      | Bandeau d'accueil, les entités (accès à leur espace), favoris et récemment consultés (vides pour l'instant) |
+| Organisation        | `/organisation/<entite>`                 | Le PDG, les entités, les directions de l'entité choisie (chacune ouvre ses tableaux de bord)                |
+| Espace d'une entité | `/entite/<entite>`                       | 1. Les directions de l'entité                                                                               |
+|                     | `/entite/<entite>/<direction>`           | 2. Les tableaux de bord de la direction (`ensemble` : vue d'ensemble de l'entité)                           |
+|                     | `/entite/<entite>/<direction>/<tableau>` | 3. Le tableau de bord Power BI sur toute la page (plein écran possible)                                     |
 
-Dans l'espace, le bouton « Retour » ramène à l'étape précédente et le fil d'Ariane à
-n'importe quelle étape.
+L'organisation et l'espace d'une entité ont la même barre : « Retour » (à l'étape
+précédente), langue, clair / sombre et menu du compte ; le fil d'Ariane, dessous, mène à
+n'importe quelle étape. Sur toutes les pages, le menu du compte (l'avatar, en haut à
+droite) permet de se déconnecter.
+
+Navigation : chaque changement de page se fait en fondu enchaîné (View Transitions du
+navigateur) ; une nouvelle page s'ouvre en haut, et le bouton ou geste « retour » rend la
+page précédente à la hauteur où on l'avait laissée.
 
 ## Lancer en local
 
@@ -42,7 +49,7 @@ portail>/` et `http://localhost:3100/` pour le poste de développement).
   La page de connexion les affiche en clair dans le volet « Compte de démonstration », replié
   sous la connexion Microsoft : **videz-les avant toute mise en ligne** (le volet disparaît
   alors).
-- **Langue** : bouton FR | EN en haut à droite (connexion et accueil), mémorisé dans le
+- **Langue** : bouton FR | EN en haut à droite de chaque page, mémorisé dans le
   navigateur. Textes dans `src/i18n/fr.js` et `src/i18n/en.js` (mêmes clés).
 
 ## Tableaux de bord Power BI
@@ -87,14 +94,18 @@ avec une invitation à se connecter avec Microsoft.
 ```text
 src/
   index.jsx              point d'entrée (police, charte, traductions, application)
-  App.jsx                les deux pages et la redirection selon la connexion
+  App.jsx                les pages (routeur), la redirection selon la connexion, la position
+                         de défilement rendue au retour
   styles.css             charte Neptune Holding Co. : couleurs, police, règles communes,
                          fond des pages (.fond-portail), couleurs du thème sombre
   theme.js               thème clair / sombre : choix mémorisé, sinon celui du système
-  pages/                 une page = un .jsx + son .css (Connexion, Accueil, EspaceEntite)
-  composants/            éléments réutilisés : Icone, SelecteurLangue, BasculeTheme, Signature,
-                         Organigramme, RapportPowerBI, MosaiqueGroupe (vitrine de la
-                         page de connexion), LignesDeFlux (lignes du fond)
+  pages/                 une page = un .jsx + son .css (Connexion, Accueil, Organisation,
+                         EspaceEntite)
+  composants/            éléments réutilisés : BarrePage (barre et fil d'Ariane des pages du
+                         parcours), MenuCompte (identité, déconnexion), Icone,
+                         SelecteurLangue, BasculeTheme, Signature, RapportPowerBI (chargé à
+                         la demande) et EtatsRapport (chargement, messages), MosaiqueGroupe
+                         (vitrine de la page de connexion), LignesDeFlux (lignes du fond)
   donnees/               le contenu métier, sans affichage
     entites.js           les entités du Groupe : nom, logo, couleur (dans l'ordre d'affichage)
     organisation.js      référentiel des directions, Direction Générale et directions de chaque entité
@@ -112,7 +123,11 @@ Règles suivies :
 - **Les données sont séparées de l'affichage** (`src/donnees/`) : ajouter une entité ou une
   direction ne touche à aucun composant.
 - **Un composant = un fichier `.jsx` + son `.css`** ; les classes CSS portent le préfixe de
-  leur composant (`cnx-`, `acc-`, `org-`, `mos-`, `langue-`, `theme-`).
+  leur composant (`cnx-`, `acc-`, `org-`, `esp-`, `barre-`, `compte-`, `pbi-`, `mos-`,
+  `langue-`, `theme-`).
+- **Navigation fluide** : les liens internes portent `viewTransition` (fondu enchaîné) ;
+  les effets de survol qui déplacent un élément sont réservés aux écrans à souris
+  (`@media (hover: hover)`), le toucher a son propre retour (`:active`).
 - **Thème clair / sombre** : les couleurs passent par les variables de `src/styles.css`,
   redéfinies pour `[data-theme='sombre']`. Une couleur écrite en dur dans une page a sa
   variante sombre (bloc « Thème sombre » en fin de feuille). Texte aux couleurs d'une entité

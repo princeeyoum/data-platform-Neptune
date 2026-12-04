@@ -57,7 +57,7 @@ export default {
   organisation: {
     titre: 'Organisation du Groupe',
     sousTitre: 'Neptune Holding Co., ses entités et leurs directions',
-    fermer: 'Fermer l’organisation du Groupe',
+    retour: 'Retour à l’accueil',
     ouvrir: 'Organisation du Groupe',
     voirEntite: 'Voir l’organisation {{entite, de}}',
     pdg: {
@@ -94,15 +94,28 @@ export default {
       pe: 'Petro Express',
     },
   },
-  espace: {
+  // Barre des pages du parcours (src/composants/BarrePage.jsx)
+  navigation: {
     accueil: 'Accueil',
     retour: 'Retour',
+    ariane: 'Fil d’Ariane',
+  },
+  // Menu du compte, en haut à droite de chaque page (src/composants/MenuCompte.jsx)
+  compte: {
+    ouvrir: 'Mon compte : {{nom}}',
+    demo: 'Compte de démonstration',
+    modeDemo: 'Mode démonstration',
+    accesMicrosoft: 'Connexion sécurisée Microsoft',
+    accesDemo: 'Session de démonstration, sans données',
+    seDeconnecter: 'Se déconnecter',
+    deconnexion: 'Déconnexion…',
+  },
+  espace: {
     retourVers: {
       directions: 'Retour à l’accueil',
       tableaux: 'Retour aux directions',
       rapport: 'Retour aux tableaux de bord de la direction',
     },
-    ariane: 'Fil d’Ariane',
     vueEnsemble: 'Vue d’ensemble',
     directionsTitre: 'Les directions {{entite, de}}',
     directionsTexte: 'Choisissez une direction pour afficher ses tableaux de bord.',
@@ -129,9 +142,6 @@ export default {
     fermerMenu: 'Fermer le menu',
     masquerMenu: 'Masquer le menu',
     afficherMenu: 'Afficher le menu',
-    seDeconnecter: 'Se déconnecter',
-    compteDemo: 'Compte de démonstration',
-    modeDemo: 'Mode démonstration',
     menu: {
       principal: 'Menu principal',
       navigation: 'Navigation',

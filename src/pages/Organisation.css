@@ -1,102 +1,22 @@
 /* ---------------------------------------------------------------------------
-   Organisation du Groupe : panneau plein écran, aux couleurs de Neptune Holding Co.
+   Organisation du Groupe : une page du parcours, sur le fond du portail.
    PDG du Groupe → entités → directions de l'entité choisie.
+   Barre et fil d'Ariane : src/composants/BarrePage.css
    --------------------------------------------------------------------------- */
 
 .org {
+  --page-max: 78rem;
   --org-trait: #c5cddc; /* traits de l'organigramme */
   --org-ecart: 0.85rem; /* espace entre les cartes des entités */
 
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--fond);
-  background-image: radial-gradient(#d3dae6 1.1px, transparent 1.2px);
-  background-size: 24px 24px;
-  animation: org-entree 0.28s ease-out both;
-
-  &.org-sortie {
-    /* Durée fixée par Organigramme.jsx (DUREE_SORTIE) */
-    animation: org-sortie var(--org-duree-sortie) ease-in both;
-  }
-}
-
-/* ---------- Barre du panneau ---------- */
-.org-barre {
-  display: flex;
-  gap: 0.9rem;
-  align-items: center;
-  padding: 0.85rem clamp(1rem, 3vw, 2rem);
-  background: var(--surface);
-  border-bottom: 3px solid var(--marine-logo);
-  box-shadow: 0 4px 18px -14px rgba(19, 33, 63, 0.5);
-}
-
-.org-barre-icone {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--marine) 0%, var(--ciel) 100%);
-  border-radius: 12px;
-}
-
-.org-barre-texte {
-  flex: 1;
-  min-width: 0;
-  line-height: 1.3;
-
-  h2 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--titre);
-  }
-
-  p {
-    overflow: hidden;
-    font-size: 0.85rem;
-    color: var(--gris);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-
-.org-fermer {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  color: var(--gris);
-  background: none;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  transition:
-    color 0.15s,
-    border-color 0.15s,
-    background 0.15s;
-
-  &:hover {
-    color: var(--titre);
-    background: var(--fond);
-    border-color: var(--lien);
-  }
-}
-
-.org-defilement {
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .org-arbre {
-  max-width: 78rem;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2rem) 3rem;
+  padding: clamp(1.1rem, 2.5vw, 1.75rem) clamp(0.75rem, 2.5vw, 2rem) 3rem;
 }
 
 /* ---------- Sommet : le PDG du Groupe ---------- */
@@ -117,7 +37,7 @@
     background: var(--org-trait);
     transform-origin: top;
     translate: -50% 0;
-    animation: org-trait-v 0.35s 0.2s ease-out both;
+    animation: org-trait-v 0.25s 0.12s ease-out both;
   }
 }
 
@@ -132,7 +52,7 @@
   background: var(--degrade);
   border-radius: 18px;
   box-shadow: 0 18px 38px -18px rgba(11, 37, 69, 0.75);
-  animation: org-montee 0.45s 0.05s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation: org-montee 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
 .org-pdg-kicker {
@@ -165,8 +85,14 @@
   border-radius: 999px;
   transition: background 0.15s;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.24);
+  @media (hover: hover) {
+    &:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.28);
   }
 }
 
@@ -183,7 +109,7 @@
   li {
     position: relative;
     display: flex;
-    animation: org-montee 0.45s calc(0.25s + var(--i) * 55ms) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation: org-montee 0.32s calc(0.1s + var(--i) * 30ms) cubic-bezier(0.2, 0.7, 0.3, 1) both;
   }
 
   @media (min-width: 640px) {
@@ -203,7 +129,7 @@
       height: 2px;
       content: '';
       background: var(--org-trait);
-      animation: org-trait-h 0.45s 0.35s ease-out both;
+      animation: org-trait-h 0.35s 0.2s ease-out both;
     }
 
     li::before {
@@ -216,7 +142,7 @@
       background: var(--org-trait);
       transform-origin: top;
       translate: -50% 0;
-      animation: org-trait-v 0.3s 0.55s ease-out both;
+      animation: org-trait-v 0.25s 0.35s ease-out both;
     }
   }
 }
@@ -241,9 +167,16 @@
     box-shadow 0.18s,
     border-color 0.18s;
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--ombre);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ombre);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+    transition-duration: 0.08s;
   }
 
   &[aria-pressed='true'] {
@@ -314,8 +247,8 @@
   border-top: 4px solid var(--c);
   border-radius: 18px;
   box-shadow: var(--ombre);
-  scroll-margin-top: 1rem;
-  animation: org-montee 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  scroll-margin-top: calc(4.25rem + 1rem); /* sous la barre */
+  animation: org-montee 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
 .org-detail-entete {
@@ -379,7 +312,7 @@
   color: #fff;
   background: var(--degrade);
   border-radius: 14px;
-  animation: org-montee 0.4s 0.05s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation: org-montee 0.3s 0.04s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
 .org-dg-icone {
@@ -462,7 +395,8 @@
 
   li {
     display: flex;
-    animation: org-montee 0.4s calc(0.1s + var(--i) * 40ms) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation: org-montee 0.3s calc(0.06s + min(var(--i), 10) * 25ms) cubic-bezier(0.2, 0.7, 0.3, 1)
+      both;
   }
 }
 
@@ -490,19 +424,22 @@
     box-shadow 0.18s,
     border-color 0.18s;
 
-  &:hover {
-    border-color: color-mix(in srgb, var(--d) 45%, var(--trait));
-    transform: translateY(-2px);
-    box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
+  @media (hover: hover) {
+    &:hover {
+      border-color: color-mix(in srgb, var(--d) 45%, var(--trait));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
 
-    .org-direction-fleche {
-      color: var(--d-texte);
-      transform: translateX(3px);
+      .org-direction-fleche {
+        color: var(--d-texte);
+        transform: translateX(3px);
+      }
     }
   }
 
   &:active {
-    transform: none;
+    transform: scale(0.985);
+    transition-duration: 0.08s;
   }
 }
 
@@ -583,16 +520,6 @@
 
 /* ---------- Téléphone ---------- */
 @media (max-width: 480px) {
-  .org-barre-texte {
-    h2 {
-      font-size: 1.02rem;
-    }
-
-    p {
-      display: none;
-    }
-  }
-
   .org-pdg-titre {
     font-size: 1.08rem;
   }
@@ -631,22 +558,6 @@
 }
 
 /* ---------- Animations ---------- */
-@keyframes org-entree {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes org-sortie {
-  to {
-    opacity: 0;
-  }
-}
-
 @keyframes org-montee {
   from {
     opacity: 0;
@@ -679,18 +590,10 @@
   }
 }
 
-/* ---------- Thème sombre : points et traits clairs sur le bleu nuit, logos sur plaque ---------- */
+/* ---------- Thème sombre : traits clairs sur le bleu nuit, logos sur plaque ---------- */
 [data-theme='sombre'] {
   .org {
     --org-trait: #3a4e72;
-
-    background-image: radial-gradient(rgba(159, 205, 255, 0.1) 1.1px, transparent 1.2px);
-  }
-
-  .org-barre {
-    background: var(--verre);
-    border-bottom-color: #2f6db5;
-    box-shadow: 0 4px 18px -12px rgba(0, 0, 0, 0.8);
   }
 
   .org-pdg {

@@ -122,6 +122,40 @@ button {
   cursor: pointer;
 }
 
+/* Écrans tactiles : ni rectangle gris au toucher (chaque élément a son propre état
+   « appuyé »), ni attente d'un éventuel double tap avant de suivre un lien */
+a,
+button,
+input,
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ---------------------------------------------------------------------------
+   Changement de page (liens `viewTransition`, voir src/App.jsx) : fondu enchaîné bref,
+   l'ancienne page s'efface un peu plus vite que la nouvelle n'apparaît
+   --------------------------------------------------------------------------- */
+::view-transition-old(root) {
+  animation: 0.16s ease-in both page-sortie;
+}
+
+::view-transition-new(root) {
+  animation: 0.24s ease-out both page-entree;
+}
+
+@keyframes page-sortie {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-entree {
+  from {
+    opacity: 0;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--ciel);
   outline-offset: 2px;
@@ -148,6 +182,8 @@ button {
     z-index: -1;
     content: '';
     pointer-events: none;
+    /* Calque à part : dessiné une fois, il ne se redessine pas à chaque défilement (mobile) */
+    will-change: transform;
   }
 
   /* Grain, puis halos, sur un blanc bleuté */
@@ -203,8 +239,8 @@ button {
   white-space: nowrap;
 }
 
-/* Menu (tablette, téléphone) ou organisation du Groupe ouverts : la page dessous ne défile
-   plus (src/hooks/useDefilementBloque.js) */
+/* Menu ouvert (tablette, téléphone) : la page dessous ne défile plus
+   (src/hooks/useDefilementBloque.js) */
 html.defilement-bloque {
   overflow: hidden;
 }
@@ -221,7 +257,10 @@ html.defilement-bloque {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
   }

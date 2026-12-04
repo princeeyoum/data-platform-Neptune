@@ -1,7 +1,8 @@
 /**
  * PAGE D'ACCUEIL
- * En-tête (logo, portail, choix de la langue, personne connectée), menu latéral marine
- * (chaque entité y ouvre son espace, comme « Ouvrir l'espace » sur sa carte),
+ * En-tête (logo, portail, langue, clair / sombre, menu du compte avec la déconnexion),
+ * menu latéral marine (chaque entité y ouvre son espace, comme « Ouvrir l'espace » sur sa
+ * carte ; « Organisation du Groupe » ouvre sa page),
  * bandeau d'accueil, les entités du Groupe (chacune ouvre son espace de tableaux de bord),
  * puis les espaces personnels (favoris, récemment consultés), vides pour l'instant.
  */
@@ -14,9 +15,9 @@ import Icone from 'src/composants/Icone'
 import LignesDeFlux from 'src/composants/LignesDeFlux'
 import BasculeTheme from 'src/composants/BasculeTheme'
 import SelecteurLangue from 'src/composants/SelecteurLangue'
+import MenuCompte from 'src/composants/MenuCompte'
 import Signature from 'src/composants/Signature'
-import Organigramme from 'src/composants/Organigramme'
-import { ENTITES, ENTITE_PAR_DEFAUT } from 'src/donnees/entites'
+import { ENTITES } from 'src/donnees/entites'
 import { rapportsDe } from 'src/donnees/rapports'
 import { useAuth } from 'src/auth/AuthContext'
 import { MODE_DEMO } from 'src/auth/demo'
@@ -32,14 +33,6 @@ const PILIERS = ['coordonner', 'analyser', 'piloter']
 
 /** Largeur à partir de laquelle le menu est à côté du contenu, et masquable (voir Accueil.css). */
 const ECRAN_LARGE = '(min-width: 1001px)'
-
-const initiales = (nom = '') =>
-  nom
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((m) => m[0].toUpperCase())
-    .join('')
 
 /** Date du jour au Cameroun, dans la langue choisie (« Jeudi 3 décembre 2026 »). */
 const dateDuJour = (date) => {
@@ -103,7 +96,7 @@ const AccesEspace = ({ entite }) => {
     )
   }
   return (
-    <Link to={`/entite/${entite.cle}`} className="acc-espace">
+    <Link to={`/entite/${entite.cle}`} className="acc-espace" viewTransition>
       <Icone nom="graphique" taille={18} />
       <span className="acc-espace-texte">
         <b>{t('accueil.ouvrirEspace')}</b>
@@ -121,12 +114,9 @@ const allerA = (id) => (e) => {
 
 const Accueil = () => {
   const { t } = useTranslation()
-  const { utilisateur, seDeconnecter } = useAuth()
+  const { utilisateur } = useAuth()
   const [menuOuvert, setMenuOuvert] = useState(false)
-  const [organigramme, setOrganigramme] = useState(null) // clé de l'entité affichée, ou null
   const enDemo = utilisateur.mode === MODE_DEMO
-  const nom = enDemo ? t('accueil.compteDemo') : utilisateur.nom
-  const ouvrirOrganigramme = (cle = ENTITE_PAR_DEFAUT) => setOrganigramme(cle)
 
   // Menu latéral, piloté par le bouton ☰ de l'en-tête :
   // - grand écran : toujours là, il peut être masqué (choix mémorisé sur l'appareil) ;
@@ -174,22 +164,7 @@ const Accueil = () => {
         <BasculeTheme />
 
         <div className="acc-personne">
-          <span className="acc-avatar" aria-hidden="true" title={nom}>
-            {enDemo ? <Icone nom="utilisateur" taille={18} /> : initiales(nom)}
-          </span>
-          <div className="acc-personne-texte">
-            <b>{nom}</b>
-            <span>{enDemo ? t('accueil.modeDemo') : utilisateur.email}</span>
-          </div>
-          <button
-            type="button"
-            className="acc-deconnexion"
-            onClick={seDeconnecter}
-            title={t('accueil.seDeconnecter')}
-          >
-            <Icone nom="sortie" taille={18} />
-            <span className="visuellement-cache">{t('accueil.seDeconnecter')}</span>
-          </button>
+          <MenuCompte detaille />
         </div>
       </header>
 
@@ -205,14 +180,14 @@ const Accueil = () => {
           <Icone nom="accueil" />
           {t('accueil.menu.accueil')}
         </a>
-        <button type="button" className="acc-menu-lien" onClick={() => ouvrirOrganigramme()}>
+        <Link to="/organisation" className="acc-menu-lien" viewTransition>
           <Icone nom="organigramme" />
           {t('accueil.menu.organisation')}
-        </button>
+        </Link>
 
         <p className="acc-menu-titre">{t('accueil.menu.entites')}</p>
         {ENTITES.map((e) => (
-          <Link key={e.cle} to={`/entite/${e.cle}`} className="acc-menu-lien">
+          <Link key={e.cle} to={`/entite/${e.cle}`} className="acc-menu-lien" viewTransition>
             <span className="acc-menu-logo">
               <img src={e.logo} alt="" />
             </span>
@@ -258,29 +233,25 @@ const Accueil = () => {
           <section aria-labelledby="acc-entites-titre">
             <div className="acc-section-entete">
               <h2 id="acc-entites-titre">{t('accueil.entitesTitre')}</h2>
-              <button
-                type="button"
-                className="acc-bouton-organisation"
-                onClick={() => ouvrirOrganigramme()}
-              >
+              <Link to="/organisation" className="acc-bouton-organisation" viewTransition>
                 <Icone nom="organigramme" taille={18} />
                 {t('organisation.ouvrir')}
-              </button>
+              </Link>
             </div>
             <ul className="acc-entites">
               {ENTITES.map((e) => (
                 <li key={e.cle} className="acc-entite" style={{ '--c': e.couleur }}>
                   <div className="acc-entite-logo">
                     <img src={e.logo} alt={e.nom} />
-                    <button
-                      type="button"
+                    <Link
+                      to={`/organisation/${e.cle}`}
                       className="acc-entite-organisation"
-                      onClick={() => ouvrirOrganigramme(e.cle)}
                       title={t('organisation.voirEntite', { entite: e.nom })}
                       aria-label={t('organisation.voirEntite', { entite: e.nom })}
+                      viewTransition
                     >
                       <Icone nom="organigramme" taille={18} />
-                    </button>
+                    </Link>
                   </div>
                   <h3>{e.nom}</h3>
                   <p>{t(`activites.${e.cle}`)}</p>
@@ -325,11 +296,6 @@ const Accueil = () => {
           <Signature />
         </footer>
       </main>
-
-      {/* Organisation du Groupe : panneau plein écran, sur cette même page */}
-      {organigramme && (
-        <Organigramme entiteInitiale={organigramme} onFermer={() => setOrganigramme(null)} />
-      )}
     </div>
   )
 }

@@ -1,10 +1,11 @@
 /* ---------- Espace d'une entité : directions → tableaux de bord → tableau de bord ---------- */
+/* Barre et fil d'Ariane : src/composants/BarrePage.css */
 .esp {
-  --barre: 4.25rem;
+  --page-max: 76rem;
   /* Le fond du portail (styles.css) prend la couleur de l'entité en haut à droite */
   --fond-teinte: color-mix(in srgb, var(--c) 24%, transparent);
   display: grid;
-  grid-template-rows: var(--barre) auto minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr); /* jamais plus large que l'écran, quel que soit le texte */
   height: 100vh;
   height: 100dvh;
@@ -17,162 +18,18 @@
   }
 }
 
-/* ---------- Barre ---------- */
-.esp-barre {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  padding: 0 clamp(0.75rem, 2vw, 1.75rem);
-  background: var(--verre);
-  border-bottom: 3px solid transparent;
-  border-image: var(--liseret) 1;
-  box-shadow: 0 8px 24px -20px rgba(19, 33, 63, 0.5);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
-}
-
-/* Boutons de la barre : même contour, même hauteur */
-.esp-retour,
-.esp-plein-ecran {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: 0.45rem;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.4rem;
-  height: 2.4rem;
-  padding: 0 0.85rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--titre);
-  text-decoration: none;
-  background: none;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-
-  &:hover {
-    border-color: var(--lien);
-    box-shadow: var(--ombre);
-  }
-}
-
-.esp-retour .icone {
-  transition: transform 0.15s;
-}
-
-.esp-retour:hover .icone {
-  transform: translateX(-2px);
-}
-
-.esp-plein-ecran {
-  padding: 0;
-}
-
-.esp-entite {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
-  min-width: 0;
-  padding-left: 1rem;
-  border-left: 1px solid var(--trait);
-}
-
-.esp-logo {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  padding: 0.3rem;
-  background: color-mix(in srgb, var(--c) 7%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--c) 20%, var(--surface));
-  border-radius: 10px;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-}
-
-.esp-entite-texte {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.25;
-
-  h1,
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  h1 {
-    font-size: 1.1rem;
-    font-weight: 650;
-    color: var(--titre);
-  }
-
-  span {
-    font-size: 0.82rem;
-    color: var(--gris);
-  }
-}
-
-.esp-langue {
-  margin-left: auto;
-}
-
-/* ---------- Fil d'Ariane ---------- */
-.esp-ariane ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.45rem;
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 0.85rem clamp(0.75rem, 2.5vw, 2rem) 0;
-  font-size: 0.85rem;
-  color: var(--gris);
-  list-style: none;
-
-  li + li::before {
-    content: '›';
-    margin-right: 0.45rem;
-    color: var(--gris-clair);
-  }
-
-  a {
-    color: var(--lien);
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-
-  [aria-current='page'] {
-    font-weight: 600;
-    color: var(--encre);
-  }
-}
-
 /* ---------- Contenu de l'étape : apparaît en fondu à chaque changement d'adresse ---------- */
 .esp-contenu {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 76rem;
+  max-width: var(--page-max);
   min-height: 0;
   margin: 0 auto;
   padding: 1.1rem clamp(0.75rem, 2.5vw, 2rem) 2rem;
   overflow-y: auto;
-  animation: esp-entree 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  overscroll-behavior-y: contain;
+  animation: esp-entree 0.24s ease-out both;
 }
 
 /* Directions et tableaux de bord : le logo de l'entité en filigrane. Il occupe l'espace
@@ -192,15 +49,12 @@
   opacity: 0.1;
   pointer-events: none;
   user-select: none;
-  animation: esp-filigrane 0.9s 0.1s ease-out both;
+  animation: esp-filigrane 0.6s 0.1s ease-out both;
 }
 
 /* Étape « tableau de bord » : le cadre occupe toute la largeur et toute la hauteur */
 .esp-etape-rapport {
-  .esp-ariane ol,
-  .esp-contenu {
-    max-width: none;
-  }
+  --page-max: none;
 
   .esp-contenu {
     padding-bottom: clamp(0.5rem, 1.5vw, 1.1rem);
@@ -246,8 +100,9 @@
   padding: 0;
   list-style: none;
 
+  /* Apparition en cascade, courte : la dernière tuile est là en moins d'une demi-seconde */
   li {
-    animation: esp-montee 0.4s calc(0.06s + min(var(--i), 12) * 35ms) cubic-bezier(0.2, 0.7, 0.3, 1)
+    animation: esp-montee 0.3s calc(0.04s + min(var(--i), 8) * 25ms) cubic-bezier(0.2, 0.7, 0.3, 1)
       both;
   }
 }
@@ -275,15 +130,23 @@
     box-shadow 0.18s,
     border-color 0.18s;
 
-  &:hover {
-    border-color: color-mix(in srgb, var(--d) 40%, var(--trait));
-    box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    &:hover {
+      border-color: color-mix(in srgb, var(--d) 40%, var(--trait));
+      box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
+      transform: translateY(-2px);
 
-    .esp-tuile-fleche {
-      color: var(--d-texte);
-      transform: translateX(3px);
+      .esp-tuile-fleche {
+        color: var(--d-texte);
+        transform: translateX(3px);
+      }
     }
+  }
+
+  /* Au doigt : la tuile s'enfonce légèrement */
+  &:active {
+    transform: scale(0.985);
+    transition-duration: 0.08s;
   }
 }
 
@@ -350,18 +213,25 @@
     box-shadow 0.18s,
     border-color 0.18s;
 
-  &:hover {
-    border-color: color-mix(in srgb, var(--d) 40%, var(--trait));
-    box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
-    transform: translateY(-3px);
+  @media (hover: hover) {
+    &:hover {
+      border-color: color-mix(in srgb, var(--d) 40%, var(--trait));
+      box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--d) 70%, rgba(19, 33, 63, 0.5));
+      transform: translateY(-3px);
 
-    .esp-apercu i {
-      transform: scaleY(1.08);
-    }
+      .esp-apercu i {
+        transform: scaleY(1.08);
+      }
 
-    .esp-statut .icone {
-      transform: translateX(3px);
+      .esp-statut .icone {
+        transform: translateX(3px);
+      }
     }
+  }
+
+  &:active {
+    transform: scale(0.985);
+    transition-duration: 0.08s;
   }
 }
 
@@ -460,7 +330,7 @@
   background: var(--voile);
   border: 1px dashed color-mix(in srgb, var(--c) 30%, transparent);
   border-radius: 12px;
-  animation: esp-montee 0.4s 0.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation: esp-montee 0.3s 0.12s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 
   .icone {
     color: var(--c-texte);
@@ -488,7 +358,7 @@
 @keyframes esp-entree {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(4px);
   }
 
   to {
@@ -508,7 +378,7 @@
 @keyframes esp-montee {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
 
   to {
@@ -524,16 +394,6 @@
     --fond-teinte: color-mix(in srgb, var(--c) 17%, transparent);
   }
 
-  .esp-barre {
-    box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.8);
-  }
-
-  /* Le logo de l'entité reste sur sa plaque claire */
-  .esp-logo {
-    background: var(--plaque);
-    border-color: transparent;
-  }
-
   /* Filigrane : la silhouette du logo, en clair */
   .esp-filigrane {
     filter: brightness(0) invert(1);
@@ -543,88 +403,13 @@
 
 /* ---------- Téléphone ---------- */
 @media (max-width: 640px) {
-  .esp-barre {
-    gap: 0.6rem;
-  }
-
   .esp-filigrane {
     align-self: center;
     width: 70%;
     object-position: center bottom;
   }
 
-  /* Le retour se réduit à sa flèche */
-  .esp-retour {
-    padding: 0;
-
-    span {
-      display: none;
-    }
-  }
-
-  .esp-entite {
-    padding-left: 0.6rem;
-  }
-
-  .esp-logo,
-  .esp-entite-texte span {
-    display: none;
-  }
-
-  .esp-entite-texte h1 {
-    font-size: 1rem;
-  }
-
   .esp-entete h2 {
     font-size: 1.15rem;
-  }
-
-  /* Fil d'Ariane sur une seule ligne : les étapes trop longues se terminent par « … » */
-  .esp-ariane ol {
-    flex-wrap: nowrap;
-    padding-top: 0.45rem;
-
-    li {
-      display: flex;
-      align-items: center;
-      min-width: 0;
-      white-space: nowrap;
-    }
-
-    /* L'accueil et la page en cours restent lisibles ; les étapes intermédiaires
-       (l'entité est déjà dans la barre) se réduisent d'abord */
-    li:first-child {
-      flex-shrink: 0;
-    }
-
-    li:last-child:not(:first-child) {
-      flex-shrink: 0;
-      max-width: 60%;
-    }
-
-    a,
-    span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-  }
-}
-
-/* Écrans tactiles : les liens du fil d'Ariane, assez hauts pour le doigt */
-@media (pointer: coarse) {
-  .esp-ariane a {
-    display: inline-block;
-    padding-block: 0.45rem;
-  }
-
-  .esp-ariane ol {
-    align-items: center;
-    padding-top: 0.25rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .esp-langue .langue-icone {
-    display: none;
   }
 }

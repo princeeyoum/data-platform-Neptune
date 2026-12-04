@@ -1,0 +1,197 @@
+/* ---------------------------------------------------------------------------
+   Menu du compte : l'avatar, puis un panneau (identité, déconnexion) qui s'ouvre dessous,
+   aligné à droite.
+   --------------------------------------------------------------------------- */
+.compte {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.compte-bouton {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+
+  .compte-avatar {
+    transition: box-shadow 0.15s;
+  }
+
+  &:hover .compte-avatar,
+  &[aria-expanded='true'] .compte-avatar {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--lien) 22%, transparent);
+  }
+}
+
+/* Avatar : initiales sur le dégradé de la marque, de la taille des boutons voisins */
+.compte-avatar {
+  --compte-taille: calc(2rem + 2px);
+
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--compte-taille);
+  height: var(--compte-taille);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--marine) 0%, var(--ciel) 100%);
+  border-radius: 50%;
+
+  /* Écrans tactiles : assez grand pour le doigt */
+  @media (max-width: 767.98px), (pointer: coarse) {
+    --compte-taille: calc(2.5rem + 2px);
+  }
+}
+
+/* Nom et adresse (ou mode démonstration) */
+.compte-texte {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+
+  b,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    font-weight: 650;
+    color: var(--titre);
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: var(--gris);
+  }
+}
+
+/* En-tête de l'accueil : avatar un peu plus grand, nom et adresse à côté (grand écran) */
+.compte-detaille {
+  .compte-bouton .compte-avatar {
+    --compte-taille: 2.6rem;
+
+    font-size: 0.9rem;
+  }
+
+  .compte-bouton .compte-texte {
+    max-width: 16rem;
+
+    @media (max-width: 1280px) {
+      max-width: 12rem;
+    }
+
+    @media (max-width: 900px) {
+      display: none;
+    }
+  }
+}
+
+/* ---------- Le panneau ---------- */
+.compte-panneau {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 40;
+  width: min(18rem, calc(100vw - 1.5rem));
+  padding: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--bord-carte);
+  border-radius: 14px;
+  box-shadow:
+    0 2px 6px rgba(19, 33, 63, 0.06),
+    0 22px 44px -18px rgba(19, 33, 63, 0.4);
+  transform-origin: top right;
+
+  /* Fermé : invisible et hors du parcours au clavier ; ouvert en un fondu bref */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease,
+    visibility 0s linear 0.14s;
+
+  .compte-ouvert & {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.16s ease,
+      transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
+
+.compte-identite {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.6rem 0.5rem;
+
+  .compte-avatar {
+    --compte-taille: 2.6rem;
+
+    font-size: 0.9rem;
+  }
+}
+
+.compte-acces {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0.6rem;
+  padding-bottom: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--gris);
+  border-bottom: 1px solid var(--trait);
+
+  .icone {
+    color: var(--vert);
+  }
+}
+
+.compte-acces-demo .icone {
+  color: var(--lien);
+}
+
+.compte-deconnexion {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-weight: 600;
+  color: var(--rouge);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  transition: background 0.15s;
+
+  &:hover,
+  &:active {
+    background: color-mix(in srgb, var(--rouge) 9%, transparent);
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+}
+
+[data-theme='sombre'] .compte-panneau {
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 22px 44px -18px rgba(0, 0, 0, 0.85);
+}

@@ -40,9 +40,15 @@
     background 0.15s,
     border-color 0.15s;
 
-  &:hover {
+  @media (hover: hover) {
+    &:hover {
+      background: var(--fond);
+      border-color: var(--lien);
+    }
+  }
+
+  &:active {
     background: var(--fond);
-    border-color: var(--lien);
   }
 }
 
@@ -86,60 +92,6 @@
   align-items: center;
   padding-left: 1.25rem;
   border-left: 1px solid var(--trait);
-}
-
-.acc-avatar {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--marine) 0%, var(--ciel) 100%);
-  border-radius: 50%;
-}
-
-.acc-personne-texte {
-  display: flex;
-  flex-direction: column;
-  max-width: 16rem;
-  line-height: 1.3;
-
-  b,
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  b {
-    font-weight: 650;
-    color: var(--titre);
-  }
-
-  span {
-    font-size: 0.82rem;
-    color: var(--gris);
-  }
-}
-
-.acc-deconnexion {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  color: var(--gris);
-  background: none;
-  border: 1px solid var(--trait);
-  border-radius: 8px;
-
-  &:hover {
-    color: var(--rouge);
-    border-color: var(--rouge);
-  }
 }
 
 /* ---------- Menu latéral ---------- */
@@ -187,8 +139,14 @@
   border-radius: 10px;
   transition: background 0.15s;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
+  @media (hover: hover) {
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.12);
   }
 
   &.actif {
@@ -197,17 +155,6 @@
     background: rgba(255, 255, 255, 0.14);
     box-shadow: inset 3px 0 0 var(--ciel);
   }
-}
-
-/* « Organisation du Groupe » : un bouton (il ouvre un panneau), présenté comme les liens */
-button.acc-menu-lien {
-  width: 100%;
-  font: inherit;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  background: none;
-  border: 0;
 }
 
 .acc-menu-logo {
@@ -403,9 +350,11 @@ button.acc-menu-lien {
     transform 0.15s,
     box-shadow 0.15s;
 
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--ombre);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ombre);
+    }
   }
 
   h3 {
@@ -431,6 +380,7 @@ button.acc-menu-lien {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--titre);
+  text-decoration: none;
   background: var(--surface);
   border: 1px solid var(--bord-carte);
   border-radius: 10px;
@@ -444,10 +394,17 @@ button.acc-menu-lien {
     color: var(--ciel);
   }
 
-  &:hover {
-    border-color: var(--lien);
-    box-shadow: var(--ombre);
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--lien);
+      box-shadow: var(--ombre);
+      transform: translateY(-1px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+    transition-duration: 0.08s;
   }
 }
 
@@ -481,7 +438,14 @@ button.acc-menu-lien {
     background 0.15s,
     color 0.15s;
 
-  &:hover {
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+      background: var(--c);
+    }
+  }
+
+  &:active {
     color: #fff;
     background: var(--c);
   }
@@ -517,19 +481,29 @@ button.acc-menu-lien {
   border-radius: 11px;
   transition:
     background 0.15s,
-    border-color 0.15s;
+    border-color 0.15s,
+    transform 0.15s;
 
   .icone {
     color: var(--c-texte);
   }
 
-  &:hover {
-    background: color-mix(in srgb, var(--c) 11%, var(--surface));
-    border-color: color-mix(in srgb, var(--c) 35%, var(--surface));
+  @media (hover: hover) {
+    &:hover {
+      background: color-mix(in srgb, var(--c) 11%, var(--surface));
+      border-color: color-mix(in srgb, var(--c) 35%, var(--surface));
 
-    .acc-espace-fleche {
-      transform: translateX(3px);
+      .acc-espace-fleche {
+        transform: translateX(3px);
+      }
     }
+  }
+
+  /* Au doigt : l'accès s'enfonce légèrement et se colore */
+  &:active {
+    background: color-mix(in srgb, var(--c) 11%, var(--surface));
+    transform: scale(0.985);
+    transition-duration: 0.08s;
   }
 }
 
@@ -670,10 +644,6 @@ button.acc-menu-lien {
     grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
     padding-top: 0;
   }
-
-  .acc-personne-texte {
-    max-width: 12rem;
-  }
 }
 
 /* ---------- Tablette et téléphone : menu escamotable ---------- */
@@ -682,30 +652,46 @@ button.acc-menu-lien {
     --entete: 4.25rem;
   }
 
-  /* Menu fermé : hors de l'écran et hors du parcours au clavier (visibility) */
+  /* Menu fermé : hors de l'écran et hors du parcours au clavier (visibility). Il glisse en
+     décélérant à l'ouverture, plus vite à la fermeture ; le voile suit en fondu. */
   .acc-menu {
     width: min(var(--menu), 85vw);
     overscroll-behavior: contain;
     visibility: hidden;
     transform: translateX(-100%);
     transition:
-      transform 0.22s ease,
-      visibility 0s linear 0.22s;
+      transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+      box-shadow 0.2s ease,
+      visibility 0s linear 0.2s;
+    will-change: transform;
   }
 
   .acc-menu-ouvert .acc-menu {
     visibility: visible;
     transform: none;
     box-shadow: 12px 0 32px rgba(4, 12, 36, 0.3);
-    transition: transform 0.22s ease;
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.28s ease;
   }
 
-  .acc-menu-ouvert .acc-voile {
+  .acc-voile {
     position: fixed;
     inset: var(--entete) 0 0 0;
     z-index: 14;
     display: block;
+    visibility: hidden;
     background: rgba(19, 33, 63, 0.4);
+    opacity: 0;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .acc-menu-ouvert .acc-voile {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.28s ease;
   }
 
   .acc-contenu {
@@ -730,13 +716,6 @@ button.acc-menu-lien {
 
   .acc-personne {
     padding-left: 1rem;
-  }
-}
-
-/* Tablette en portrait : la personne connectée se résume à son avatar (nom en info-bulle) */
-@media (max-width: 900px) {
-  .acc-personne-texte {
-    display: none;
   }
 }
 
@@ -766,8 +745,7 @@ button.acc-menu-lien {
     width: 5.25rem;
   }
 
-  .acc-langue .langue-icone,
-  .acc-avatar {
+  .acc-langue .langue-icone {
     display: none;
   }
 
@@ -831,6 +809,10 @@ button.acc-menu-lien {
   .acc-entete .theme {
     width: 2.375rem;
     height: 2.375rem;
+  }
+
+  .acc-entete .compte-detaille .compte-bouton .compte-avatar {
+    --compte-taille: 2.375rem;
   }
 
   .acc-langue .langue-option {
