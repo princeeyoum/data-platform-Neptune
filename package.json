@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "lint": "eslint",
     "serveur": "vite build --mode prototype && npx --yes wrangler@4 dev --port 8787",
-    "deploiement": "vite build --mode prototype && npx --yes wrangler@4 deploy"
+    "deploiement": "vite build && npx --yes wrangler@4 deploy",
+    "deploiement:serveur": "vite build --mode prototype && npx --yes wrangler@4 deploy"
   },
   "dependencies": {
     "@azure/msal-browser": "^4.30.0",

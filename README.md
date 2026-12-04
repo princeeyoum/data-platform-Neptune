@@ -118,7 +118,7 @@ Fonctionnement :
 - avec ce cookie, le portail demande au Worker un jeton d'intégration pour un rapport ; le
   Worker n'en délivre que pour les rapports du catalogue (`rapports.js`, `espace` et
   `rapport` renseignés) ;
-- `npm run deploiement` construit le portail en mode `prototype` : le fichier local
+- `npm run deploiement:serveur` (au lieu de `npm run deploiement`) construit le portail en mode `prototype` : le fichier local
   `.env.prototype` (non publié) active ce mode (`VITE_POWERBI_SERVEUR=1`) et vide les
   paramètres de démonstration, qui ne s'affichent donc plus sur la page de connexion.
 
@@ -147,7 +147,7 @@ Fonctionnement :
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))" | npx wrangler@4 secret put SESSION_SECRET
    ```
 
-7. `npm run deploiement`.
+7. `npm run deploiement:serveur`.
 
 Le secret client expire (6 à 24 mois selon le choix) : le renouveler dans Entra ID, puis
 `npx wrangler@4 secret put PBI_CLIENT_SECRET`. Un rapport avec sécurité par ligne
